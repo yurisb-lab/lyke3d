@@ -3290,6 +3290,19 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           <div class="hourbox" id="fixed-box" style="margin:14px 0 0"></div>
         </div>
 
+        <h2 class="section">Preço de venda</h2>
+        <div class="card">
+          <div class="field">
+            <label for="s-margin">Margem padrão <span class="hint">%</span><button type="button" class="help" data-h="margempadrao" aria-label="O que é isso?">?</button></label>
+            <input id="s-margin" type="text" inputmode="decimal">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label for="s-round">Preço sugerido termina em <span class="hint">— dígitos</span><button type="button" class="help" data-h="arredondar" aria-label="O que é isso?">?</button></label>
+            <input id="s-round" type="text" inputmode="numeric" placeholder="vazio = sem arredondar">
+            <p class="note" id="round-note" style="margin:8px 0 0"></p>
+          </div>
+        </div>
+
         <h2 class="section">Recebimento</h2>
         <div class="card">
           <div class="field" style="margin-bottom:0">
@@ -3519,6 +3532,11 @@ function num(v){
 }
 var fmtBRL = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 function brl(n){ return fmtBRL.format(isFinite(n)?n:0); }
+/* preço fechado sem ",00": R$ 37 em vez de R$ 37,00. Com centavos, igual ao brl */
+function brlP(n){
+  n = isFinite(n) ? n : 0;
+  return Math.abs(n - Math.round(n)) < 0.005 ? 'R$\u00a0' + Math.round(n).toLocaleString('pt-BR') : brl(n);
+}
 /* valor unitário (R$/g, R$/h, R$/kWh) com as casas que a conta usa de verdade.
    Com duas casas, R$ 0,625/h aparecia como R$ 0,63/h e quem conferia na
    calculadora achava 9 h × 0,63 = 5,67 onde o app (certo) dizia 5,63. */
@@ -3587,7 +3605,7 @@ var DEFAULTS = {
   links:[],
   /* fixed/fixedHours nascem em 0: quem nunca abriu Ajustes continua com o preço
      de antes, e o rateio só entra depois que o usuário informa os dois números */
-  settings:{kwh:0.75,hour:25,waste:8,fail:8,fee:0,fixed:0,fixedHours:0,biz:'',contact:'',valid:7,tiers:'1, 10, 50'},
+  settings:{kwh:0.75,hour:25,waste:8,fail:8,fee:0,fixed:0,fixedHours:0,biz:'',contact:'',valid:7,tiers:'1, 10, 50',margin:50,round:'2, 4, 5, 7, 8, 0'},
   jobs:[],
   /* orçamento em montagem: fica só neste aparelho (não entra em COLLS, não sincroniza).
      Um rascunho meio pronto pulando de celular para celular no meio de uma venda
@@ -3598,6 +3616,10 @@ var S;
 try { S = JSON.parse(load('calc3d')) || null; } catch(e){ S = null; }
 if(!S || !S.printers || !S.printers.length){ S = JSON.parse(JSON.stringify(DEFAULTS)); }
 if(!S.settings) S.settings = JSON.parse(JSON.stringify(DEFAULTS.settings));
+/* margem padrão e arredondamento chegaram depois: quem já usava o app ganha os
+   padrões novos (50% e preço fechado), e pode mudar em Meus números */
+if(S.settings.margin == null) S.settings.margin = DEFAULTS.settings.margin;
+if(S.settings.round == null) S.settings.round = DEFAULTS.settings.round;
 migrate(true);
 
 function migrate(seed){
@@ -3726,7 +3748,7 @@ var scope = 'unit';
    passa a ser o que ocupa a mesa, e produto o que o cliente compra. */
 var assembled = false;
 var mode = 'margem';
-var margin = 40;
+var margin = num(S.settings.margin) > 0 ? num(S.settings.margin) : 50;
 var last = null;
 var activeProductId = null;
 
@@ -4088,6 +4110,8 @@ var HELP = {
   insumos:{t:'Insumos e acessórios', d:'Tudo que vai junto com a peça: embalagem, etiqueta, sacola, ímã, argola, parafuso, LED, cola, tinta. O preço é unitário e a quantidade é por peça — 4 parafusos de R$ 0,30 viram R$ 1,20 na peça.', e:'Argola R$ 0,35 × 1\nSaquinho R$ 0,20 × 1\nCartão R$ 1,00 × 1\nTotal R$ 1,55 por peça'},
   kwh:{t:'Tarifa de energia', d:'O valor do kWh na SUA conta de luz, já com impostos e bandeira — não a tarifa "seca" da ANEEL. Divida o total da conta pelo consumo em kWh para achar.', e:''},
   hora:{t:'Valor da sua hora', d:'Quanto vale uma hora do seu trabalho. Só conta o tempo com a mão na peça — a impressora imprime sozinha e não precisa de você ao lado.', e:''},
+  margempadrao:{t:'Margem padrão', d:'A margem com que toda calculadora nova começa. É a parte do preço que fica com você: com 50%, metade do que o cliente paga é lucro e a outra metade paga a peça. Dá para mudar em cada cálculo; aqui fica só o ponto de partida.', e:''},
+  arredondar:{t:'Preço fechado', d:'O preço sugerido sobe para o próximo real inteiro que termine num destes dígitos. Com 2, 4, 5, 7, 8, 0: R$ 13,45 vira R$ 14, R$ 21,10 vira R$ 22 e R$ 36,80 vira R$ 37. Sempre para cima: o que sobe vai para o seu lucro. Deixe o campo vazio para ver a conta exata, com centavos.', e:''},
   taxa:{t:'Taxa sobre a venda', d:'Percentual que a maquininha, o Pix taxado ou o marketplace tiram do preço. Deixe 0 para venda direta no Pix ou dinheiro. O app calcula por divisão, porque a taxa incide sobre o preço final.', e:''},
   camadas:{t:'Para onde vai o dinheiro', d:'O preço empilhado como as camadas de uma impressão: cada faixa é proporcional ao que ela representa no preço. Tudo aqui é de <b>uma unidade</b>. O total do pedido fica na faixa lá em cima.', e:''},
   conferencia:{t:'Quanto cobrar e quanto sobra', d:'O preço que o cliente paga, cortado em pedaços: uma parte paga a peça (filamento, energia, máquina, seu tempo e insumos), outra é a taxa, se houver, e o que sobra é o seu <b>lucro</b>, o dinheiro que fica no bolso. Ele fala de <b>uma unidade</b>, não do pedido. Em <b>Ver detalhes da conta</b> você vê de onde saiu cada parte do custo.', e:''},
@@ -4761,6 +4785,9 @@ function computeCore(inp){
       suggested = cost/(1 - mR - feeR);
     }
   }
+  /* a conta exata fica guardada para mostrar de onde o preço fechado saiu */
+  var exact = suggested;
+  suggested = roundUpPrice(suggested);
 
   var chosen = num(inp.chosen);
   var usedChosen = chosen > 0;
@@ -4787,7 +4814,7 @@ function computeCore(inp){
     g:g, h:h, qty:qty, perGram:perGram,
     material:material, energy:energy, machine:machine, overhead:overhead, labor:labor, supplies:supplies,
     subtotal:subtotal, reserve:reserve, cost:cost, fee:fee, feeR:feeR,
-    suggested:suggested, chosen:usedChosen ? chosen : 0, usedChosen:usedChosen,
+    suggested:suggested, exact:exact, chosen:usedChosen ? chosen : 0, usedChosen:usedChosen,
     price:price, profit:profit, realMargin:realMargin, realMarkup:realMarkup, warn:warn, notes:notes,
     /* o recurso escasso é hora de impressora, não dinheiro: é este número que
        diz o que vale a pena colocar na mesa */
@@ -4863,9 +4890,9 @@ function quickCompute(){
   /* piso: o preço em que o lucro é exatamente zero depois da taxa */
   var floor = cost/(1 - feeR);
   var mR = Math.max(0, margin/100);
-  var suggested = mode === 'margem'
+  var suggested = roundUpPrice(mode === 'margem'
     ? (mR + feeR < 0.95 ? cost/(1 - mR - feeR) : 0)
-    : (cost * (1 + mR))/(1 - feeR);
+    : (cost * (1 + mR))/(1 - feeR));
 
   var price  = Math.max(0, num($('q-price').value));
   var fee    = price * feeR;
@@ -4908,7 +4935,7 @@ function verdictHtml(r){
     k = 'No empate';
     v = brl(r.profit);
     s = 'Sobram só <b>' + dec(r.realMargin*100,1) + '%</b> do preço, e isso ainda é antes da sua mão de obra. Peça pelo menos <b>' +
-        brl(r.suggested) + '</b>.';
+        brlP(r.suggested) + '</b>.';
   } else {
     cls = 'good';
     k = 'Dá lucro';
@@ -4933,7 +4960,7 @@ function renderQuick(){
   var tiles = [
     {k:'Custo da peça', v:r.filled ? brl(r.cost) : '—'},
     r.feeR > 0 ? {k:'Preço mínimo', v:r.filled ? brl(r.floor) : '—', h:'qminimo'} : null,
-    {k:(mode === 'margem' ? 'Sugerido · ' : 'Sugerido · +') + dec(margin,0) + '%', v:(r.filled && r.suggested > 0) ? brl(r.suggested) : '—'},
+    {k:(mode === 'margem' ? 'Sugerido · ' : 'Sugerido · +') + dec(margin,0) + '%', v:(r.filled && r.suggested > 0) ? brlP(r.suggested) : '—'},
     {k:'Lucro / hora', v:(r.price > 0 && r.h > 0) ? brl(r.profitHour) + '/h' : '—', h:'lucrohora',
      c:(r.price > 0 && r.h > 0) ? (r.profitHour >= 0 ? 'pos' : 'neg') : ''}
   ].filter(Boolean);
@@ -4944,7 +4971,7 @@ function renderQuick(){
 
   var chips = r.filled ? roundSuggestions(r.suggested) : [];
   $('q-chips').innerHTML = chips.map(function(v){
-    return '<button type="button" data-qf="' + v + '">' + brl(v) + '</button>';
+    return '<button type="button" data-qf="' + v + '">' + brlP(v) + '</button>';
   }).join('');
   each(qsa($('q-chips'),'[data-qf]'), function(b){
     b.addEventListener('click', function(){
@@ -5051,7 +5078,36 @@ function fxHtml(r){
   return out;
 }
 
+/* Preço fechado: a sugestão sobe para o próximo real inteiro cujo último
+   dígito está na lista de Meus números (padrão 2, 4, 5, 7, 8, 0). Sempre
+   para cima, nunca para baixo: arredondar para baixo come o lucro. Lista
+   vazia desliga e a sugestão volta a ser a conta exata, com centavos. */
+function roundDigits(){
+  var out = [];
+  String(S.settings.round == null ? '' : S.settings.round).replace(/\d/g, function(d){
+    d = +d; if(out.indexOf(d) < 0) out.push(d); return '';
+  });
+  return out;
+}
+function roundUpPrice(v){
+  if(!(v > 0)) return v;
+  var ds = roundDigits();
+  if(!ds.length) return v;
+  var n = Math.ceil(v - 1e-9);
+  for(var i = 0; i < 10 && ds.indexOf(n % 10) < 0; i++) n++;
+  return n;
+}
 function roundSuggestions(v){
+  if(!(v > 0)) return [];
+  /* com preço fechado, as alternativas também são fechadas: os próximos
+     valores permitidos acima da sugestão */
+  var ds = roundDigits();
+  if(ds.length){
+    var alt = [], n = Math.floor(v) + 1;
+    for(var k = 0; k < 40 && alt.length < 3; k++, n++){ if(ds.indexOf(n % 10) > -1) alt.push(n); }
+    return alt;
+  }
+
   if(!(v > 0)) return [];
   /* descarta candidatos praticamente iguais entre si: para R$ 100,00 não faz
      sentido oferecer "R$ 100,00" e "R$ 100,90" lado a lado */
@@ -5312,7 +5368,7 @@ function render(){
   $('r-cost-lbl').textContent = r.fee > 0 ? 'Custo + taxa' : 'Custo';
   $('r-costbig').textContent = r.cost > 0 ? brl(costShown) : '—';
   $('lbl-price-kind').textContent = r.usedChosen ? 'Seu preço' : 'Preço sugerido';
-  $('r-price').textContent  = r.price > 0 ? brl(r.price) : '—';
+  $('r-price').textContent  = r.price > 0 ? brlP(r.price) : '—';
   $('r-profit').textContent = r.price > 0 ? (r.profit < 0 ? '−' + brl(-r.profit) : brl(r.profit)) : '—';
   $('r-profit').className   = 'mono' + (r.price > 0 && r.profit < 0 ? ' neg' : '');
   $('r-profit-lbl').textContent = r.price > 0 && r.profit < 0 ? 'Prejuízo' : 'Sobra pra você';
@@ -5409,7 +5465,7 @@ function render(){
   /* preço escolhido */
   var chips = roundSuggestions(r.suggested);
   $('chips-final').innerHTML = chips.map(function(v){
-    return '<button type="button" data-fn="'+v+'">'+brl(v)+'</button>';
+    return '<button type="button" data-fn="'+v+'">'+brlP(v)+'</button>';
   }).join('');
   each(qsa($('chips-final'),'[data-fn]'), function(b){
     b.addEventListener('click', function(){ $('f-final').value = dec(+b.getAttribute('data-fn'),2); render(); });
@@ -5429,11 +5485,13 @@ function render(){
 
   if(r.usedChosen && r.suggested > 0){
     var d = r.chosen - r.suggested;
-    $('final-note').innerHTML = 'Sugerido pelo app: <b>'+brl(r.suggested)+'</b> · você está '+
+    $('final-note').innerHTML = 'Sugerido pelo app: <b>'+brlP(r.suggested)+'</b> · você está '+
       (d >= 0 ? 'cobrando <b>'+brl(d)+'</b> a mais' : 'abrindo mão de <b>'+brl(-d)+'</b>')+
       ' · margem real <b>'+dec(r.realMargin*100,1)+'%</b>.';
   } else if(r.suggested > 0){
-    $('final-note').innerHTML = 'Sugerido pelo app: <b>'+brl(r.suggested)+'</b>. Toque num valor redondo acima ou digite o seu.';
+    $('final-note').innerHTML = '<b>É só uma sugestão:</b> ' + brlP(r.suggested) +
+      (Math.abs(r.exact - r.suggested) > 0.005 ? ' (a conta deu ' + brl(r.exact) + ' e foi arredondada para cima)' : '') +
+      '. Toque num valor acima ou escreva o preço que você quer cobrar.';
   } else {
     $('final-note').textContent = '';
   }
@@ -5482,8 +5540,10 @@ function resultHtml(r){
   h += loss
     ? row('l', 'Prejuízo', 'o preço não paga o custo: você tira do bolso', '−' + brl(-r.profit))
     : row('p', 'Sobra pra você', 'é o <b>lucro</b>: o dinheiro que fica no seu bolso depois de pagar tudo', brl(r.profit));
+  var rounded = !r.usedChosen && Math.abs(r.exact - r.suggested) > 0.005;
   h += '<div class="rq-sum"><span class="k">= ' + (r.usedChosen ? 'Seu preço' : 'Preço sugerido') + ' por ' + one +
-       (r.usedChosen ? '' : '<span class="s">a soma das linhas acima</span>') + '</span><span class="v">' + brl(r.price) + '</span></div>';
+       (r.usedChosen ? '' : '<span class="s">é uma sugestão' + (rounded ? ': a conta deu ' + brl(r.exact) + ', arredondada para cima' : '') + '</span>') +
+       '</span><span class="v">' + brlP(r.price) + '</span></div>';
 
   var say;
   if(loss){
@@ -5534,6 +5594,7 @@ function tierAt(r, n){
   } else {
     price = (cost * (1 + r.mR))/(1 - r.feeR);
   }
+  if(!r.usedChosen) price = roundUpPrice(price);
   var profit = price - price*r.feeR - cost;
   return {n:n, plates:plates, unit:price, cost:cost, total:price*n, profit:profit*n,
           profitHour: r.h > 0 ? profit/r.h : 0};
@@ -5554,7 +5615,7 @@ function renderTiers(r){
     var off = base.unit > 0 ? 1 - t.unit/base.unit : 0;
     return '<div class="tierrow'+(i === 0 ? ' base' : '')+'">'+
       '<span class="qt">'+t.n+' un</span>'+
-      '<span class="mid"><span class="un">'+brl(t.unit)+'</span>'+
+      '<span class="mid"><span class="un">'+brlP(t.unit)+'</span>'+
         '<span class="sb">total '+brl(t.total)+' · lucro '+brl(t.profit)+
           (r.perPlate > 0 || r.plateN > 0 ? ' · '+plateWord(t.plates) : '')+'</span></span>'+
       '<span class="off">'+(off > 0.0005 ? '−'+dec(off*100,0)+'%' : 'base')+'</span></div>';
@@ -8298,7 +8359,7 @@ function loadProduct(p){
   if(p.filament && S.filaments.some(function(x){return x.id===p.filament;})) $('f-filament').value = p.filament;
   setSeg('seg-scope', p.scope||'unit'); scope = p.scope||'unit';
   setSeg('seg-mode', p.mode||'margem'); mode = p.mode||'margem';
-  margin = num(p.margin) || 40; $('f-margin').value = margin; syncMarginLabel();
+  margin = num(p.margin) || num(S.settings.margin) || 50; $('f-margin').value = margin; syncMarginLabel();
   $('f-final').value = num(p.priceSet) > 0 ? dec(num(p.priceSet),2) : '';
   activeProductId = p.id;
   renderExtras(); render(); go('calc');
@@ -8539,7 +8600,7 @@ function renderPdPreview(){
   el.innerHTML =
     '<div class="mini" style="margin-top:16px">'+
       '<div><span class="k">Custo '+(r.parts > 1 ? 'do produto' : 'da peça')+'</span><span class="v">'+brl(r.cost)+'</span></div>'+
-      '<div><span class="k">Preço sugerido</span><span class="v">'+(r.suggested > 0 ? brl(r.suggested) : '—')+'</span></div>'+
+      '<div><span class="k">Preço sugerido</span><span class="v">'+(r.suggested > 0 ? brlP(r.suggested) : '—')+'</span></div>'+
       '<div><span class="k">'+(r.usedChosen ? 'Lucro no seu preço' : 'Lucro no sugerido')+'</span><span class="v'+
         (r.profit < 0 ? ' neg' : ' pos')+'">'+brl(r.profit)+'</span></div>'+
       '<div><span class="k">Margem real</span><span class="v'+(r.realMargin < 0 ? ' neg' : '')+'">'+dec(r.realMargin*100,1)+'%</span></div>'+
@@ -8568,7 +8629,7 @@ function renderPdPreview(){
         ? 'O peso mudou, então o <b>desperdício de '+dec(num(p.waste),0)+'%</b> sai da conta: número novo vem do fatiador, que já contou brim, suporte e purga. '
         : '')+
       (r.suggested > 0 && num(p.priceSet) > 0 && Math.abs(num(p.priceSet) - r.suggested) > 0.005
-        ? 'Seu preço de venda é <b>'+brl(num(p.priceSet))+'</b> e o sugerido por esta conta é <b>'+brl(r.suggested)+'</b>. '
+        ? 'Seu preço de venda é <b>'+brl(num(p.priceSet))+'</b> e o sugerido por esta conta é <b>'+brlP(r.suggested)+'</b>. '
         : '')+
       (saved > 0 && Math.abs(diff) > 0.005
         ? 'O custo salvo hoje é <b>'+brl(saved)+'</b>: gravar esta conta '+(diff > 0 ? 'sobe' : 'desce')+' o custo em <b>'+brl(Math.abs(diff))+'</b>. '
@@ -13000,12 +13061,22 @@ function downloadBlob(text, type, name){
 
 var SMAP = {'s-kwh':'kwh','s-hour':'hour','s-waste':'waste','s-fail':'fail','s-fee':'fee',
   's-fixed':'fixed','s-fixedhours':'fixedHours','s-biz':'biz','s-contact':'contact','s-valid':'valid',
-  's-tiers':'tiers'};
-var STXT = {biz:1, contact:1, tiers:1};
+  's-tiers':'tiers','s-margin':'margin','s-round':'round'};
+var STXT = {biz:1, contact:1, tiers:1, round:1};
 /* 0.75 aparecia com ponto num app que pede vírgula em todo o resto */
 function settingStr(k){
   var v = S.settings[k];
   return STXT[k] ? (v || '') : String(num(v)).replace('.', ',');
+}
+/* exemplo ao vivo do arredondamento, com a regra que está no campo */
+function paintRoundNote(){
+  var el = $('round-note');
+  if(!el) return;
+  var ds = roundDigits();
+  el.innerHTML = ds.length
+    ? 'Sempre para cima, em reais inteiros. Exemplos: ' + [13.45, 21.10, 36.80].map(function(v){
+        return brl(v) + ' vira <b>' + brlP(roundUpPrice(v)) + '</b>'; }).join(', ') + '.'
+    : 'Sem arredondar: o preço sugerido sai com centavos, exatamente como a conta deu.';
 }
 function refreshSettingsInputs(){
   Object.keys(SMAP).forEach(function(id){
@@ -13013,6 +13084,7 @@ function refreshSettingsInputs(){
     if(el && document.activeElement !== el) el.value = settingStr(SMAP[id2]);
   });
   paintFixedBox();
+  paintRoundNote();
 }
 /* mostra o R$/h que sai do rateio e, ao lado, a média real das horas impressas
    por mês nos pedidos salvos — é com ela que o usuário calibra o palpite */
@@ -13044,6 +13116,9 @@ function bindSettings(){
       if(k==='waste') $('f-waste').value = S.settings.waste;
       if(k==='fail')  $('f-fail').value  = S.settings.fail;
       if(k==='fixed' || k==='fixedHours') paintFixedBox();
+      /* a margem padrão vale já para a calculadora aberta */
+      if(k==='margin' && num(this.value) > 0){ margin = num(this.value); $('f-margin').value = margin; }
+      if(k==='round') paintRoundNote();
       render();
     });
   });
@@ -13486,6 +13561,7 @@ function boot(reload){
   $('f-waste').value = S.settings.waste;
   $('f-fail').value  = S.settings.fail;
   $('f-margin').value = margin;
+  paintRoundNote();
   renderPrinters(); renderFilaments(); renderSupplyPresets(); renderExtras(); renderMats(); renderMesas();
   renderCats(); renderCatFilter(); renderProducts();
   renderClients(); fillClientSelect();
