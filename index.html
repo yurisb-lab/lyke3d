@@ -902,16 +902,16 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 .strip .lbl{font-size:12.5px;color:var(--on-panel-2);display:block}
 .strip .big{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.035em;color:var(--on-panel);display:block;line-height:1.15}
 .strip .sp-main{min-width:0}
-.strip .sp-leg{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--on-panel-2)}
-.strip .sp-leg[hidden]{display:none}
-.strip .sp-leg>span{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
-.strip .sp-leg i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none;align-self:center}
-.strip .sp-leg i.c{background:var(--on-panel-2)}
-.strip .sp-leg i.p{background:var(--teal-panel)}
-.strip .sp-leg i.l{background:var(--hot-panel)}
-.strip .sp-leg b{font-size:14px;font-weight:700;color:var(--on-panel)}
-.strip .sp-leg .pr b{font-size:16px;color:var(--teal-panel)}
-.strip .sp-leg .pr b.neg{color:var(--hot-panel)}
+.strip .eq{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;column-gap:6px}
+.strip .eqi{display:flex;flex-direction:column;gap:2px;min-width:0}
+.strip .eqi .k{font-size:11.5px;color:var(--on-panel-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .eqi b{font-size:16px;font-size:clamp(14px,5.4cqi,22px);font-weight:700;letter-spacing:-.02em;color:var(--on-panel);white-space:nowrap}
+.strip .eqi.p b{color:var(--teal-panel)}
+.strip .eqi.p b.neg{color:var(--hot-panel)}
+.strip .eqi.t{text-align:right}
+.strip .eq.long .eqi b{font-size:14px;font-size:clamp(12px,4.6cqi,19px)}
+.strip .op{font-size:18px;font-weight:500;color:var(--on-panel-2);padding-bottom:2px}
+.strip.idle .eqi b{color:var(--on-panel-2)}
 /* o preço cortado em pedaços: cinza paga a peça, verde fica com você */
 .pbar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;margin-top:12px}
 .pbar:empty{display:none}
@@ -924,11 +924,12 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 .strip .pbar .p{background:var(--teal-panel)}
 .strip .pbar .l{background:var(--hot-panel)}
 .pbar.big{height:14px;margin:12px 0 6px;border-radius:6px}
-.rq-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.rq-top .k{font-size:13px;color:var(--ink2)}
-.rq-top .v{font-family:var(--num);font-size:24px;font-weight:700;letter-spacing:-.02em}
+.rq-sum{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:10px;margin-top:2px;border-top:1px solid var(--line2)}
+.rq-sum .k{font-size:13.5px;color:var(--ink2);display:flex;flex-direction:column}
+.rq-sum .k .s{font-size:11.5px;color:var(--ink3)}
+.rq-sum .v{font-family:var(--num);font-size:16px;font-weight:600}
 .rrow{display:grid;grid-template-columns:10px 1fr auto;column-gap:10px;row-gap:2px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
-.rrow:last-of-type{border-bottom:0}
+.rrow.p,.rrow.l{border-bottom:0}
 .rrow .dot{width:10px;height:10px;border-radius:3px;align-self:center}
 .rrow .t{font-size:14px;font-weight:600}
 .rrow .v{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;text-align:right}
@@ -2202,14 +2203,17 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
        palavra do que ele está medindo — era a falta dela que fazia o preço de
        uma peça ser lido como o total do pedido. -->
   <div class="strip" id="strip">
-    <div class="strip-top">
-      <div class="sp-main"><span class="lbl"><span id="lbl-price-kind">Preço sugerido</span> por <span id="lbl-cost-unit">peça</span><span id="r-tag"></span></span><span class="big mono" id="r-price">—</span></div>
+    <!-- a conta à vista, com os três números do mesmo tamanho: o custo é
+         fato, o que sobra é a decisão, e o preço é só a soma dos dois. O
+         preço sugerido em destaque fazia a sugestão parecer a resposta. -->
+    <div class="eq">
+      <div class="eqi c"><span class="k" id="r-cost-lbl">Custo</span><b class="mono" id="r-costbig">—</b></div>
+      <span class="op" aria-hidden="true">+</span>
+      <div class="eqi p"><span class="k" id="r-profit-lbl">Sobra pra você</span><b class="mono" id="r-profit">—</b></div>
+      <span class="op" aria-hidden="true">=</span>
+      <div class="eqi t"><span class="k" id="lbl-price-kind">Preço sugerido</span><b class="mono" id="r-price">—</b></div>
     </div>
     <div class="pbar" id="strip-bar" aria-hidden="true"></div>
-    <div class="sp-leg" id="strip-leg">
-      <span><i class="c"></i>paga a peça <b class="mono" id="r-costbig">—</b></span>
-      <span class="pr"><i class="p" id="r-profit-dot"></i><span id="r-profit-lbl">sobra pra você</span> <b class="mono" id="r-profit">—</b></span>
-    </div>
     <div class="strip-ord" id="strip-ord" hidden></div>
     <div class="strip-ord" id="strip-plate" hidden></div>
   </div>
@@ -5301,19 +5305,20 @@ function render(){
   var r = compute();
   last = r;
 
-  /* o preço é o número grande: é a resposta para "quanto eu cobro?". Ao lado,
-     o que sobra no bolso e, menor, o custo. A barra embaixo é o mesmo preço
-     cortado em dois: a parte que paga a peça e a parte que fica com você. */
-  $('r-costbig').textContent = r.cost > 0 ? brl(r.cost) : '—';
+  /* custo + sobra = preço, os três do mesmo tamanho. Com taxa, ela entra
+     junto com o custo, para a soma continuar batendo. A barra embaixo é a
+     mesma conta desenhada. */
+  var costShown = r.cost + (r.fee > 0 ? r.fee : 0);
+  $('r-cost-lbl').textContent = r.fee > 0 ? 'Custo + taxa' : 'Custo';
+  $('r-costbig').textContent = r.cost > 0 ? brl(costShown) : '—';
   $('lbl-price-kind').textContent = r.usedChosen ? 'Seu preço' : 'Preço sugerido';
   $('r-price').textContent  = r.price > 0 ? brl(r.price) : '—';
-  $('r-tag').innerHTML      = '';
   $('r-profit').textContent = r.price > 0 ? (r.profit < 0 ? '−' + brl(-r.profit) : brl(r.profit)) : '—';
   $('r-profit').className   = 'mono' + (r.price > 0 && r.profit < 0 ? ' neg' : '');
+  $('r-profit-lbl').textContent = r.price > 0 && r.profit < 0 ? 'Prejuízo' : 'Sobra pra você';
   $('strip-bar').innerHTML  = r.price > 0 ? pbarHtml(r) : '';
-  $('strip-leg').hidden     = !(r.price > 0);
-  $('r-profit-lbl').textContent = r.profit < 0 ? 'prejuízo' : 'sobra pra você';
-  $('r-profit-dot').className   = r.profit < 0 ? 'l' : 'p';
+  /* valor com milhar não cabe três vezes na mesma linha no tamanho normal */
+  document.querySelector('.strip .eq').classList.toggle('long', Math.max(costShown, Math.abs(r.profit), r.price) >= 1000);
 
   $('r-alert').innerHTML =
     (r.warn ? '<div class="alert bad">'+esc(r.warn)+'</div>'
@@ -5471,14 +5476,14 @@ function resultHtml(r){
     return '<div class="rrow ' + cls + '"><span class="dot"></span><span class="t">' + t + '</span>' +
            '<span class="v">' + v + '</span><span class="d">' + d + '</span></div>';
   };
-  var h = '<div class="rq-top"><span class="k">' + (r.usedChosen ? 'Seu preço' : 'Preço sugerido') +
-          ' por ' + one + '</span><span class="v">' + brl(r.price) + '</span></div>' +
-          row('c', 'Paga ' + (r.parts > 1 ? 'o produto' : 'a peça'),
+  var h = row('c', 'Paga ' + (r.parts > 1 ? 'o produto' : 'a peça'),
               'o que ' + (r.parts > 1 ? 'ele' : 'ela') + ' gasta: ' + what.join(', ') + ' e ' + last, brl(r.cost));
   if(r.fee > 0) h += row('f', 'Taxa', 'fica com a maquininha ou o marketplace', brl(r.fee));
   h += loss
     ? row('l', 'Prejuízo', 'o preço não paga o custo: você tira do bolso', '−' + brl(-r.profit))
     : row('p', 'Sobra pra você', 'é o <b>lucro</b>: o dinheiro que fica no seu bolso depois de pagar tudo', brl(r.profit));
+  h += '<div class="rq-sum"><span class="k">= ' + (r.usedChosen ? 'Seu preço' : 'Preço sugerido') + ' por ' + one +
+       (r.usedChosen ? '' : '<span class="s">a soma das linhas acima</span>') + '</span><span class="v">' + brl(r.price) + '</span></div>';
 
   var say;
   if(loss){
@@ -13300,7 +13305,7 @@ var TOUR = [
 
   {view:'calc', sel:'#strip',
    t:'O preço aparece aqui',
-   d:'Esta faixa acompanha você enquanto digita: em destaque, o <b>preço</b> para cobrar por peça. Ao lado, quanto <b>sobra pra você</b> (o lucro) e o custo. A barra mostra o preço cortado em dois: cinza paga a peça, verde fica no seu bolso. Com mais de uma peça, aparece embaixo o total do pedido.'},
+   d:'Esta faixa acompanha você enquanto digita e mostra a conta inteira: <b>custo</b> da peça + o que <b>sobra pra você</b> (o lucro) = o <b>preço</b>. O preço sugerido é só a soma dos dois. A barra desenha a mesma conta: cinza paga a peça, verde fica no seu bolso. Com mais de uma peça, aparece embaixo o total do pedido.'},
 
   {view:'calc', sel:'#r-card',
    t:'O resultado',
