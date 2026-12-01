@@ -1697,3 +1697,29 @@ Quem já usava o app ganha os padrões novos (50% e 2, 4, 5, 7, 8, 0) na
 primeira abertura. Orçamentos e pedidos salvos guardam o preço que tinham.
 Produtos guardam o preço gravado; o sugerido novo aparece quando forem
 recalculados.
+
+---
+
+# Adendo — O gasto com filamento em destaque
+
+## 71. O que entrou
+
+O filamento é o gasto que dá para conferir primeiro, antes de qualquer outra
+decisão. Ele passou a aparecer separado em quatro lugares:
+
+- **Passo 2, logo embaixo do peso**: um quadro laranja **Gasto com
+  filamento** aparece assim que existe peso. Mostra o valor por peça, os
+  gramas cobrados e de qual rolo (*88,6 g de PLA genérico (82 g + 8% de
+  desperdício) × R$ 0,11 por grama*) e uma barrinha com quanto ele pesa no
+  custo (*55% do custo da peça*). No multicolor, uma linha por cor, com a
+  purga. Se o filamento escolhido não tem preço do rolo, o quadro avisa e leva
+  a **Cadastros › Filamentos**.
+- **Faixa do topo**: o pedaço do filamento fica laranja na barra, separado
+  dos outros custos, e uma linha diz *Só de filamento R$ 9,74 · 88,6 g · 55%
+  do custo*.
+- **Quanto cobrar e quanto sobra**: o custo virou duas linhas, **Filamento**
+  (primeiro, com os gramas e o rolo) e **Outros custos** (energia, máquina,
+  falhas, mão de obra, insumos).
+- **Cálculo rápido**: um quadrinho **Só de filamento**.
+
+Nada muda na conta: é o mesmo valor que já entrava no custo.

@@ -912,10 +912,36 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 .strip .eq.long .eqi b{font-size:14px;font-size:clamp(12px,4.6cqi,19px)}
 .strip .op{font-size:18px;font-weight:500;color:var(--on-panel-2);padding-bottom:2px}
 .strip.idle .eqi b{color:var(--on-panel-2)}
+/* a cor do filamento: a mesma do filamento na pilha de custos */
+:root{--fil:#F26A21}
+.filbox{
+  margin:14px 0 0;padding:12px 14px;border-radius:var(--r-sm);
+  border:1px solid color-mix(in srgb, var(--fil) 45%, var(--line));
+  border-left:4px solid var(--fil);
+  background:color-mix(in srgb, var(--fil) 8%, var(--surface));
+}
+.filbox[hidden]{display:none}
+.filbox .fb-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.filbox .fb-top .k{font-size:13.5px;font-weight:600;color:var(--ink)}
+.filbox .fb-top .k small{font-weight:400;color:var(--ink3);font-size:12px}
+.filbox .fb-top .v{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.filbox .fb-d{display:flex;flex-direction:column;gap:3px;margin-top:4px;font-size:12.5px;color:var(--ink2);line-height:1.45}
+.filbox .fb-c{display:flex;align-items:center;gap:6px}
+.filbox .fb-c i{width:9px;height:9px;border-radius:50%;flex:none;border:1px solid var(--line2)}
+.filbox .fb-share{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--ink3)}
+.filbox .fb-bar{flex:1;height:6px;border-radius:99px;background:var(--surface3);overflow:hidden}
+.filbox .fb-bar i{display:block;height:100%;background:var(--fil);border-radius:99px}
+.strip .sp-fil{display:flex;align-items:baseline;gap:6px;margin-top:8px;font-size:12px;color:var(--on-panel-2)}
+.strip .sp-fil[hidden]{display:none}
+.strip .sp-fil i{width:8px;height:8px;border-radius:2px;background:var(--fil);align-self:center;flex:none}
+.strip .sp-fil b{font-size:14px;font-weight:700;color:var(--on-panel)}
+.strip .sp-fil span{margin-left:auto}
+.qtiles .v.fil{color:var(--ink);box-shadow:inset 0 -2px 0 var(--fil);display:inline-block}
 /* o preço cortado em pedaços: cinza paga a peça, verde fica com você */
 .pbar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;margin-top:12px}
 .pbar:empty{display:none}
 .pbar i{display:block;min-width:4px}
+.pbar .m{background:var(--fil)}
 .pbar .c{background:var(--ink3)}
 .pbar .f{background:#B0BAC4}
 .pbar .p{background:var(--teal)}
@@ -934,6 +960,7 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 .rrow .t{font-size:14px;font-weight:600}
 .rrow .v{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;text-align:right}
 .rrow .d{grid-column:2 / 4;font-size:12.5px;color:var(--ink3);line-height:1.45}
+.rrow.m .dot{background:var(--fil)}
 .rrow.c .dot{background:var(--ink3)}
 .rrow.f .dot{background:#B0BAC4}
 .rrow.p .dot{background:var(--teal)}
@@ -2214,6 +2241,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
       <div class="eqi t"><span class="k" id="lbl-price-kind">Preço sugerido</span><b class="mono" id="r-price">—</b></div>
     </div>
     <div class="pbar" id="strip-bar" aria-hidden="true"></div>
+    <div class="sp-fil" id="strip-fil" hidden></div>
     <div class="strip-ord" id="strip-ord" hidden></div>
     <div class="strip-ord" id="strip-plate" hidden></div>
   </div>
@@ -2351,6 +2379,9 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           </div>
           <div class="mattot" id="mat-tot"></div>
         </div>
+        <!-- o filamento é o gasto que dá para ver na hora, antes de qualquer
+             outra decisão: assim que existe peso, ele aparece aqui -->
+        <div class="filbox" id="fil-box" hidden></div>
         <div class="field" id="fld-scope" style="margin:14px 0 0">
           <label>Esse peso e esse tempo são de<button type="button" class="help" data-h="escopo" aria-label="O que é isso?">?</button></label>
           <div class="seg" id="seg-scope">
@@ -4959,6 +4990,7 @@ function renderQuick(){
      existe. O piso só aparece quando a taxa o afasta do custo. */
   var tiles = [
     {k:'Custo da peça', v:r.filled ? brl(r.cost) : '—'},
+    {k:'Só de filamento', v:r.g > 0 ? brl(r.material) : '—', c:'fil'},
     r.feeR > 0 ? {k:'Preço mínimo', v:r.filled ? brl(r.floor) : '—', h:'qminimo'} : null,
     {k:(mode === 'margem' ? 'Sugerido · ' : 'Sugerido · +') + dec(margin,0) + '%', v:(r.filled && r.suggested > 0) ? brlP(r.suggested) : '—'},
     {k:'Lucro / hora', v:(r.price > 0 && r.h > 0) ? brl(r.profitHour) + '/h' : '—', h:'lucrohora',
@@ -5373,6 +5405,11 @@ function render(){
   $('r-profit').className   = 'mono' + (r.price > 0 && r.profit < 0 ? ' neg' : '');
   $('r-profit-lbl').textContent = r.price > 0 && r.profit < 0 ? 'Prejuízo' : 'Sobra pra você';
   $('strip-bar').innerHTML  = r.price > 0 ? pbarHtml(r) : '';
+  var sf = $('strip-fil');
+  sf.hidden = !(r.material > 0);
+  if(r.material > 0) sf.innerHTML = '<i></i>Só de filamento <b class="mono">' + brl(r.material) + '</b>' +
+    '<span>' + dec(filGrams(r),1) + ' g · ' + dec(r.cost > 0 ? r.material/r.cost*100 : 0,0) + '% do custo</span>';
+  paintFilBox(r);
   /* valor com milhar não cabe três vezes na mesma linha no tamanho normal */
   document.querySelector('.strip .eq').classList.toggle('long', Math.max(costShown, Math.abs(r.profit), r.price) >= 1000);
 
@@ -5511,8 +5548,9 @@ function render(){
    ao fim do custo, e o pedaço que falta aparece em vermelho. */
 function pbarHtml(r){
   var c = Math.max(0, r.cost), f = Math.max(0, r.fee), p = r.profit;
-  var parts = p >= 0 ? [['c', c], ['f', f], ['p', p]]
-                     : [['c', Math.max(0, r.price - f)], ['f', f], ['l', -p]];
+  var m = Math.min(Math.max(0, r.material), c);
+  var parts = p >= 0 ? [['m', m], ['c', c - m], ['f', f], ['p', p]]
+                     : [['m', Math.min(m, Math.max(0, r.price - f))], ['c', Math.max(0, r.price - f - m)], ['f', f], ['l', -p]];
   var tot = parts.reduce(function(a, x){ return a + x[1]; }, 0);
   if(!(tot > 0)) return '';
   return parts.filter(function(x){ return x[1] > 0.0001; }).map(function(x){
@@ -5524,7 +5562,7 @@ function pbarHtml(r){
    reais: de cada R$ 100 que o cliente paga, quanto fica com você. */
 function resultHtml(r){
   var one = unitWord(1, r.parts), loss = r.profit < 0;
-  var what = ['filamento', 'energia', 'máquina'];
+  var what = ['energia', 'máquina'];
   if(r.overhead > 0) what.push('custo fixo');
   if(r.labor > 0) what.push('seu tempo de mão');
   if(r.supplies > 0) what.push('insumos');
@@ -5534,8 +5572,10 @@ function resultHtml(r){
     return '<div class="rrow ' + cls + '"><span class="dot"></span><span class="t">' + t + '</span>' +
            '<span class="v">' + v + '</span><span class="d">' + d + '</span></div>';
   };
-  var h = row('c', 'Paga ' + (r.parts > 1 ? 'o produto' : 'a peça'),
-              'o que ' + (r.parts > 1 ? 'ele' : 'ela') + ' gasta: ' + what.join(', ') + ' e ' + last, brl(r.cost));
+  var h = '';
+  if(r.material > 0) h += row('m', 'Filamento', filWhat(r), brl(r.material));
+  h += row('c', r.material > 0 ? 'Outros custos' : 'Paga ' + (r.parts > 1 ? 'o produto' : 'a peça'),
+           what.join(', ') + ' e ' + last, brl(r.cost - Math.max(0, r.material)));
   if(r.fee > 0) h += row('f', 'Taxa', 'fica com a maquininha ou o marketplace', brl(r.fee));
   h += loss
     ? row('l', 'Prejuízo', 'o preço não paga o custo: você tira do bolso', '−' + brl(-r.profit))
@@ -5561,6 +5601,51 @@ function resultHtml(r){
            (loss ? 'você perde <b>' + brl(-r.profit*r.qty) + '</b>.' : 'sobram <b>' + brl(r.profit*r.qty) + '</b> pra você.');
   }
   return h + '<p class="rsay">' + say + '</p>';
+}
+
+/* o filamento cobrado (já com desperdício e purga) e de quais rolos ele sai */
+function filGrams(r){
+  return r.use && r.use.length ? r.use.reduce(function(a, u){ return a + u.g; }, 0) : r.g*(1 + r.waste);
+}
+function filWhat(r){
+  if(r.use && r.use.length > 1){
+    return r.use.map(function(u){ return dec(u.g,1) + ' g de ' + esc(u.name) + ' (' + brl(u.cost) + ')'; }).join(' · ');
+  }
+  var nm = r.use && r.use[0] ? r.use[0].name : 'filamento';
+  return dec(filGrams(r),1) + ' g de ' + esc(nm);
+}
+/* O gasto com filamento, logo embaixo do peso: é o primeiro número que dá
+   para conferir, e o que mais pesa no bolso na hora de comprar rolo. */
+function paintFilBox(r){
+  var box = $('fil-box');
+  if(!box) return;
+  var on = r.g > 0;
+  box.hidden = !on;
+  if(!on) return;
+  var one = unitWord(1, r.parts);
+  if(!(r.perGram > 0)){
+    box.innerHTML = '<div class="fb-top"><span class="k">Gasto com filamento</span><span class="v">—</span></div>' +
+      '<div class="fb-d">O filamento escolhido está sem o preço do rolo, então ele não entra na conta. ' +
+      'Preencha em <button type="button" class="golink" data-go="cadastros" data-cad="filaments">Cadastros › Filamentos</button>.</div>';
+    return;
+  }
+  var d;
+  if(r.multi && r.use.length){
+    d = r.use.map(function(u){
+      return '<span class="fb-c"><i style="background:' + u.color + '"></i>' + esc(u.name) + ': ' + dec(u.g,1) + ' g · <b>' + brl(u.cost) + '</b></span>';
+    }).join('') + (r.purge > 0 ? '<span class="fb-n">Inclui ' + dec(r.purge,1) + ' g de torre de purga' + (r.waste > 0 ? ' e ' + decx(r.waste*100) + '% de desperdício' : '') + '.</span>' : '');
+  } else {
+    var nm = r.use && r.use[0] ? r.use[0].name : 'filamento';
+    d = '<span class="fb-n">' + dec(filGrams(r),1) + ' g de ' + esc(nm) +
+        (r.waste > 0 ? ' (' + decx(Math.round(r.g*10)/10) + ' g + ' + decx(r.waste*100) + '% de desperdício)' : '') +
+        ' × ' + brlRate(r.perGram) + ' por grama</span>';
+  }
+  var share = r.cost > 0 ? r.material/r.cost*100 : 0;
+  box.innerHTML = '<div class="fb-top"><span class="k">Gasto com filamento <small>por ' + one + '</small></span>' +
+    '<span class="v mono">' + brl(r.material) + '</span></div>' +
+    '<div class="fb-d">' + d + '</div>' +
+    (share > 0 ? '<div class="fb-share"><span class="fb-bar"><i style="width:' + Math.min(100, share).toFixed(1) + '%"></i></span>' +
+      '<span>' + dec(share,0) + '% do custo da ' + one + '</span></div>' : '');
 }
 
 /* ============ faixas de quantidade ============ */
@@ -13356,7 +13441,7 @@ var TOUR = [
 
   {view:'calc', sel:'#fld-grams',
    t:'Ou digite na mão',
-   d:'Gramas e tempo da peça. Logo abaixo você diz se esses números são de <b>uma peça</b> ou da <b>mesa toda</b> — se for da mesa, o app divide pela quantidade.'},
+   d:'Gramas e tempo da peça. Assim que você digita o peso, aparece logo embaixo o <b>gasto com filamento</b>: quantos gramas, de qual rolo e quanto isso custa. Mais abaixo você diz se esses números são de <b>uma peça</b> ou da <b>mesa toda</b> — se for da mesa, o app divide pela quantidade.'},
 
   {view:'calc', sel:'#seg-multi',
    t:'Peça de várias cores',
