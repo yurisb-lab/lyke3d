@@ -1607,3 +1607,40 @@ de referência e faixas de quantidade), embaixo do orçamento inteiro.
 
 Nenhum campo, fórmula ou dado muda. Os `id`s dos campos são os mesmos e a
 conta sai igual. Nenhum orçamento ou produto salvo muda de valor.
+
+---
+
+# Adendo — O resultado fala "quanto cobrar" e "quanto sobra pra você"
+
+## 65. O problema
+
+A faixa do topo punha o **custo** como número grande, em vermelho, e o preço
+de venda no canto, menor. Parecia prejuízo. E a palavra **lucro**, sozinha ou
+com um percentual (*40,0%*), não dizia o que aquele dinheiro era nem de onde
+vinha.
+
+## 66. O que entrou
+
+- **Faixa do topo**: o número grande é o **preço** (*Preço sugerido por peça*
+  ou *Seu preço por peça*, quando ele foi escrito à mão). Embaixo vem uma
+  **barra** com o preço cortado em pedaços: cinza paga a peça, cinza-claro é a
+  taxa (se houver), verde é o que **sobra pra você**. A legenda da barra diz
+  os dois valores. No prejuízo, o pedaço que falta fica vermelho e a legenda
+  diz *prejuízo*. Com quantidade maior que 1, a linha do pedido mostra o total
+  e quanto sobra no pedido inteiro.
+- **Quadro "Quanto cobrar e quanto sobra"** (era *Resultado*/*Conferência*):
+  o preço, e embaixo uma linha por pedaço com o que ele é em palavras:
+  **Paga a peça** (listando o que entrou: filamento, energia, máquina, seu
+  tempo de mão, insumos, falhas), **Taxa** e **Sobra pra você**, que é o
+  lucro, o dinheiro que fica no bolso depois de pagar tudo.
+- Uma frase traduz o percentual em reais: *De cada R$ 100 que o cliente paga,
+  R$ 40 ficam com você.* Ela também diz se o seu tempo de mão já está pago no
+  custo, ou se, sem minutos de mão, o lucro é também o pagamento do seu
+  trabalho. Com várias peças, diz quanto o cliente paga e quanto sobra no
+  pedido.
+- Margem e markup saíram da frente: ficam em *Ver detalhes da conta*, com
+  uma explicação de cada um.
+
+## 67. Compatibilidade
+
+Só a exibição muda. Fórmulas, campos e dados salvos continuam iguais.

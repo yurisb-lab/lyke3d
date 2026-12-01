@@ -900,7 +900,46 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
 }
 .strip-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .strip .lbl{font-size:12.5px;color:var(--on-panel-2);display:block}
-.strip .big{font-size:38px;font-weight:700;letter-spacing:-.035em;color:var(--hot-panel);display:block;line-height:1.15}
+.strip .big{font-size:clamp(28px,9vw,38px);font-weight:700;letter-spacing:-.035em;color:var(--on-panel);display:block;line-height:1.15}
+.strip .sp-main{min-width:0}
+.strip .sp-leg{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:12px;color:var(--on-panel-2)}
+.strip .sp-leg[hidden]{display:none}
+.strip .sp-leg>span{display:flex;align-items:baseline;gap:5px;white-space:nowrap}
+.strip .sp-leg i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none;align-self:center}
+.strip .sp-leg i.c{background:var(--on-panel-2)}
+.strip .sp-leg i.p{background:var(--teal-panel)}
+.strip .sp-leg i.l{background:var(--hot-panel)}
+.strip .sp-leg b{font-size:14px;font-weight:700;color:var(--on-panel)}
+.strip .sp-leg .pr b{font-size:16px;color:var(--teal-panel)}
+.strip .sp-leg .pr b.neg{color:var(--hot-panel)}
+/* o preço cortado em pedaços: cinza paga a peça, verde fica com você */
+.pbar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;margin-top:12px}
+.pbar:empty{display:none}
+.pbar i{display:block;min-width:4px}
+.pbar .c{background:var(--ink3)}
+.pbar .f{background:#B0BAC4}
+.pbar .p{background:var(--teal)}
+.pbar .l{background:var(--red)}
+.strip .pbar .c{background:var(--on-panel-2)}
+.strip .pbar .p{background:var(--teal-panel)}
+.strip .pbar .l{background:var(--hot-panel)}
+.pbar.big{height:14px;margin:12px 0 6px;border-radius:6px}
+.rq-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.rq-top .k{font-size:13px;color:var(--ink2)}
+.rq-top .v{font-family:var(--num);font-size:24px;font-weight:700;letter-spacing:-.02em}
+.rrow{display:grid;grid-template-columns:10px 1fr auto;column-gap:10px;row-gap:2px;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
+.rrow:last-of-type{border-bottom:0}
+.rrow .dot{width:10px;height:10px;border-radius:3px;align-self:center}
+.rrow .t{font-size:14px;font-weight:600}
+.rrow .v{font-family:var(--num);font-variant-numeric:tabular-nums;font-weight:600;font-size:15px;text-align:right}
+.rrow .d{grid-column:2 / 4;font-size:12.5px;color:var(--ink3);line-height:1.45}
+.rrow.c .dot{background:var(--ink3)}
+.rrow.f .dot{background:#B0BAC4}
+.rrow.p .dot{background:var(--teal)}
+.rrow.l .dot{background:var(--red)}
+.rrow.p .t,.rrow.p .v{color:var(--teal);font-size:16px}
+.rrow.l .t,.rrow.l .v{color:var(--red);font-size:16px}
+.rsay{font-size:13px;color:var(--ink2);line-height:1.55;background:var(--surface2);border-radius:var(--r-sm);padding:11px 13px;margin:8px 0 0}
 .strip .sub{font-size:13px;color:var(--on-panel-3);text-align:right}
 .strip .sub b{color:var(--on-panel);font-weight:700;font-size:21px;letter-spacing:-.02em}
 .strip .sub .sub2{display:block;font-size:12px;margin-top:1px}
@@ -2164,8 +2203,12 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
        uma peça ser lido como o total do pedido. -->
   <div class="strip" id="strip">
     <div class="strip-top">
-      <div><span class="lbl">Custo por <span id="lbl-cost-unit">peça</span></span><span class="big mono" id="r-costbig">—</span></div>
-      <div class="sub"><span id="lbl-price-kind">Venda sugerida</span> <span id="r-tag"></span><br><b class="mono" id="r-price">—</b><span class="sub2">lucro <span class="mono" id="r-profit">—</span></span></div>
+      <div class="sp-main"><span class="lbl"><span id="lbl-price-kind">Preço sugerido</span> por <span id="lbl-cost-unit">peça</span><span id="r-tag"></span></span><span class="big mono" id="r-price">—</span></div>
+    </div>
+    <div class="pbar" id="strip-bar" aria-hidden="true"></div>
+    <div class="sp-leg" id="strip-leg">
+      <span><i class="c"></i>paga a peça <b class="mono" id="r-costbig">—</b></span>
+      <span class="pr"><i class="p" id="r-profit-dot"></i><span id="r-profit-lbl">sobra pra você</span> <b class="mono" id="r-profit">—</b></span>
     </div>
     <div class="strip-ord" id="strip-ord" hidden></div>
     <div class="strip-ord" id="strip-plate" hidden></div>
@@ -3359,7 +3402,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
          (conferência), como o custo foi montado (memória) e só então os
          números de comparação, que são os menos urgentes. -->
     <div class="card" id="r-card">
-      <h2 class="section amtrow" style="margin-top:0">Resultado<button type="button" class="help" data-h="conferencia" aria-label="O que é isso?">?</button><span class="scope" id="r-scope2">por peça</span></h2>
+      <h2 class="section amtrow" style="margin-top:0">Quanto cobrar e quanto sobra<button type="button" class="help" data-h="conferencia" aria-label="O que é isso?">?</button><span class="scope" id="r-scope2">por peça</span></h2>
       <div class="stackempty" id="r-empty">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/></svg>
         <span class="t">O preço aparece aqui</span>
@@ -3370,6 +3413,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <details class="fold inset" id="fold-detail">
           <summary>Ver detalhes da conta</summary>
           <div class="body">
+            <p class="note" id="r-mm" style="margin:0 0 18px"></p>
             <h3 class="subhead">Para onde vai o dinheiro<button type="button" class="help" data-h="camadas" aria-label="O que é isso?">?</button><span class="scope" id="r-scope1">por peça</span></h3>
             <div class="stackwrap">
               <div class="stack" id="stack"></div>
@@ -4042,7 +4086,7 @@ var HELP = {
   hora:{t:'Valor da sua hora', d:'Quanto vale uma hora do seu trabalho. Só conta o tempo com a mão na peça — a impressora imprime sozinha e não precisa de você ao lado.', e:''},
   taxa:{t:'Taxa sobre a venda', d:'Percentual que a maquininha, o Pix taxado ou o marketplace tiram do preço. Deixe 0 para venda direta no Pix ou dinheiro. O app calcula por divisão, porque a taxa incide sobre o preço final.', e:''},
   camadas:{t:'Para onde vai o dinheiro', d:'O preço empilhado como as camadas de uma impressão: cada faixa é proporcional ao que ela representa no preço. Tudo aqui é de <b>uma unidade</b>. O total do pedido fica na faixa lá em cima.', e:''},
-  conferencia:{t:'Resultado', d:'O caminho de volta do dinheiro: do preço de etiqueta, tira a taxa, tira o custo real, e sobra o lucro líquido. Ele fala de <b>uma unidade</b>, não do pedido. Em <b>Ver detalhes da conta</b> você vê de onde saiu cada parte do custo.', e:''},
+  conferencia:{t:'Quanto cobrar e quanto sobra', d:'O preço que o cliente paga, cortado em pedaços: uma parte paga a peça (filamento, energia, máquina, seu tempo e insumos), outra é a taxa, se houver, e o que sobra é o seu <b>lucro</b>, o dinheiro que fica no bolso. Ele fala de <b>uma unidade</b>, não do pedido. Em <b>Ver detalhes da conta</b> você vê de onde saiu cada parte do custo.', e:''},
   stl:{t:'Link do modelo', d:'Onde você baixou ou comprou o STL: MakerWorld, Printables, Thingiverse, Cults, Patreon. Serve pra reimprimir sem caçar o arquivo e pra conferir a licença antes de vender.', e:''},
   fillinha:{t:'Marca e linha', d:'O preço do rolo depende da marca e da linha, não da cor: o PLA branco e o PLA vermelho da mesma marca custam igual. Por isso um cadastro só vale para todas as cores daquela linha. Crie outro cadastro só quando o preço muda — a linha premium, o silk, o dual color ou o tricolor da mesma marca. O apelido se monta sozinho com a marca, o material e a linha, até você trocar por outro. Com o estoque ligado, ele soma todos os rolos dessa linha, de qualquer cor.', e:'Voolt PLA → todas as cores, R$ 99\nVoolt PLA Silk → R$ 129\nVoolt PLA Tricolor → R$ 159'},
   filcor:{t:'Cor do rolo', d:'Não entra no preço. Deixe em "Qualquer cor" quando o cadastro vale para todas as cores da marca — é o normal. Escolha uma cor só se quiser separar um rolo específico, por exemplo para controlar o estoque dele à parte. Na importação do fatiador, a cor de cada linha do multicolor vem do próprio arquivo.', e:''},
@@ -5257,13 +5301,19 @@ function render(){
   var r = compute();
   last = r;
 
-  /* custo em destaque; o preço é sugestão até alguém escolher um */
+  /* o preço é o número grande: é a resposta para "quanto eu cobro?". Ao lado,
+     o que sobra no bolso e, menor, o custo. A barra embaixo é o mesmo preço
+     cortado em dois: a parte que paga a peça e a parte que fica com você. */
   $('r-costbig').textContent = r.cost > 0 ? brl(r.cost) : '—';
-  $('lbl-price-kind').textContent = r.usedChosen ? 'Venda' : 'Venda sugerida';
+  $('lbl-price-kind').textContent = r.usedChosen ? 'Seu preço' : 'Preço sugerido';
   $('r-price').textContent  = r.price > 0 ? brl(r.price) : '—';
-  $('r-tag').innerHTML      = r.usedChosen ? '<span class="tagset">escolhido</span>' : '';
-  $('r-profit').textContent = r.price > 0 ? brl(r.profit) : '—';
+  $('r-tag').innerHTML      = '';
+  $('r-profit').textContent = r.price > 0 ? (r.profit < 0 ? '−' + brl(-r.profit) : brl(r.profit)) : '—';
   $('r-profit').className   = 'mono' + (r.price > 0 && r.profit < 0 ? ' neg' : '');
+  $('strip-bar').innerHTML  = r.price > 0 ? pbarHtml(r) : '';
+  $('strip-leg').hidden     = !(r.price > 0);
+  $('r-profit-lbl').textContent = r.profit < 0 ? 'prejuízo' : 'sobra pra você';
+  $('r-profit-dot').className   = r.profit < 0 ? 'l' : 'p';
 
   $('r-alert').innerHTML =
     (r.warn ? '<div class="alert bad">'+esc(r.warn)+'</div>'
@@ -5315,9 +5365,11 @@ function render(){
     var many = r.qty > 1 && r.cost > 0;
     so.hidden = !many;
     if(many){
-      so.innerHTML = '<span>Custo de ' + r.qty + ' ' + unitWord(r.qty, r.parts) + '</span>' +
-                     '<span><b>' + brl(r.cost * r.qty) + '</b>' +
-                     (r.price > 0 ? '<span class="ov">venda <span class="mono">' + brl(r.price * r.qty) + '</span></span>' : '') + '</span>';
+      so.innerHTML = '<span>Pedido de ' + r.qty + ' ' + unitWord(r.qty, r.parts) + '</span>' +
+                     (r.price > 0
+                       ? '<span><b>' + brl(r.price * r.qty) + '</b>' +
+                         '<span class="ov">sobra pra você <span class="mono">' + brl(r.profit * r.qty) + '</span></span></span>'
+                       : '<span><b>custo ' + brl(r.cost * r.qty) + '</b></span>');
     }
   }
   /* cabem N por mesa: o que a impressora rende cada vez que é montada. Fica
@@ -5339,16 +5391,11 @@ function render(){
   $('r-pp').textContent = perPiece && r.price > 0 ? brl(r.pricePiece) : '—';
   $('r-cp').textContent = perPiece && r.cost  > 0 ? brl(r.costPiece)  : '—';
 
-  var rows = [
-    ['Preço de venda', brl(r.price), ''],
-    r.fee > 0 ? ['Taxa de recebimento', '−'+brl(r.fee), 'neg'] : null,
-    ['Custo real ' + (r.parts > 1 ? 'do produto' : 'da peça'), '−'+brl(r.cost), 'neg'],
-    ['Lucro líquido', brl(r.profit) + '  ·  ' + dec(r.realMargin*100,1) + '%', 'pos res']
-  ].filter(Boolean);
-  $('check').innerHTML = rows.map(function(x){
-    return '<div class="cr '+(x[2].indexOf('res')>-1?'res':'')+'"><span>'+x[0]+'</span><span class="v '+(x[2].indexOf('pos')>-1?'pos':(x[2].indexOf('neg')>-1?'neg':''))+'">'+x[1]+'</span></div>';
-  }).join('') +
-  '<p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">Equivale a <b>'+dec(r.realMarkup*100,0)+'% de markup</b> sobre o custo e <b>'+dec(r.realMargin*100,0)+'% de margem</b> sobre o preço.</p>';
+  $('check').innerHTML = resultHtml(r);
+  $('r-mm').innerHTML = r.price > 0
+    ? 'Nos termos técnicos: <b>' + dec(r.realMargin*100,0) + '% de margem</b> (a parte do preço que é lucro), o mesmo que <b>' +
+      dec(r.realMarkup*100,0) + '% de markup</b> (quanto o preço soma em cima do custo).'
+    : '';
 
   paintShape();
   paintMore();
@@ -5394,6 +5441,61 @@ function render(){
   renderTiers(r);
   renderActiveBanner();
   renderOrder();
+}
+
+/* o preço cortado em pedaços, na ordem em que o dinheiro sai: primeiro paga
+   a peça, depois a taxa, e o que sobra é seu. No prejuízo o preço nem chega
+   ao fim do custo, e o pedaço que falta aparece em vermelho. */
+function pbarHtml(r){
+  var c = Math.max(0, r.cost), f = Math.max(0, r.fee), p = r.profit;
+  var parts = p >= 0 ? [['c', c], ['f', f], ['p', p]]
+                     : [['c', Math.max(0, r.price - f)], ['f', f], ['l', -p]];
+  var tot = parts.reduce(function(a, x){ return a + x[1]; }, 0);
+  if(!(tot > 0)) return '';
+  return parts.filter(function(x){ return x[1] > 0.0001; }).map(function(x){
+    return '<i class="' + x[0] + '" style="flex-grow:' + (x[1]/tot*100).toFixed(3) + '"></i>';
+  }).join('');
+}
+/* "lucro" sozinho não diz nada para quem está começando. Cada linha diz em
+   palavras o que é aquele dinheiro, e a frase do fim traduz o percentual em
+   reais: de cada R$ 100 que o cliente paga, quanto fica com você. */
+function resultHtml(r){
+  var one = unitWord(1, r.parts), loss = r.profit < 0;
+  var what = ['filamento', 'energia', 'máquina'];
+  if(r.overhead > 0) what.push('custo fixo');
+  if(r.labor > 0) what.push('seu tempo de mão');
+  if(r.supplies > 0) what.push('insumos');
+  if(r.reserve > 0) what.push('reserva de falhas');
+  var last = what.pop();
+  var row = function(cls, t, d, v){
+    return '<div class="rrow ' + cls + '"><span class="dot"></span><span class="t">' + t + '</span>' +
+           '<span class="v">' + v + '</span><span class="d">' + d + '</span></div>';
+  };
+  var h = '<div class="rq-top"><span class="k">' + (r.usedChosen ? 'Seu preço' : 'Preço sugerido') +
+          ' por ' + one + '</span><span class="v">' + brl(r.price) + '</span></div>' +
+          row('c', 'Paga ' + (r.parts > 1 ? 'o produto' : 'a peça'),
+              'o que ' + (r.parts > 1 ? 'ele' : 'ela') + ' gasta: ' + what.join(', ') + ' e ' + last, brl(r.cost));
+  if(r.fee > 0) h += row('f', 'Taxa', 'fica com a maquininha ou o marketplace', brl(r.fee));
+  h += loss
+    ? row('l', 'Prejuízo', 'o preço não paga o custo: você tira do bolso', '−' + brl(-r.profit))
+    : row('p', 'Sobra pra você', 'é o <b>lucro</b>: o dinheiro que fica no seu bolso depois de pagar tudo', brl(r.profit));
+
+  var say;
+  if(loss){
+    say = 'Cobrando ' + brl(r.price) + ', você <b>perde ' + brl(-r.profit) + '</b> em cada ' + one +
+          '. Suba o preço ou a margem para pelo menos cobrir o custo.';
+  } else {
+    var per100 = Math.round(r.realMargin*100);
+    say = 'De cada <b>R$ 100</b> que o cliente paga, <b>R$ ' + per100 + '</b> ficam com você.';
+    say += r.labor > 0
+      ? ' O seu tempo de mão (' + brl(r.labor) + ') já está pago no custo: o lucro vem por cima dele.'
+      : ' Nenhum minuto do seu trabalho entrou no custo, então esse lucro é também o que você ganha pelo seu tempo.';
+  }
+  if(r.qty > 1){
+    say += '<br>No pedido de ' + r.qty + ' ' + unitWord(r.qty, r.parts) + ': o cliente paga <b>' + brl(r.price*r.qty) + '</b> e ' +
+           (loss ? 'você perde <b>' + brl(-r.profit*r.qty) + '</b>.' : 'sobram <b>' + brl(r.profit*r.qty) + '</b> pra você.');
+  }
+  return h + '<p class="rsay">' + say + '</p>';
 }
 
 /* ============ faixas de quantidade ============ */
@@ -13197,8 +13299,8 @@ var TOUR = [
    d:'<b>Margem</b> é a fatia do preço que sobra para você; <b>markup</b> é o quanto você soma em cima do custo. Não são a mesma coisa — 50% de markup dá só 33% de margem.'},
 
   {view:'calc', sel:'#strip',
-   t:'O custo aparece aqui',
-   d:'Esta faixa acompanha você enquanto digita: em destaque, o <b>custo de uma peça</b> — o que ela gasta de verdade. No canto, menor, a venda sugerida e o lucro que sobraria nela, porque o preço é decisão sua. Quando a quantidade passa de 1, aparece embaixo o <b>custo do pedido inteiro</b>, com a venda ao lado. Se você preferir cobrar um valor redondo, escreva em “preço que eu vou cobrar” e o app recalcula o lucro real.'},
+   t:'O preço aparece aqui',
+   d:'Esta faixa acompanha você enquanto digita: em destaque, o <b>preço</b> para cobrar por peça. Ao lado, quanto <b>sobra pra você</b> (o lucro) e o custo. A barra mostra o preço cortado em dois: cinza paga a peça, verde fica no seu bolso. Com mais de uma peça, aparece embaixo o total do pedido.'},
 
   {view:'calc', sel:'#r-card',
    t:'O resultado',
