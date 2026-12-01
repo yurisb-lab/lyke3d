@@ -1723,3 +1723,10 @@ decisão. Ele passou a aparecer separado em quatro lugares:
 - **Cálculo rápido**: um quadrinho **Só de filamento**.
 
 Nada muda na conta: é o mesmo valor que já entrava no custo.
+
+## 72. "Sobra pra você" passa a se chamar "Sua margem"
+
+Na faixa do topo (*Custo + Sua margem = Preço sugerido*), na linha do pedido,
+no quadro **Quanto cobrar e quanto sobra** e no tutorial, o valor em reais
+que fica com você passou a se chamar **Sua margem**. No prejuízo, continua
+**Prejuízo**. É só o nome: o valor e a conta não mudam.

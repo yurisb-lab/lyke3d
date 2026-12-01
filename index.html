@@ -2236,7 +2236,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
     <div class="eq">
       <div class="eqi c"><span class="k" id="r-cost-lbl">Custo</span><b class="mono" id="r-costbig">—</b></div>
       <span class="op" aria-hidden="true">+</span>
-      <div class="eqi p"><span class="k" id="r-profit-lbl">Sobra pra você</span><b class="mono" id="r-profit">—</b></div>
+      <div class="eqi p"><span class="k" id="r-profit-lbl">Sua margem</span><b class="mono" id="r-profit">—</b></div>
       <span class="op" aria-hidden="true">=</span>
       <div class="eqi t"><span class="k" id="lbl-price-kind">Preço sugerido</span><b class="mono" id="r-price">—</b></div>
     </div>
@@ -5403,7 +5403,7 @@ function render(){
   $('r-price').textContent  = r.price > 0 ? brlP(r.price) : '—';
   $('r-profit').textContent = r.price > 0 ? (r.profit < 0 ? '−' + brl(-r.profit) : brl(r.profit)) : '—';
   $('r-profit').className   = 'mono' + (r.price > 0 && r.profit < 0 ? ' neg' : '');
-  $('r-profit-lbl').textContent = r.price > 0 && r.profit < 0 ? 'Prejuízo' : 'Sobra pra você';
+  $('r-profit-lbl').textContent = r.price > 0 && r.profit < 0 ? 'Prejuízo' : 'Sua margem';
   $('strip-bar').innerHTML  = r.price > 0 ? pbarHtml(r) : '';
   var sf = $('strip-fil');
   sf.hidden = !(r.material > 0);
@@ -5466,7 +5466,7 @@ function render(){
       so.innerHTML = '<span>Pedido de ' + r.qty + ' ' + unitWord(r.qty, r.parts) + '</span>' +
                      (r.price > 0
                        ? '<span><b>' + brl(r.price * r.qty) + '</b>' +
-                         '<span class="ov">sobra pra você <span class="mono">' + brl(r.profit * r.qty) + '</span></span></span>'
+                         '<span class="ov">sua margem <span class="mono">' + brl(r.profit * r.qty) + '</span></span></span>'
                        : '<span><b>custo ' + brl(r.cost * r.qty) + '</b></span>');
     }
   }
@@ -5579,7 +5579,7 @@ function resultHtml(r){
   if(r.fee > 0) h += row('f', 'Taxa', 'fica com a maquininha ou o marketplace', brl(r.fee));
   h += loss
     ? row('l', 'Prejuízo', 'o preço não paga o custo: você tira do bolso', '−' + brl(-r.profit))
-    : row('p', 'Sobra pra você', 'é o <b>lucro</b>: o dinheiro que fica no seu bolso depois de pagar tudo', brl(r.profit));
+    : row('p', 'Sua margem', 'é o seu <b>lucro</b>: o dinheiro que fica no seu bolso depois de pagar tudo', brl(r.profit));
   var rounded = !r.usedChosen && Math.abs(r.exact - r.suggested) > 0.005;
   h += '<div class="rq-sum"><span class="k">= ' + (r.usedChosen ? 'Seu preço' : 'Preço sugerido') + ' por ' + one +
        (r.usedChosen ? '' : '<span class="s">é uma sugestão' + (rounded ? ': a conta deu ' + brl(r.exact) + ', arredondada para cima' : '') + '</span>') +
@@ -5598,7 +5598,7 @@ function resultHtml(r){
   }
   if(r.qty > 1){
     say += '<br>No pedido de ' + r.qty + ' ' + unitWord(r.qty, r.parts) + ': o cliente paga <b>' + brl(r.price*r.qty) + '</b> e ' +
-           (loss ? 'você perde <b>' + brl(-r.profit*r.qty) + '</b>.' : 'sobram <b>' + brl(r.profit*r.qty) + '</b> pra você.');
+           (loss ? 'você perde <b>' + brl(-r.profit*r.qty) + '</b>.' : 'a sua margem é <b>' + brl(r.profit*r.qty) + '</b>.');
   }
   return h + '<p class="rsay">' + say + '</p>';
 }
@@ -13465,7 +13465,7 @@ var TOUR = [
 
   {view:'calc', sel:'#strip',
    t:'O preço aparece aqui',
-   d:'Esta faixa acompanha você enquanto digita e mostra a conta inteira: <b>custo</b> da peça + o que <b>sobra pra você</b> (o lucro) = o <b>preço</b>. O preço sugerido é só a soma dos dois. A barra desenha a mesma conta: cinza paga a peça, verde fica no seu bolso. Com mais de uma peça, aparece embaixo o total do pedido.'},
+   d:'Esta faixa acompanha você enquanto digita e mostra a conta inteira: <b>custo</b> da peça + a <b>sua margem</b> (o lucro) = o <b>preço</b>. O preço sugerido é só a soma dos dois. A barra desenha a mesma conta: cinza paga a peça, verde fica no seu bolso. Com mais de uma peça, aparece embaixo o total do pedido.'},
 
   {view:'calc', sel:'#r-card',
    t:'O resultado',
