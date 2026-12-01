@@ -938,6 +938,21 @@ details.fold[open]>summary{background:var(--surface2)}
 details.fold>summary span.tag{font-size:12px;font-weight:500;color:var(--ink3);margin-left:auto;margin-right:10px}
 .fold .body{padding:0 var(--pad) var(--pad);border-top:1px solid var(--line);padding-top:16px}
 
+/* sanfona dentro de um cartão: sem sombra própria, para não virar cartão
+   dentro de cartão */
+details.fold.inset{box-shadow:none;margin:14px 0 0;background:transparent}
+details.fold.inset + details.fold.inset{margin-top:10px}
+/* resumo com duas linhas: o nome e, menor, o que mora lá dentro */
+details.fold>summary .sumt{display:flex;flex-direction:column;gap:2px;min-width:0}
+details.fold>summary .sumt small{font-size:12px;font-weight:400;color:var(--ink3)}
+details.fold>summary .help{margin-left:6px;margin-right:auto}
+/* subtítulo dentro de uma sanfona: divide os assuntos sem abrir outra sanfona */
+.subhead{font-size:14px;font-weight:600;color:var(--ink);margin:24px 0 10px;display:flex;align-items:center;gap:8px}
+.subhead:first-child{margin-top:0}
+.subhead .amt{margin-left:auto;font-family:var(--num);font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.subhead .amt .per{font-size:10.5px;color:var(--ink3)}
+.subhead .scope{margin-left:auto}
+
 /* ---------- layer stack (assinatura) ---------- */
 .stackwrap{display:flex;gap:14px;align-items:stretch}
 .stack{
@@ -1021,7 +1036,7 @@ h2.section .amt .per{font-size:10.5px;color:var(--ink3)}
 /* a etiqueta de escopo: diz de quantas peças o bloco inteiro está falando.
    Sem ela, um quadro de números por peça em cima de um pedido de 10 é uma
    armadilha — e era exatamente essa a leitura errada mais fácil de fazer. */
-h2.section .scope{
+h2.section .scope,.subhead .scope{
   margin-left:auto;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;
   color:var(--ink3);background:var(--surface2);border:1px solid var(--line);
   border-radius:999px;padding:3px 9px;white-space:nowrap;
@@ -1980,6 +1995,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 .stackempty svg{width:26px;height:26px;stroke:var(--ink3);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .stackempty .t{font-size:13.5px;font-weight:600;color:var(--ink2)}
 .stackempty .s{font-size:12px;color:var(--ink3);line-height:1.55;max-width:34ch}
+.stackempty[hidden]{display:none}
 .strip.idle .big{color:var(--on-panel-2)}
 
 /* ============================================================
@@ -2242,38 +2258,6 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           </div>
         </div>
       </div>
-      <details class="fold" id="fold-shape">
-        <summary>Várias cores, peças ou mesas? <span class="tag" id="shape-tag"></span></summary>
-        <div class="body">
-          <p class="note" style="margin:0 0 14px">Só mexa aqui se a peça for <b>multicolor</b>, se o produto for <b>montado com várias peças</b> ou se ele ocupar <b>mais de uma mesa</b>. Na maioria das vezes, deixe como está.</p>
-          <div class="field" style="margin:0">
-            <label>Cores da peça<button type="button" class="help" data-h="multicolor" aria-label="O que é isso?">?</button></label>
-            <div class="seg" id="seg-multi">
-              <button type="button" data-v="one" aria-pressed="true">1 filamento</button>
-              <button type="button" data-v="multi" aria-pressed="false">Multicolor / AMS</button>
-            </div>
-          </div>
-          <div class="field" style="margin:14px 0 0">
-            <label>Como o produto é montado<button type="button" class="help" data-h="multipeca" aria-label="O que é isso?">?</button></label>
-            <div class="seg" id="seg-parts">
-              <button type="button" data-v="single" aria-pressed="true">Peça única</button>
-              <button type="button" data-v="set" aria-pressed="false">Montado com várias peças</button>
-            </div>
-          </div>
-          <div class="field" id="fld-parts" style="margin:12px 0 0" hidden>
-            <label for="f-parts">Peças por produto <span class="hint">peças impressas</span></label>
-            <input id="f-parts" type="text" inputmode="decimal" placeholder="quantas peças formam um produto">
-            <p class="note" id="parts-note" style="margin:8px 0 0"></p>
-          </div>
-          <div class="field" style="margin:14px 0 0">
-            <label>Quantas mesas o produto usa<button type="button" class="help" data-h="multimesa" aria-label="O que é isso?">?</button></label>
-            <div class="seg" id="seg-plates">
-              <button type="button" data-v="one" aria-pressed="true">Uma mesa só</button>
-              <button type="button" data-v="many" aria-pressed="false">Mais de uma mesa</button>
-            </div>
-          </div>
-        </div>
-      </details>
 
       <h2 class="section"><span class="stepn">2</span>Peso e tempo</h2>
       <div class="card">
@@ -2378,17 +2362,20 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         </div>
       </div>
 
-      <h2 class="section amtrow"><span class="stepn">4</span>Insumos e acessórios<button type="button" class="help" data-h="insumos" aria-label="O que é isso?">?</button><span class="amt" id="sup-total">R$ 0,00</span></h2>
-      <div class="card">
-        <p class="suphint">Toque para somar da lista — os preços são sugestões, ajuste para o seu custo. A quantidade é por peça.</p>
-        <div class="chips" id="sup-presets"></div>
-        <div id="extras" style="margin-top:14px"></div>
-        <button type="button" class="btn ghost" id="btn-extra">+ Item personalizado</button>
-      </div>
 
-      <details class="fold" id="fold-fine">
-        <summary>Ajuste fino <span class="tag" id="fine-tag"></span></summary>
+
+      <!-- o que nem todo cálculo usa mora aqui, fechado. A etiqueta do resumo
+           diz o que está valendo sem precisar abrir, e a sanfona abre sozinha
+           quando um caso especial liga (arquivo multicolor, produto montado). -->
+      <details class="fold" id="fold-more">
+        <summary><span class="sumt">Mais opções<small>insumos, mão de obra, falhas, várias cores</small></span><span class="tag" id="more-tag"></span></summary>
         <div class="body">
+          <h3 class="subhead">Insumos e acessórios<button type="button" class="help" data-h="insumos" aria-label="O que é isso?">?</button><span class="amt" id="sup-total">R$ 0,00</span></h3>
+          <p class="suphint">Toque para somar. Os preços são sugestões e a quantidade é por peça.</p>
+          <div class="chips" id="sup-presets"></div>
+          <div id="extras" style="margin-top:14px"></div>
+          <button type="button" class="btn ghost" id="btn-extra">+ Item personalizado</button>
+          <h3 class="subhead" id="fine-box">Mão de obra e perdas</h3>
           <div class="row">
             <div class="field">
               <label for="f-waste">Desperdício <span class="hint">%</span><button type="button" class="help" data-h="desperdicio" aria-label="O que é isso?">?</button></label>
@@ -2409,11 +2396,39 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
               <input id="f-finish" type="text" inputmode="decimal" value="0">
             </div>
           </div>
+          <h3 class="subhead" id="shape-box">Várias cores, peças ou mesas</h3>
+          <p class="note" style="margin:0 0 12px">Na maioria das vezes, deixe como está.</p>
+          <div class="field" style="margin:0">
+            <label>Cores da peça<button type="button" class="help" data-h="multicolor" aria-label="O que é isso?">?</button></label>
+            <div class="seg" id="seg-multi">
+              <button type="button" data-v="one" aria-pressed="true">1 filamento</button>
+              <button type="button" data-v="multi" aria-pressed="false">Multicolor / AMS</button>
+            </div>
+          </div>
+          <div class="field" style="margin:14px 0 0">
+            <label>Como o produto é montado<button type="button" class="help" data-h="multipeca" aria-label="O que é isso?">?</button></label>
+            <div class="seg" id="seg-parts">
+              <button type="button" data-v="single" aria-pressed="true">Peça única</button>
+              <button type="button" data-v="set" aria-pressed="false">Montado com várias peças</button>
+            </div>
+          </div>
+          <div class="field" id="fld-parts" style="margin:12px 0 0" hidden>
+            <label for="f-parts">Peças por produto <span class="hint">peças impressas</span></label>
+            <input id="f-parts" type="text" inputmode="decimal" placeholder="quantas peças formam um produto">
+            <p class="note" id="parts-note" style="margin:8px 0 0"></p>
+          </div>
+          <div class="field" style="margin:14px 0 0">
+            <label>Quantas mesas o produto usa<button type="button" class="help" data-h="multimesa" aria-label="O que é isso?">?</button></label>
+            <div class="seg" id="seg-plates">
+              <button type="button" data-v="one" aria-pressed="true">Uma mesa só</button>
+              <button type="button" data-v="many" aria-pressed="false">Mais de uma mesa</button>
+            </div>
+          </div>
         </div>
       </details>
 
-      <h2 class="section"><span class="stepn">5</span>Preço de venda</h2>
-      <p class="suphint">Duas maneiras de chegar ao preço, e elas não brigam: a margem faz o app <b>sugerir</b> um valor; o preço que você escrever embaixo <b>manda</b> e vira o preço da peça.</p>
+      <h2 class="section"><span class="stepn">4</span>Preço de venda</h2>
+      <p class="suphint">A margem faz o app sugerir um preço. Se você escrever um preço embaixo, vale o seu.</p>
       <div class="card">
         <div class="field">
           <div class="seg" id="seg-mode">
@@ -2446,42 +2461,47 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <button type="button" class="btn ghost" id="btn-clear">Limpar campos</button>
       </div>
 
-      <h2 class="section amtrow"><span class="stepn">6</span>Orçamento<button type="button" class="help" data-h="orcamento" aria-label="O que é isso?">?</button><span class="amt" id="ord-total">R$ 0,00</span></h2>
+      <h2 class="section amtrow"><span class="stepn">5</span>Orçamento<button type="button" class="help" data-h="orcamento" aria-label="O que é isso?">?</button><span class="amt" id="ord-total">R$ 0,00</span></h2>
       <div class="card" id="ord-card">
         <div id="ord-items"></div>
         <div class="btnrow" id="ord-addrow" style="margin-top:10px"></div>
 
-        <div class="field" style="margin-top:16px">
-          <label for="o-client-pick">Cliente <span class="hint">— opcional</span><button type="button" class="help" data-h="cliente" aria-label="O que é isso?">?</button></label>
-          <select id="o-client-pick"></select>
-        </div>
-        <div class="field">
-          <label for="o-client">Nome no orçamento</label>
-          <input id="o-client" type="text" placeholder="Ex.: Maria da papelaria">
-        </div>
-        <div class="field">
-          <label for="o-contact">WhatsApp do cliente <span class="hint">— DDD + número</span></label>
-          <input id="o-contact" type="tel" inputmode="tel" placeholder="(11) 91234-5678">
-        </div>
-        <p class="note" id="o-client-msg" style="margin:-6px 0 14px"></p>
-        <div class="discrow" style="margin-bottom:14px">
-          <div class="field">
-            <label for="o-discount">Desconto</label>
-            <input id="o-discount" type="text" inputmode="decimal" placeholder="0">
+        <details class="fold inset" id="fold-ocli">
+          <summary>Cliente, desconto e frete <span class="tag" id="ocli-tag"></span></summary>
+          <div class="body">
+            <div class="field">
+              <label for="o-client-pick">Cliente <span class="hint">— opcional</span><button type="button" class="help" data-h="cliente" aria-label="O que é isso?">?</button></label>
+              <select id="o-client-pick"></select>
+            </div>
+            <div class="field">
+              <label for="o-client">Nome no orçamento</label>
+              <input id="o-client" type="text" placeholder="Ex.: Maria da papelaria">
+            </div>
+            <div class="field">
+              <label for="o-contact">WhatsApp do cliente <span class="hint">— DDD + número</span></label>
+              <input id="o-contact" type="tel" inputmode="tel" placeholder="(11) 91234-5678">
+            </div>
+            <p class="note" id="o-client-msg" style="margin:-6px 0 14px"></p>
+            <div class="discrow" style="margin-bottom:14px">
+              <div class="field">
+                <label for="o-discount">Desconto</label>
+                <input id="o-discount" type="text" inputmode="decimal" placeholder="0">
+              </div>
+              <div class="seg" id="seg-disc">
+                <button type="button" data-v="brl" aria-pressed="true">R$</button>
+                <button type="button" data-v="pct" aria-pressed="false">%</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="o-shipping">Frete / entrega <span class="hint">R$</span></label>
+              <input id="o-shipping" type="text" inputmode="decimal" placeholder="0">
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="o-note">Observações <span class="hint">— entram no orçamento</span></label>
+              <input id="o-note" type="text" placeholder="Ex.: entrega em 5 dias úteis, cor a combinar">
+            </div>
           </div>
-          <div class="seg" id="seg-disc">
-            <button type="button" data-v="brl" aria-pressed="true">R$</button>
-            <button type="button" data-v="pct" aria-pressed="false">%</button>
-          </div>
-        </div>
-        <div class="field">
-          <label for="o-shipping">Frete / entrega <span class="hint">R$</span></label>
-          <input id="o-shipping" type="text" inputmode="decimal" placeholder="0">
-        </div>
-        <div class="field" style="margin-bottom:0">
-          <label for="o-note">Observações <span class="hint">— entram no orçamento</span></label>
-          <input id="o-note" type="text" placeholder="Ex.: entrega em 5 dias úteis, cor a combinar">
-        </div>
+        </details>
 
         <div class="osum" id="ord-sum"></div>
       </div>
@@ -3339,37 +3359,49 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
          (conferência), como o custo foi montado (memória) e só então os
          números de comparação, que são os menos urgentes. -->
     <div class="card" id="r-card">
-      <h2 class="section amtrow" style="margin-top:0">Camadas do preço<button type="button" class="help" data-h="camadas" aria-label="O que é isso?">?</button><span class="scope" id="r-scope1">por peça</span></h2>
-      <div class="stackwrap">
-        <div class="stack" id="stack"></div>
-        <div class="legend" id="legend"></div>
+      <h2 class="section amtrow" style="margin-top:0">Resultado<button type="button" class="help" data-h="conferencia" aria-label="O que é isso?">?</button><span class="scope" id="r-scope2">por peça</span></h2>
+      <div class="stackempty" id="r-empty">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/></svg>
+        <span class="t">O preço aparece aqui</span>
+        <span class="s">Informe as gramas e o tempo da peça, ou mande o arquivo do fatiador.</span>
       </div>
-      <h2 class="section amtrow">Conferência<button type="button" class="help" data-h="conferencia" aria-label="O que é isso?">?</button><span class="scope" id="r-scope2">por peça</span></h2>
-      <div class="check" id="check"></div>
-      <details class="fold" id="fold-fx" style="margin:14px 0 0">
-        <summary>Como esse custo foi montado</summary>
-        <div class="body"><div class="fx" id="fx"></div></div>
-      </details>
-      <h2 class="section">Números de referência</h2>
-      <div class="mini">
-        <div><span class="k">Preço por grama</span><span class="v" id="r-pg">—</span></div>
-        <div><span class="k">Preço por hora</span><span class="v" id="r-ph">—</span></div>
-        <div><span class="k">Lucro / hora<button type="button" class="help" data-h="lucrohora" aria-label="O que é isso?">?</button></span><span class="v" id="r-lph">—</span></div>
-        <div id="mini-pp" hidden><span class="k">Preço por peça</span><span class="v" id="r-pp">—</span></div>
-        <div id="mini-cp" hidden><span class="k">Custo por peça</span><span class="v" id="r-cp">—</span></div>
+      <div id="r-full">
+        <div class="check" id="check"></div>
+        <details class="fold inset" id="fold-detail">
+          <summary>Ver detalhes da conta</summary>
+          <div class="body">
+            <h3 class="subhead">Para onde vai o dinheiro<button type="button" class="help" data-h="camadas" aria-label="O que é isso?">?</button><span class="scope" id="r-scope1">por peça</span></h3>
+            <div class="stackwrap">
+              <div class="stack" id="stack"></div>
+              <div class="legend" id="legend"></div>
+            </div>
+            <h3 class="subhead">Números de referência</h3>
+            <div class="mini" style="margin-top:0">
+              <div><span class="k">Preço por grama</span><span class="v" id="r-pg">—</span></div>
+              <div><span class="k">Preço por hora</span><span class="v" id="r-ph">—</span></div>
+              <div><span class="k">Lucro / hora<button type="button" class="help" data-h="lucrohora" aria-label="O que é isso?">?</button></span><span class="v" id="r-lph">—</span></div>
+              <div id="mini-pp" hidden><span class="k">Preço por peça</span><span class="v" id="r-pp">—</span></div>
+              <div id="mini-cp" hidden><span class="k">Custo por peça</span><span class="v" id="r-cp">—</span></div>
+            </div>
+            <h3 class="subhead">Como o custo foi montado</h3>
+            <div class="fx" id="fx"></div>
+          </div>
+        </details>
+        <details class="fold inset" id="fold-tiers">
+          <summary>Preço por quantidade<button type="button" class="help" data-h="faixas" aria-label="O que é isso?">?</button></summary>
+          <div class="body">
+            <div id="tiers"></div>
+            <div class="tierfoot">
+              <div class="field">
+                <label for="s-tiers">Faixas <span class="hint">— quantidades</span></label>
+                <input id="s-tiers" type="text" inputmode="numeric" placeholder="1, 10, 50">
+              </div>
+              <button type="button" class="btn" id="btn-tier-copy">Copiar</button>
+            </div>
+            <p class="note" id="tier-note"></p>
+          </div>
+        </details>
       </div>
-    </div>
-    <h2 class="section">Preço por faixa de quantidade<button type="button" class="help" data-h="faixas" aria-label="O que é isso?">?</button></h2>
-    <div class="card">
-      <div id="tiers"></div>
-      <div class="tierfoot">
-        <div class="field">
-          <label for="s-tiers">Faixas <span class="hint">— quantidades</span></label>
-          <input id="s-tiers" type="text" inputmode="numeric" placeholder="1, 10, 50">
-        </div>
-        <button type="button" class="btn" id="btn-tier-copy">Copiar</button>
-      </div>
-      <p class="note" id="tier-note"></p>
     </div>
   </div>
 </main>
@@ -4009,8 +4041,8 @@ var HELP = {
   kwh:{t:'Tarifa de energia', d:'O valor do kWh na SUA conta de luz, já com impostos e bandeira — não a tarifa "seca" da ANEEL. Divida o total da conta pelo consumo em kWh para achar.', e:''},
   hora:{t:'Valor da sua hora', d:'Quanto vale uma hora do seu trabalho. Só conta o tempo com a mão na peça — a impressora imprime sozinha e não precisa de você ao lado.', e:''},
   taxa:{t:'Taxa sobre a venda', d:'Percentual que a maquininha, o Pix taxado ou o marketplace tiram do preço. Deixe 0 para venda direta no Pix ou dinheiro. O app calcula por divisão, porque a taxa incide sobre o preço final.', e:''},
-  camadas:{t:'Camadas do preço', d:'O preço empilhado como as camadas de uma impressão. Cada faixa é proporcional ao que ela representa no preço. Bateu o olho, você vê pra onde o dinheiro está indo. Este quadro inteiro fala de <b>uma unidade</b> — é o que diz a etiqueta ao lado do título. O total do pedido fica na faixa do preço, lá em cima, e o do orçamento no fim da calculadora.', e:''},
-  conferencia:{t:'Conferência', d:'O caminho de volta do dinheiro: do preço de etiqueta, tira a taxa, tira o custo real, e sobra o lucro líquido. É esse painel que dá confiança no número. Como as camadas logo acima, ele fala de <b>uma unidade</b>, não do pedido.', e:''},
+  camadas:{t:'Para onde vai o dinheiro', d:'O preço empilhado como as camadas de uma impressão: cada faixa é proporcional ao que ela representa no preço. Tudo aqui é de <b>uma unidade</b>. O total do pedido fica na faixa lá em cima.', e:''},
+  conferencia:{t:'Resultado', d:'O caminho de volta do dinheiro: do preço de etiqueta, tira a taxa, tira o custo real, e sobra o lucro líquido. Ele fala de <b>uma unidade</b>, não do pedido. Em <b>Ver detalhes da conta</b> você vê de onde saiu cada parte do custo.', e:''},
   stl:{t:'Link do modelo', d:'Onde você baixou ou comprou o STL: MakerWorld, Printables, Thingiverse, Cults, Patreon. Serve pra reimprimir sem caçar o arquivo e pra conferir a licença antes de vender.', e:''},
   fillinha:{t:'Marca e linha', d:'O preço do rolo depende da marca e da linha, não da cor: o PLA branco e o PLA vermelho da mesma marca custam igual. Por isso um cadastro só vale para todas as cores daquela linha. Crie outro cadastro só quando o preço muda — a linha premium, o silk, o dual color ou o tricolor da mesma marca. O apelido se monta sozinho com a marca, o material e a linha, até você trocar por outro. Com o estoque ligado, ele soma todos os rolos dessa linha, de qualquer cor.', e:'Voolt PLA → todas as cores, R$ 99\nVoolt PLA Silk → R$ 129\nVoolt PLA Tricolor → R$ 159'},
   filcor:{t:'Cor do rolo', d:'Não entra no preço. Deixe em "Qualquer cor" quando o cadastro vale para todas as cores da marca — é o normal. Escolha uma cor só se quiser separar um rolo específico, por exemplo para controlar o estoque dele à parte. Na importação do fatiador, a cor de cada linha do multicolor vem do próprio arquivo.', e:''},
@@ -5163,17 +5195,30 @@ function paintPlates(r){
    quando um caso especial acaba de ligar (um arquivo multicolor, um produto
    do catálogo montado) — ligar escondido seria pior que mostrar demais. */
 var shapeWas = '';
-function paintShape(){
-  var tag = $('shape-tag'), fold = $('fold-shape');
-  if(!tag || !fold) return;
+function shapeOn(){
   var parts = partsCount(), on = [];
   if(multi) on.push('multicolor');
   if(parts > 1) on.push('montado, ' + parts + ' peças');
   if(multiPlate) on.push('várias mesas');
-  var now = on.join(' · ');
-  tag.textContent = now;
+  return on;
+}
+function paintShape(){
+  var fold = $('fold-more');
+  if(!fold) return;
+  var now = shapeOn().join(' · ');
   if(now && now !== shapeWas && !shapeWas) fold.open = true;
   shapeWas = now;
+}
+/* "Mais opções" fica fechada: a etiqueta conta o que lá dentro está mexendo
+   no preço, para ninguém achar que um custo escondido sumiu da conta */
+function paintMore(){
+  var tag = $('more-tag');
+  if(!tag) return;
+  var on = shapeOn(), sup = extrasTotal(extras);
+  if(sup > 0) on.unshift('insumos ' + brl(sup));
+  var lab = num($('f-prep').value) + num($('f-finish').value);
+  if(lab > 0) on.push(dec(lab,0) + ' min de mão');
+  tag.textContent = on.join(' · ');
 }
 /* entrar e sair do modo sem perder o que já está na tela: a primeira mesa nasce
    com o peso e o tempo que já estavam digitados, e ao voltar para uma mesa só a
@@ -5229,19 +5274,13 @@ function render(){
   var shown = BANDS.map(function(b){ return {b:b, v: Math.max(0, r[b.k]||0)}; }).filter(function(x){ return x.v > 0.0001; });
   var sum = shown.reduce(function(a,x){ return a + x.v; }, 0) || 1;
 
-  /* nada preenchido ainda: a pilha e a legenda dão lugar a um recado, senão a
-     coluna cinza vazia e uma fileira de travessões parecem tela quebrada */
-  var wrap = document.querySelector('#r-card .stackwrap');
-  wrap.classList.toggle('empty', !shown.length);
+  /* nada preenchido ainda: o resultado inteiro dá lugar a um recado, senão
+     uma fileira de R$ 0,00 parece tela quebrada */
+  var has = shown.length > 0;
+  $('r-empty').hidden = has;
+  $('r-full').hidden = !has;
   $('strip').classList.toggle('idle', !(r.cost > 0));
-  if(!shown.length){
-    wrap.innerHTML = '<div class="stackempty">'+
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/></svg>'+
-      '<span class="t">O preço aparece aqui</span>'+
-      '<span class="s">Informe as gramas e o tempo da peça — ou arraste o arquivo do fatiador — e a pilha mostra para onde vai cada real.</span></div>';
-  } else {
-  /* o recado ocupou o lugar da pilha: remonta os dois nós antes de pintar */
-  if(!$('stack')) wrap.innerHTML = '<div class="stack" id="stack"></div><div class="legend" id="legend"></div>';
+  if(has){
   $('stack').innerHTML = shown.map(function(x){
     return '<div class="band" style="flex-grow:'+(x.v/sum*100).toFixed(3)+';background:'+x.b.c+'" title="'+x.b.n+'"></div>';
   }).join('');
@@ -5311,8 +5350,8 @@ function render(){
   }).join('') +
   '<p style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">Equivale a <b>'+dec(r.realMarkup*100,0)+'% de markup</b> sobre o custo e <b>'+dec(r.realMargin*100,0)+'% de margem</b> sobre o preço.</p>';
 
-  $('fine-tag').textContent = dec(num($('f-waste').value),0)+'% desp · '+dec(num($('f-fail').value),0)+'% falhas';
   paintShape();
+  paintMore();
   $('fx').innerHTML = fxHtml(r);
 
   /* preço escolhido */
@@ -5417,7 +5456,7 @@ function renderTiers(r){
                            : 'A margem é a mesma em todas as faixas — o desconto vem do custo, não do seu lucro.');
   var note;
   if(!(r.prepTotal > 0)){
-    note = 'Todas as faixas dão o mesmo preço porque o <b>preparo</b> está em 0 min. Preencha os minutos de fatiar, limpar a mesa e ligar no <b>Ajuste fino</b> — é ele que se dilui no lote.';
+    note = 'Todas as faixas dão o mesmo preço porque o <b>preparo</b> está em 0 min. Preencha os minutos de fatiar, limpar a mesa e ligar em <b>Mais opções › Mão de obra e perdas</b>: é ele que se dilui no lote.';
   } else if(r.plateN > 0){
     /* quem já ocupa mesas inteiras não divide mesa com ninguém: o preparo não
        se dilui no lote, ele se multiplica. Prometer desconto aqui seria mentira. */
@@ -5650,6 +5689,16 @@ function renderOrderClientMsg(){
   }
 }
 
+/* a sanfona do cliente fica fechada; a etiqueta mostra o que já está nela */
+function paintOcliTag(){
+  var tag = $('ocli-tag');
+  if(!tag) return;
+  var o = S.order, on = [];
+  if(String(o.client || '').trim()) on.push(String(o.client).trim());
+  if(num(o.discount) > 0) on.push('desconto');
+  if(num(o.shipping) > 0) on.push('frete ' + brl(num(o.shipping)));
+  tag.textContent = on.join(' · ');
+}
 function refreshOrderInputs(){
   var o = S.order;
   var set = function(id, v){ var el = $(id); if(el && document.activeElement !== el) el.value = v; };
@@ -5669,6 +5718,7 @@ function refreshOrderInputs(){
 
 function renderOrder(){
   var o = S.order, lines = orderLines(), t = orderTotals(lines, o);
+  paintOcliTag();
   var el = $('ord-items');
 
   if(o.items.length){
@@ -5853,6 +5903,8 @@ function copyText(txt, btn){
 }
 
 function bindOrder(){
+  $('fold-ocli').addEventListener('input', paintOcliTag);
+  $('fold-ocli').addEventListener('change', paintOcliTag);
   $('o-note').addEventListener('input', function(){ S.order.note = this.value; persist(); });
 
   /* Escolher na lista preenche nome e WhatsApp e prende o orçamento à ficha.
@@ -5986,6 +6038,7 @@ function paintSupTotal(){
   if(!el) return;
   var t = extrasTotal(extras);
   el.innerHTML = esc(brl(t)) + (t > 0 ? '<span class="per">/' + esc(unitWord(1, partsCount())) + '</span>' : '');
+  paintMore();
 }
 function refreshExtraRow(i){
   var row = $('extras').children[i];
@@ -13131,8 +13184,8 @@ var TOUR = [
    t:'Produto montado com várias peças',
    d:'Caixa com tampa, boneco articulado, organizador em módulos: se o produto só fica pronto depois de juntar as peças, marque <b>Montado</b> e diga quantas são. Gramas, tempo e preço passam a valer pelo <b>conjunto inteiro</b>, e o app conta o espaço na mesa em <b>peças</b> — que é o que decide se o preço cai no lote. O <b>custo por peça</b> e o <b>preço por peça</b> aparecem no quadro do resultado, ao lado do preço do conjunto.'},
 
-  {view:'calc', sel:'#fold-fine',
-   t:'Ajuste fino',
+  {view:'calc', sel:'#fine-box',
+   t:'Mão de obra e perdas',
    d:'Desperdício, reserva de falhas e os minutos que você gasta <b>com a mão</b> na peça: preparo por lote e acabamento por peça. Em peça pequena, o acabamento costuma ser o maior custo de todos.'},
 
   {view:'calc', sel:'#sup-presets',
@@ -13148,8 +13201,8 @@ var TOUR = [
    d:'Esta faixa acompanha você enquanto digita: em destaque, o <b>custo de uma peça</b> — o que ela gasta de verdade. No canto, menor, a venda sugerida e o lucro que sobraria nela, porque o preço é decisão sua. Quando a quantidade passa de 1, aparece embaixo o <b>custo do pedido inteiro</b>, com a venda ao lado. Se você preferir cobrar um valor redondo, escreva em “preço que eu vou cobrar” e o app recalcula o lucro real.'},
 
   {view:'calc', sel:'#r-card',
-   t:'Camadas do preço e conferência',
-   d:'A barra mostra para onde o dinheiro está indo: filamento, energia, máquina, mão de obra, insumos e lucro. Logo abaixo, a conferência refaz o caminho de volta — do preço de etiqueta até o que entra no bolso.'},
+   t:'O resultado',
+   d:'O preço de venda, o custo e o <b>lucro que sobra</b>, numa conta só. Em <b>Ver detalhes da conta</b> está para onde vai cada real: filamento, energia, máquina, mão de obra, insumos e lucro.'},
 
   {view:'calc', sel:'#tiers',
    t:'Preço por faixa de quantidade',
@@ -13263,8 +13316,8 @@ function tourGo(i){
 
   /* o alvo pode morar numa sanfona fechada: abre antes de procurar */
   each([].concat(st.sel || []), function(q){
-    var t = document.querySelector(q), d = t && t.closest && t.closest('details:not([open])');
-    if(d) d.open = true;
+    var t = document.querySelector(q);
+    for(var d = t; d; d = d.parentElement){ if(d.tagName === 'DETAILS') d.open = true; }
   });
   var el = tourTarget(st.sel);
   if(el){
@@ -13345,6 +13398,17 @@ function placeStrip(){
   var s = $('strip');
   if(mqWide.matches){ if(s.parentNode !== $('col-b')) $('col-b').insertBefore(s, $('col-b').firstChild); }
   else { if(s.parentNode !== $('main')) $('main').insertBefore(s, $('col-a')); }
+  /* o resultado vem logo depois do preço de venda no celular — no fim da
+     coluna, depois do orçamento inteiro, ninguém achava a resposta */
+  var al = $('r-alert'), rc = $('r-card'), save = $('btn-save-product').parentNode;
+  if(mqWide.matches){
+    if(rc.parentNode !== $('col-b')){
+      $('col-b').appendChild(al); $('col-b').appendChild(rc);
+    }
+  } else if(rc.parentNode !== save.parentNode){
+    save.parentNode.insertBefore(al, save);
+    save.parentNode.insertBefore(rc, save);
+  }
 }
 if(mqWide.addEventListener) mqWide.addEventListener('change', placeStrip);
 else if(mqWide.addListener) mqWide.addListener(placeStrip);

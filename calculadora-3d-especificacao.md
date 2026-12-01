@@ -1566,3 +1566,44 @@ completo para mandar ou imprimir:
   foto.
 
 Nada muda nos dados gravados.
+
+---
+
+# Adendo — Calculadora enxuta: o essencial aberto, o resto em "Mais opções"
+
+## 62. O problema
+
+Os seis passos deixaram a ordem certa, mas a tela continuava comprida demais:
+no celular eram mais de 5 mil pixels. E o resultado vinha em **quatro quadros**
+que contavam a mesma conta de jeitos diferentes (camadas, conferência, números
+de referência e faixas de quantidade), embaixo do orçamento inteiro.
+
+## 63. O que entrou
+
+- **Cinco passos à vista**: **1 A peça**, **2 Peso e tempo**, **3 Quantidade**,
+  **4 Preço de venda** e **5 Orçamento**. Peso, tempo, *1 peça / a mesa toda*
+  e *cabem por mesa* continuam abertos, porque o arquivo fatiado mexe neles.
+- Uma sanfona **Mais opções**, entre a quantidade e o preço, guarda o que nem
+  todo cálculo usa, separado por subtítulos: **Insumos e acessórios**, **Mão de
+  obra e perdas** (o antigo *Ajuste fino*) e **Várias cores, peças ou mesas**.
+  A etiqueta do título diz o que lá dentro está mexendo no preço (*insumos
+  R$ 0,35 · multicolor · 15 min de mão*). Ela abre sozinha quando um caso
+  especial liga, como já fazia a sanfona das cores.
+- **Um resultado só.** O quadro **Resultado** mostra preço de venda, taxa,
+  custo e **lucro líquido**. O resto foi para duas sanfonas fechadas: **Ver
+  detalhes da conta** (para onde vai o dinheiro, números de referência e como
+  o custo foi montado) e **Preço por quantidade**. Sem gramas nem tempo, o
+  quadro inteiro vira um recado dizendo o que preencher.
+- **No celular, o resultado vem logo depois do preço de venda**, antes do
+  orçamento. No computador ele continua na coluna da direita.
+- No orçamento, cliente, WhatsApp, desconto, frete e observações ficam numa
+  sanfona **Cliente, desconto e frete**. A etiqueta mostra o que já está
+  preenchido (*Maria · frete R$ 15,00*).
+- Textos explicativos mais curtos no passo do preço e nas ajudas.
+- O tutorial abre todas as sanfonas em volta do alvo, mesmo uma dentro da
+  outra.
+
+## 64. Compatibilidade
+
+Nenhum campo, fórmula ou dado muda. Os `id`s dos campos são os mesmos e a
+conta sai igual. Nenhum orçamento ou produto salvo muda de valor.
