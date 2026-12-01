@@ -1644,3 +1644,56 @@ vinha.
 ## 67. Compatibilidade
 
 Só a exibição muda. Fórmulas, campos e dados salvos continuam iguais.
+
+## 68. Revisão: a conta à vista, sem número dominante
+
+Com o preço sugerido como número grande, a sugestão parecia ser a resposta, e
+o lucro voltava a ficar escondido. A faixa do topo passou a mostrar a **conta
+inteira com os três valores do mesmo tamanho**:
+
+**Custo + Sobra pra você = Preço sugerido** (ou *Seu preço*)
+
+- Com taxa de recebimento, o primeiro valor vira **Custo + taxa**, para a
+  soma continuar batendo.
+- No prejuízo, o do meio vira **Prejuízo**, em vermelho e negativo
+  (*R$ 17,80 + −R$ 5,80 = R$ 12,00*).
+- A fonte acompanha a largura do quadro e diminui quando algum valor passa
+  de R$ 1.000, para os três caberem numa linha só.
+- No quadro **Quanto cobrar e quanto sobra**, o preço saiu do topo e virou a
+  última linha, como o total de uma soma: *= Preço sugerido por peça — a soma
+  das linhas acima*.
+
+---
+
+# Adendo — Preço sugerido fechado e margem padrão de 50%
+
+## 69. O que entrou
+
+- **Preço fechado, sempre para cima.** O preço sugerido sobe para o próximo
+  real inteiro cujo último dígito está na lista de **Meus números › Preço de
+  venda › Preço sugerido termina em**. Padrão: **2, 4, 5, 7, 8, 0**.
+  Exemplos: R$ 13,45 → R$ 14; R$ 21,10 → R$ 22; R$ 36,80 → R$ 37. Com a
+  lista *5, 0*: R$ 13,45 → R$ 15. Campo vazio desliga o arredondamento.
+- O que o arredondamento acrescenta vai para **Sobra pra você**: o custo não
+  muda, então a conta *custo + sobra = preço* continua batendo.
+- Vale para o preço sugerido da calculadora, do **Cálculo rápido**, da
+  **ficha do produto** e de cada faixa de **Preço por quantidade**. Um preço
+  escrito à mão em *Preço que eu vou cobrar* **nunca** é arredondado.
+- Os valores alternativos sob *Preço que eu vou cobrar* passam a ser os
+  próximos preços fechados permitidos (ex.: R$ 38, R$ 40, R$ 42), sem os
+  antigos *,90*.
+- Preço fechado aparece sem centavos: **R$ 37**, não *R$ 37,00*.
+- **Aviso de sugestão**: a nota sob o preço diz *É só uma sugestão*, mostra a
+  conta exata (*a conta deu R$ 35,61 e foi arredondada para cima*), e a linha
+  do total no quadro do resultado repete isso.
+- **Margem padrão**, em **Meus números › Preço de venda**, com padrão
+  **50%**. É a margem com que a calculadora começa (antes era 40% fixo) e a
+  que um produto sem margem gravada usa. Mudá-la atualiza a calculadora
+  aberta.
+
+## 70. Compatibilidade
+
+Quem já usava o app ganha os padrões novos (50% e 2, 4, 5, 7, 8, 0) na
+primeira abertura. Orçamentos e pedidos salvos guardam o preço que tinham.
+Produtos guardam o preço gravado; o sugerido novo aparece quando forem
+recalculados.
