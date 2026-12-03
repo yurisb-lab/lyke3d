@@ -2346,13 +2346,25 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
              filtro (só no computador) é o bindImport. -->
         <input type="file" id="gc-file" hidden>
         <div id="gc-msg"></div>
+        <!-- a pergunta vem ANTES dos números: fatiar a mesa cheia é o jeito
+             certo de medir (aquecimento, calibração e troca de cor acontecem
+             uma vez por mesa), e quem fatiou a mesa precisa dizer logo ali
+             quantas peças ela tem — é por isso que o peso e o tempo dividem -->
+        <div class="field" id="fld-scope" style="margin:0 0 14px">
+          <label>Você fatiou<button type="button" class="help" data-h="escopo" aria-label="O que é isso?">?</button></label>
+          <div class="seg" id="seg-scope">
+            <button type="button" data-v="unit" aria-pressed="true">1 peça</button>
+            <button type="button" data-v="plate" aria-pressed="false">A mesa cheia</button>
+          </div>
+        </div>
+        <div id="perplate-slot-2"></div>
         <div class="row" id="row-gh">
           <div class="field" id="fld-grams">
-            <label for="f-grams">Gramas<button type="button" class="help" data-h="gramas" aria-label="O que é isso?">?</button></label>
+            <label for="f-grams"><span id="lbl-grams">Gramas</span><button type="button" class="help" data-h="gramas" aria-label="O que é isso?">?</button></label>
             <input id="f-grams" type="text" inputmode="decimal" placeholder="82">
           </div>
           <div class="field">
-            <label for="f-h">Horas</label>
+            <label for="f-h" id="lbl-h">Horas</label>
             <input id="f-h" type="text" inputmode="decimal" placeholder="9">
           </div>
           <div class="field">
@@ -2360,6 +2372,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
             <input id="f-m" type="text" inputmode="decimal" placeholder="0">
           </div>
         </div>
+        <p class="note" id="scope-note" style="margin:0 0 4px" hidden></p>
         <!-- as mesas do produto: uma linha por placa fatiada, com o peso e o
              tempo que o fatiador mostrou para cada uma -->
         <div id="plate-box" hidden>
@@ -2382,13 +2395,6 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <!-- o filamento é o gasto que dá para ver na hora, antes de qualquer
              outra decisão: assim que existe peso, ele aparece aqui -->
         <div class="filbox" id="fil-box" hidden></div>
-        <div class="field" id="fld-scope" style="margin:14px 0 0">
-          <label>Esse peso e esse tempo são de<button type="button" class="help" data-h="escopo" aria-label="O que é isso?">?</button></label>
-          <div class="seg" id="seg-scope">
-            <button type="button" data-v="unit" aria-pressed="true">1 peça</button>
-            <button type="button" data-v="plate" aria-pressed="false">A mesa toda</button>
-          </div>
-        </div>
         <details class="fold" id="gc-more" style="margin:14px 0 0">
           <summary>Sem arquivo ou com dúvida no arquivo</summary>
           <div class="body">
@@ -2433,10 +2439,12 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           <label id="lbl-qty" for="f-qty">Quantidade de peças</label>
           <input id="f-qty" type="text" inputmode="decimal" value="1">
         </div>
+        <div id="perplate-slot-3">
         <div class="field" id="fld-perplate" style="margin:14px 0 0">
-          <label for="f-perplate">Cabem por mesa <span class="hint" id="lbl-perplate-hint">peças — opcional</span><button type="button" class="help" data-h="pormesa" aria-label="O que é isso?">?</button></label>
+          <label for="f-perplate"><span id="lbl-perplate">Cabem por mesa</span> <span class="hint" id="lbl-perplate-hint">peças — opcional</span><button type="button" class="help" data-h="pormesa" aria-label="O que é isso?">?</button></label>
           <input id="f-perplate" type="text" inputmode="decimal" placeholder="quantas cabem de uma vez">
           <p class="note" id="perplate-note" style="margin:8px 0 0"></p>
+        </div>
         </div>
       </div>
 
@@ -2766,7 +2774,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           <label>Os valores acima são para<button type="button" class="help" data-h="escopo" aria-label="O que é isso?">?</button></label>
           <div class="seg" id="seg-pd-scope">
             <button type="button" data-v="unit" aria-pressed="true">1 peça</button>
-            <button type="button" data-v="plate" aria-pressed="false">A mesa toda</button>
+            <button type="button" data-v="plate" aria-pressed="false">A mesa cheia</button>
           </div>
         </div>
         <div class="field">
@@ -3773,7 +3781,7 @@ var extras = [];
 var multi = false;
 var mats = [];
 var purgeStr = '';
-var scope = 'unit';
+var scope = S.settings.scopePref === 'plate' ? 'plate' : 'unit';
 /* produto montado: um produto pronto só existe depois de juntar várias peças
    impressas (caixa e tampa, boneco articulado, organizador em módulos). Peça
    passa a ser o que ocupa a mesa, e produto o que o cliente compra. */
@@ -4126,8 +4134,8 @@ var HELP = {
   margem:{t:'Margem × Markup', d:'Margem é a fatia do PREÇO que sobra pra você. Markup é o quanto você soma EM CIMA do custo. Os dois números são diferentes — 50% de markup dá só 33% de margem.', e:'Custo R$ 29,03\n50% de markup → R$ 43,55\n50% de margem → R$ 58,06'},
   calcnaficha:{t:'Produção e custo', d:'Mande o arquivo fatiado (.gcode ou .3mf) no topo do bloco e o produto é gravado com peso, tempo, cores, placas e quantas peças cabem na mesa, tudo lido do arquivo. Sem arquivo, digite os números: é a mesma conta da calculadora, dentro da ficha do produto. Mude o peso, o tempo, as mesas, a quantidade ou a margem e o custo, o preço sugerido e o lucro aparecem na hora, sem precisar abrir a calculadora e voltar. Enquanto você não tocar em "Gravar no produto", nada fica gravado — o que está na tela é uma simulação, e o botão fica marcado enquanto houver mudança pendente. Se você sair pelo "Salvar e voltar ao catálogo" com o cálculo pendente, ele é gravado antes de fechar. Os outros números do produto (desperdício, falhas, preparo, acabamento e insumos) continuam vindo do que está salvo; para mexer neles, use "Abrir na calculadora", no fim do bloco.', e:''},
   precofinal:{t:'Preço que eu vou cobrar', d:'O app sugere um preço matemático. Aqui você grava o preço redondo que realmente vai praticar (R$ 49,90 em vez de R$ 48,38). A conferência recalcula o lucro real com o SEU preço, e ele fica salvo no produto.', e:''},
-  gramas:{t:'Gramas da peça', d:'O número que o fatiador mostra depois de fatiar. Se o valor for da mesa cheia, marque "a mesa toda" abaixo que o app divide por quantas cabem na mesa.', e:''},
-  escopo:{t:'1 peça ou a mesa toda', d:'Se você fatiou uma peça só, deixe em "1 peça". Se fatiou a mesa cheia com várias, marque "a mesa toda" e diga em "cabem por mesa" quantas peças ela tem — o app divide gramas e horas por esse número. Com "cabem por mesa" em branco, divide pela quantidade.', e:''},
+  gramas:{t:'Gramas', d:'O número que o fatiador mostra depois de fatiar. Com "A mesa cheia" marcado em cima, é o peso da mesa inteira, e o app divide pelas peças que estão nela.', e:''},
+  escopo:{t:'1 peça ou a mesa cheia', d:'O jeito mais certo é fatiar a MESA CHEIA, do jeito que ela vai ser impressa, e digitar o peso e o tempo que o fatiador mostra para ela. Aquecer, calibrar, a primeira camada e (no multicolor) cada troca de cor acontecem uma vez por mesa — por camada, não por peça. Por isso uma peça fatiada sozinha costuma pesar e demorar bem mais do que a sua parte numa mesa cheia, e o custo sai inflado. Marque "A mesa cheia", digite o peso e o tempo da mesa e quantas peças tem nela: o app divide sozinho. Ressalva: o preço passa a contar que você imprime a mesa inteira. Se o pedido for de 1 e você vai imprimir só 1, fatie 1 peça.', e:'Mesa com 9 ímãs: 113 g e 4 h 44 min\nPor peça: 12,6 g e 32 min\nA mesma peça fatiada sozinha: 18 g e 1 h 01 min'},
   desperdicio:{t:'Desperdício', d:'Purga, brim, raft, suporte e torre de purga. Não vira peça, mas você pagou. Referência de mercado: 5% a 10%. Em multicolor com AMS, use o valor real do fatiador.', e:'82 g + 8% = 88,56 g cobrados'},
   falhas:{t:'Reserva de falhas', d:'Peça que soltou da mesa, rolo embolado, arquivo com defeito. Referência: 5% a 15%. O app DIVIDE (custo ÷ 0,92), não soma — é assim que a peça boa paga a peça perdida.', e:'R$ 26,71 ÷ 0,92 = R$ 29,03'},
   preparo:{t:'Preparo (por lote)', d:'Minutos para fatiar, limpar a mesa, trocar filamento e ligar. É gasto uma vez por MESA, não por pedido: o app conta quantas mesas o lote precisa usando o campo "cabem por mesa" e divide pela quantidade de peças.', e:''},
@@ -5180,8 +5188,83 @@ function renderPerPlate(r){
     (r.prep > 0 ? ' e ' + dec(r.prep * r.plates, 0) + ' min de preparo.' : '.') +
     (r.plateUnits > 0 && r.price > 0 && r.cost > 0
       ? ' Uma mesa cheia (' + plateUnitsWord(r) + ') vende <b>' + brl(r.plateSale) + '</b> e dá <b>' +
-        brl(r.plateProfit) + '</b> de lucro' + (r.plateHours > 0 ? ' em ' + hmWord(r.plateHours) + ' de máquina.' : '.')
+        brl(r.plateProfit) + '</b> de lucro' + (r.plateHours > 0 ? ' em ' + hmWord(r.plateHours) + ' de máquina — <b>' +
+        brl(r.plateProfit/r.plateHours) + ' por hora</b> de impressora.' : '.')
       : '');
+}
+
+/* ============ fatiei 1 peça ou a mesa cheia ============ */
+/* Fatiar uma peça sozinha mede errado quem vai imprimir a mesa cheia: aquecer,
+   calibrar, a primeira camada e, no multicolor, cada troca de cor acontecem
+   uma vez por MESA (por camada), não por peça. Um ímã que sozinho dá 18 g e
+   1 h 01 min sai a 12,6 g e 32 min numa mesa de 9. Por isso a pergunta vem
+   antes dos números, e quem marca "a mesa cheia" responde ali mesmo quantas
+   peças ela tem: é esse número que divide o peso e o tempo. O campo é o mesmo
+   "cabem por mesa" de sempre — só muda de lugar e de nome. */
+function scopePref(){ return S.settings.scopePref === 'plate' ? 'plate' : 'unit'; }
+function rememberScope(v){
+  var w = v === 'plate' ? 'plate' : 'unit';
+  if(S.settings.scopePref === w) return;
+  S.settings.scopePref = w; persist();
+}
+function syncScopeUi(r){
+  var plate = scope === 'plate' && !multiPlate;
+  var fp = $('fld-perplate');
+  var slot = $(plate ? 'perplate-slot-2' : 'perplate-slot-3');
+  if(fp && slot && fp.parentNode !== slot){
+    slot.appendChild(fp);
+    fp.style.margin = plate ? '0 0 14px' : '14px 0 0';
+  }
+  var parts = r.parts > 1;
+  var t = function(id, v){ var el = $(id); if(el && el.textContent !== v) el.textContent = v; };
+  t('lbl-perplate', plate ? 'Peças nessa mesa' : 'Cabem por mesa');
+  t('lbl-perplate-hint', plate ? (parts ? 'peças, não produtos' : 'as que estão na mesa fatiada')
+                               : (parts ? 'peças, não produtos — opcional' : 'peças — opcional'));
+  t('lbl-grams', plate ? 'Gramas da mesa' : 'Gramas');
+  t('lbl-h', plate ? 'Horas da mesa' : 'Horas');
+  var inp = $('f-perplate');
+  if(inp) inp.placeholder = plate ? 'quantas peças tem nela' : 'quantas cabem de uma vez';
+
+  var el = $('scope-note');
+  if(!el) return;
+  var html = '';
+  var gAll = r.multi ? matGramsTotal() + purgeGrams() : num($('f-grams').value);
+  var hAll = num($('f-h').value) + num($('f-m').value)/60;
+  if(plate && (gAll > 0 || hAll > 0)){
+    if(r.perPlate > 0){
+      var div = r.perPlate/r.parts;
+      var unidades = dec(div, div % 1 ? 1 : 0) + ' ' + unitWord(div, r.parts);
+      html = 'Por ' + unitWord(1, r.parts) + ': <b>' + dec(r.g,1) + ' g</b>' + (r.h > 0 ? ' e <b>' + hmWord(r.h) + '</b>' : '') +
+        ' — ' + decx(Math.round(gAll*10)/10) + ' g' + (hAll > 0 ? ' e ' + hmWord(hAll) : '') + ' da mesa ÷ ' + unidades + '.';
+      /* pedido menor que a mesa: o preço conta que ela sai cheia */
+      var pecas = r.qty * r.parts;
+      if(pecas < r.perPlate){
+        html += ' <span style="color:var(--ink3)">O pedido é de ' + pieceWord(pecas) + ' e a mesa tem ' + dec(r.perPlate,0) +
+          ': este preço conta que você imprime a mesa inteira. Se vai imprimir só ' + (pecas === 1 ? 'essa' : 'essas') +
+          ', fatie só ' + (pecas === 1 ? 'ela' : 'elas') + ' e marque <b>1 peça</b>.</span>';
+      }
+    } else {
+      html = 'Diga logo acima <b>quantas peças tem nessa mesa</b>: é por esse número que o peso e o tempo se dividem.' +
+        (r.qty > 1 ? ' Em branco, o app divide pela quantidade do pedido (' + r.qty + ').' : '');
+    }
+  } else if(!plate && !multiPlate && r.perPlate > 1 && r.g > 0){
+    html = 'Cabem <b>' + dec(r.perPlate,0) + ' por mesa</b>, mas estes números são de 1 peça fatiada sozinha. ' +
+      'Na mesa cheia cada peça costuma sair mais leve e bem mais rápida — aquecer, calibrar e trocar de cor acontece uma vez por mesa —, ' +
+      'então o custo daqui tende a sair <b>maior que o real</b>.' +
+      (r.multi ? ' Fatie a mesa cheia e mande o arquivo: o app lê tudo e já marca a mesa.'
+               : ' <button type="button" class="golink" id="btn-scope-plate">Digitar o peso e o tempo da mesa cheia</button>');
+  }
+  el.hidden = !html;
+  if(el.innerHTML !== html) el.innerHTML = html;
+  var b = $('btn-scope-plate');
+  if(b) b.onclick = function(){
+    scope = 'plate'; setSeg('seg-scope', scope); rememberScope(scope);
+    /* os números de 1 peça lidos como se fossem da mesa dariam um custo 9x
+       menor: melhor o campo vazio esperando o número certo */
+    ['f-grams','f-h','f-m'].forEach(function(id){ $(id).value = ''; });
+    render();
+    $('f-grams').focus();
+  };
 }
 
 /* ============ produto montado: o campo se explicando ============ */
@@ -5480,7 +5563,8 @@ function render(){
     if(full) sp.innerHTML = '<span>Mesa cheia · ' + plateUnitsWord(r) + '</span>' +
       '<span>' + (r.price > 0
         ? '<b class="' + (r.plateProfit < 0 ? 'neg' : 'pos') + '">lucro ' + brl(r.plateProfit) + '</b>' +
-          '<span class="ov">venda <span class="mono">' + brl(r.plateSale) + '</span> · custo <span class="mono">' + brl(r.plateCost) + '</span></span>'
+          '<span class="ov">venda <span class="mono">' + brl(r.plateSale) + '</span> · custo <span class="mono">' + brl(r.plateCost) + '</span>' +
+          (r.plateHours > 0 ? ' · ' + hmWord(r.plateHours) + ' · <span class="mono">' + brl(r.plateProfit/r.plateHours) + '/h</span>' : '') + '</span>'
         : '<b>custo ' + brl(r.plateCost) + '</b>') + '</span>';
   }
   var perPiece = r.parts > 1;
@@ -5536,6 +5620,7 @@ function render(){
   paintMulti(r);
   paintSupTotal();
   renderParts(r);
+  syncScopeUi(r);
   paintPlates(r);
   renderPerPlate(r);
   renderTiers(r);
@@ -7025,9 +7110,9 @@ function applySliced(res, fileName, box){
      peças do conjunto não podem virar preço unitário cada uma */
   if(platesIn) li.push('Os valores são do <b>produto inteiro</b>, com as ' + platesIn.length + ' placas: a quantidade aqui é de <b>produtos</b>.');
   else li.push(partsCount() > 1
-    ? 'Os valores são da <b>mesa toda</b>. Como o produto é <b>montado com ' + pieceWord(partsCount()) +
+    ? 'Os valores são da <b>mesa cheia</b>. Como o produto é <b>montado com ' + pieceWord(partsCount()) +
       '</b>, a quantidade aqui é de <b>produtos</b>: uma mesa com as peças de um conjunto só é <b>1</b>.'
-    : 'Os valores são da <b>mesa toda</b>: confira a quantidade de peças'+
+    : 'Os valores são da <b>mesa cheia</b>: confira a quantidade de peças'+
       (plateFit() > 0 ? '.' : ' e diga quantas <b>cabem por mesa</b> — o arquivo não diz quantas peças tem (no fatiador, ligue <b>rotular objetos</b> para ele dizer).'));
 
   gcMsgHtml('<div class="gcok"><span class="src">Lido do ' + esc(res.source || 'fatiador') + '</span>' +
@@ -8352,7 +8437,7 @@ function renderParams(p){
        uma mesa com 4 peças passa por peça única e o preço sai pelo quádruplo */
     '<div class="kv"><span>Estes números são</span><span class="v">'+
       (p.scope === 'plate'
-        ? (function(d){ return 'da mesa toda, com ' + dec(d, d % 1 ? 1 : 0) + ' ' + unitWord(d, pParts) + (pParts > 1 ? ' (' + pieceWord(d * pParts) + ')' : ''); })(productDiv(p))
+        ? (function(d){ return 'da mesa cheia, com ' + dec(d, d % 1 ? 1 : 0) + ' ' + unitWord(d, pParts) + (pParts > 1 ? ' (' + pieceWord(d * pParts) + ')' : ''); })(productDiv(p))
         : 'de 1 ' + unitWord(1, pParts) + (pParts > 1 ? ' (' + pieceWord(pParts) + ')' : ''))+'</span></div>'+
     /* mesas do produto: o que o preço cobra de preparo sai daqui */
     (pSet.n
@@ -8456,7 +8541,7 @@ function clearCalc(){
   $('f-qty').value = 1; extras = []; activeProductId = null; editingItemId = null;
   multi = false; mats = []; purgeStr = '';
   setSeg('seg-multi', 'one');
-  scope = 'unit'; setSeg('seg-scope', scope);
+  scope = scopePref(); setSeg('seg-scope', scope);
   setParts(0);
   mesas = []; setMultiPlate(false, false);
   $('save-msg').innerHTML = ''; $('gc-msg').innerHTML = '';
@@ -8877,7 +8962,7 @@ function pdApplyManual(opts){
   li.push(set.n
     ? 'Somados de <b>' + plateWord(set.n) + '</b>, que é o que cada ' + unitWord(1, np) + ' usa.'
     : (scope === 'plate'
-        ? (function(d){ return 'Contados como a <b>mesa toda</b>, com ' + dec(d, d % 1 ? 1 : 0) + ' ' + unitWord(d, np) +
+        ? (function(d){ return 'Contados como a <b>mesa cheia</b>, com ' + dec(d, d % 1 ? 1 : 0) + ' ' + unitWord(d, np) +
             (np > 1 ? ' — ' + pieceWord(d * np) + ' impressas.' : '.'); })(plateDiv('plate', qty, plateFit(), np))
         : 'Contados como <b>1 ' + unitWord(1, np) + '</b>.'));
   if(np > 1) li.push('Produto <b>montado com ' + pieceWord(np) + '</b>: o peso e o tempo acima valem pelo conjunto inteiro, e na mesa ele ocupa ' + pieceWord(np) + '.');
@@ -11152,6 +11237,7 @@ function bindCalc(){
   each(qsa($('seg-scope'),'button'), function(b){
     b.addEventListener('click', function(){
       scope = b.getAttribute('data-v'); setSeg('seg-scope',scope);
+      rememberScope(scope);
       /* a mesa fatiada já responde a pergunta: se estes números são de uma mesa
          com 8 peças, é porque 8 cabem nela */
       var el = $('f-perplate');
@@ -13441,7 +13527,7 @@ var TOUR = [
 
   {view:'calc', sel:'#fld-grams',
    t:'Ou digite na mão',
-   d:'Gramas e tempo da peça. Assim que você digita o peso, aparece logo embaixo o <b>gasto com filamento</b>: quantos gramas, de qual rolo e quanto isso custa. Mais abaixo você diz se esses números são de <b>uma peça</b> ou da <b>mesa toda</b> — se for da mesa, o app divide pela quantidade.'},
+   d:'Gramas e tempo da peça. Assim que você digita o peso, aparece logo embaixo o <b>gasto com filamento</b>: quantos gramas, de qual rolo e quanto isso custa. Antes dos números você diz se fatiou <b>uma peça</b> ou a <b>mesa cheia</b> — o mais certo é a mesa cheia, e aí o app divide pelas peças que estão nela.'},
 
   {view:'calc', sel:'#seg-multi',
    t:'Peça de várias cores',
