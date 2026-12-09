@@ -1465,8 +1465,41 @@ body.menu-open .scrim{opacity:1;visibility:visible}
 .pbody .pr{font-family:var(--num);font-weight:600;font-size:15px;color:var(--hot);margin-top:2px}
 .pbody .lh{font-family:var(--num);font-size:11px;color:var(--teal);font-weight:600;margin-top:1px}
 .pbody .lh.neg{color:var(--red)}
+.pbody .cs{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--ink2)}
 .pbody .cat{font-size:11.5px;color:var(--ink2);display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;min-width:0;border-top:1px solid var(--line)}
 .pbody .cat span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* tabela de custo e preço: uma linha por produto, os números alinhados em
+   coluna para comparar de cima a baixo sem abrir ficha */
+.ptable{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-1),var(--sh-lip)}
+.ptable .tr{
+  display:grid;grid-template-columns:minmax(0,1fr) 58px 62px 66px;gap:8px;align-items:center;
+  width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:none;
+  font:inherit;color:inherit;text-align:left;
+}
+.ptable .tr:last-child{border-bottom:0}
+.ptable button.tr{cursor:pointer;min-height:54px}
+.ptable button.tr:hover{background:var(--surface2)}
+.ptable button.tr:active{background:var(--surface3)}
+.ptable .th{background:var(--surface2);font-size:10.5px;line-height:1.25;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em;padding-top:8px;padding-bottom:8px}
+.ptable .th span:not(:first-child),.ptable .n{text-align:right}
+.ptable .th small{display:block;font-size:10px;font-weight:500;text-transform:none;letter-spacing:0}
+.ptable .nm{font-weight:600;font-size:13.5px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.ptable .sb{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ptable .sb .cdot{width:7px;height:7px;border-radius:50%;flex:none}
+.ptable .n{font-family:var(--num);font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}
+.ptable .n.cost{color:var(--ink2)}
+.ptable .n.price{font-weight:700;color:var(--hot)}
+.ptable .n.prof{font-weight:600;color:var(--teal);line-height:1.25}
+.ptable .n.prof small{display:block;font-size:11px;font-weight:500;color:var(--ink3)}
+.ptable .n.neg{color:var(--red)}
+.ptable .n.none{color:var(--ink3);font-weight:400}
+.ptable .tf{background:var(--surface2);font-size:12px;color:var(--ink2)}
+@media (max-width:380px){
+  .ptable .tr{grid-template-columns:minmax(0,1fr) 52px 58px 60px;gap:6px;padding-left:10px;padding-right:10px}
+  .ptable .n{font-size:12.5px}
+}
+@media (min-width:640px){.ptable .tr{grid-template-columns:minmax(0,1fr) 90px 90px 110px;gap:12px;padding-left:16px;padding-right:16px}}
 
 /* galeria de fotos */
 .gal{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
@@ -2614,10 +2647,17 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <input id="p-search" type="search" placeholder="Buscar produto ou categoria...">
         <button type="button" class="btn primary" id="btn-add-product">+ Novo</button>
       </div>
+      <!-- cartões para achar pela foto; tabela para bater o olho em custo e
+           preço de todos de uma vez, sem abrir ficha por ficha -->
+      <div class="seg subnav" id="seg-pview" style="margin-bottom:8px">
+        <button type="button" data-v="cards" aria-pressed="true">Cartões</button>
+        <button type="button" data-v="table" aria-pressed="false">Tabela de custo e preço</button>
+      </div>
       <div class="seg subnav" id="seg-psort" style="margin-bottom:12px">
         <button type="button" data-v="name" aria-pressed="true">A–Z</button>
         <button type="button" data-v="hour" aria-pressed="false">Lucro / h</button>
         <button type="button" data-v="profit" aria-pressed="false">Lucro</button>
+        <button type="button" data-v="margin" aria-pressed="false">Margem</button>
       </div>
       <div class="filterbar" id="cat-filter"></div>
       <div id="p-msg"></div>
@@ -8346,12 +8386,57 @@ function sortedProducts(){
     var d = productMoney(b).profit - productMoney(a).profit;
     return d !== 0 ? d : byProductName(a,b);
   });
+  /* sem preço não há margem: vai para o fim, e não para o meio como 0% */
+  if(prodSort === 'margin') return list.sort(function(a,b){
+    var ma = productPrice(a) > 0 ? productMoney(a).margin : -Infinity;
+    var mb = productPrice(b) > 0 ? productMoney(b).margin : -Infinity;
+    if(ma !== mb) return mb > ma ? 1 : -1;
+    return byProductName(a,b);
+  });
   return list.sort(byProductName);
+}
+/* cartão ou tabela: preferência deste aparelho, como o tema — quem confere
+   preço no computador e mostra foto no celular escolhe em cada um */
+var PVIEW = 'calc3d-produtos-vista';
+var prodView = 'cards';
+try { if(localStorage.getItem(PVIEW) === 'table') prodView = 'table'; } catch(e){}
+/* os números da tabela vão sem "R$": ele fica uma vez só no cabeçalho, e a
+   coluna sobra para o nome do produto no celular */
+var fmtMoneyBare = new Intl.NumberFormat('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function moneyBare(n){ return fmtMoneyBare.format(isFinite(n)?n:0); }
+function productTable(list){
+  var row = function(p){
+    var c = catById(p.category);
+    var m = productMoney(p);
+    var hasPrice = m.price > 0, hasCost = m.cost > 0;
+    var prof = !hasPrice
+      ? '<span class="n prof none">—</span>'
+      : '<span class="n prof'+(m.profit < 0 ? ' neg' : '')+'">'+moneyBare(m.profit)+
+          '<small>'+Math.round(m.margin*100)+'%</small></span>';
+    return '<button type="button" class="tr" data-p="'+esc(p.id)+'">'+
+      '<span style="min-width:0"><span class="nm">'+esc(p.name||'Sem nome')+'</span>'+
+        '<span class="sb">'+(c ? '<span class="cdot" style="background:'+esc(safeColor(c.color,'#ccc'))+'"></span>'+esc(c.name) : 'sem categoria')+'</span></span>'+
+      '<span class="n cost'+(hasCost ? '' : ' none')+'">'+(hasCost ? moneyBare(m.cost) : '—')+'</span>'+
+      '<span class="n price'+(hasPrice ? '' : ' none')+'">'+(hasPrice ? moneyBare(m.price) : '—')+'</span>'+
+      prof+'</button>';
+  };
+  /* a média só com quem tem custo e preço: produto em branco puxaria para baixo */
+  var ok = list.filter(function(p){ return productPrice(p) > 0 && num(p.cost) > 0; });
+  var avg = ok.length ? ok.reduce(function(t,p){ return t + productMoney(p).margin; }, 0)/ok.length : 0;
+  var feeTxt = num(S.settings.fee) > 0 ? ' O lucro já desconta a taxa de venda ('+esc(String(num(S.settings.fee)).replace('.',','))+'%).' : '';
+  return '<div class="ptable">'+
+    '<div class="tr th"><span>Produto</span><span>Custo<small>R$</small></span><span>Preço<small>R$</small></span><span>Lucro<small>R$ · margem</small></span></div>'+
+    list.map(row).join('')+
+    '<div class="tr tf" style="display:block">'+list.length+(list.length === 1 ? ' produto' : ' produtos')+
+      (ok.length ? ' · margem média '+Math.round(avg*100)+'%' : '')+'.'+feeTxt+'</div>'+
+  '</div>';
 }
 function renderProducts(){
   var list = sortedProducts().filter(matchProduct);
   var grid = $('product-grid');
-  grid.innerHTML = list.map(function(p){
+  grid.className = prodView === 'table' ? '' : 'pgrid';
+  if(prodView === 'table') grid.innerHTML = list.length ? productTable(list) : '';
+  else grid.innerHTML = list.map(function(p){
     var c = catById(p.category);
     var ph = (p.photos||[])[0];
     var price = productPrice(p);
@@ -8365,6 +8450,7 @@ function renderProducts(){
       '<span class="pbody">'+
         '<span class="nm">'+esc(p.name||'Sem nome')+'</span>'+
         '<span class="pr">'+(price > 0 ? brl(price) : '—')+'</span>'+
+        '<span class="cs">'+(num(p.cost) > 0 ? 'custo '+brl(num(p.cost)) : 'sem custo salvo')+'</span>'+
         '<span class="lh'+(lucroH !== null && lucroH < 0 ? ' neg' : '')+'">'+
           (lucroH !== null ? brl(lucroH)+'/h de máquina' : 'sem tempo salvo')+'</span>'+
         '<span class="cat">'+(c ? '<span class="cdot" style="background:'+esc(safeColor(c.color,'#ccc'))+';width:8px;height:8px;border-radius:50%;display:inline-block;flex:none"></span><span class="t">'+esc(c.name)+'</span>' : '<span class="t" style="color:var(--ink3)">sem categoria</span>')+'</span>'+
@@ -11585,6 +11671,15 @@ function bindImport(){
 function bindProducts(){
   bindCatalogExport();
   $('p-search').addEventListener('input', function(){ prodQuery = this.value.trim().toLowerCase(); renderProducts(); });
+  setSeg('seg-pview', prodView);
+  each(qsa($('seg-pview'),'button'), function(b){
+    b.addEventListener('click', function(){
+      prodView = b.getAttribute('data-v') === 'table' ? 'table' : 'cards';
+      try { localStorage.setItem(PVIEW, prodView); } catch(e){}
+      setSeg('seg-pview', prodView);
+      renderProducts();
+    });
+  });
   each(qsa($('seg-psort'),'button'), function(b){
     b.addEventListener('click', function(){
       prodSort = b.getAttribute('data-v');
