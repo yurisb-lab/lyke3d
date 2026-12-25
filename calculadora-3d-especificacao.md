@@ -1730,3 +1730,23 @@ Na faixa do topo (*Custo + Sua margem = Preço sugerido*), na linha do pedido,
 no quadro **Quanto cobrar e quanto sobra** e no tutorial, o valor em reais
 que fica com você passou a se chamar **Sua margem**. No prejuízo, continua
 **Prejuízo**. É só o nome: o valor e a conta não mudam.
+
+# Adendo — Salvar no topo da ficha e um produto não grava em cima do outro
+
+## 73. O que mudou
+
+- **Salvar no topo.** O cabeçalho da ficha do produto fica preso na tela com
+  *Voltar*, o nome e **Salvar**. É a mesma ação de *Salvar e voltar ao
+  catálogo*, que continua no rodapé.
+- **A calculadora é devolvida.** *Gravar no produto* e o arquivo importado na
+  ficha usam a calculadora para fazer a conta. O produto ficava preso nela, e o
+  próximo *Salvar como produto* perguntava se era para atualizar esse produto.
+  Agora a calculadora volta a ser o que era antes (`calcSnap`/`calcRestore`). Só
+  não volta se o próprio produto já estava aberto nela: aí ficam os números novos.
+- **Trocar de produto limpa o campo com o cursor.** As gramas digitadas em um
+  produto apareciam na ficha do próximo que fosse aberto.
+- **Voltar não perde número.** Se o produto ainda não tinha peso nem tempo, o
+  que foi digitado é gravado. Se já tinha, o app pergunta: OK grava, Cancelar sai
+  sem gravar.
+- **Segundos não contam como mudança.** Tempo importado com segundos fazia a
+  ficha acusar "há mudanças" sem ninguém ter mexido.

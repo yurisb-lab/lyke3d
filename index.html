@@ -1517,6 +1517,11 @@ body.menu-open .scrim{opacity:1;visibility:visible}
 
 .detailhead{display:flex;align-items:center;gap:10px;margin:2px 0 16px}
 .detailhead .back{width:auto;flex:none;padding:10px 13px;border-style:solid;background:var(--surface);box-shadow:var(--sh-1)}
+/* na ficha do produto, que é longa, o cabeçalho fica preso: Salvar à mão sempre */
+#v-productdetail .detailhead{position:sticky;top:calc(var(--topbar-h) + env(safe-area-inset-top));z-index:30;background:var(--bg);padding:16px 0 10px;margin:-16px 0 6px}
+.detailhead .save{width:auto;flex:none;padding:10px 18px}
+#pd-name{scroll-margin-top:calc(var(--topbar-h) + env(safe-area-inset-top) + 110px)}
+#pd-name-msg .alert{margin:8px 0 0}
 .detailhead .t{font-weight:700;font-size:17px;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px dashed var(--line)}
@@ -2684,9 +2689,11 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
          por assunto, e cada bloco resolve o seu assunto inteiro — em vez de
          espalhar o mesmo tema em dois lugares da tela.
 
-         Só existem DOIS botões que gravam, e de propósito eles não se encostam:
-         o de dentro de "Produção e custo", que grava o cálculo, e o do rodapé,
-         que fecha a ficha e volta ao catálogo. O do rodapé grava o cálculo
+         Só existem DUAS ações que gravam, e de propósito elas não se encostam:
+         a de dentro de "Produção e custo", que grava o cálculo, e a que fecha
+         a ficha e volta ao catálogo. Esta última está em dois lugares, no topo
+         (preso na tela) e no rodapé: é a mesma ação, porque a ficha é longa e
+         ninguém deve rolar tudo para salvar. Ela grava o cálculo
          pendente antes de sair — quem digitou o peso e apertou "Salvar" quis
          salvar o peso. "Abrir na calculadora" não grava nada: é uma porta, e
          por isso mora junto dos ajustes avançados, longe dos dois. -->
@@ -2694,6 +2701,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
       <div class="detailhead">
         <button type="button" class="btn ghost back" id="btn-back-products">‹ Voltar</button>
         <span class="t" id="pd-title">Produto</span>
+        <button type="button" class="btn primary save" id="btn-pd-save-top">Salvar</button>
       </div>
 
       <!-- ---- 1. o que o produto é ---- -->
@@ -2714,6 +2722,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <div class="field">
           <label for="pd-name">Nome do produto</label>
           <input id="pd-name" type="text" placeholder="Ex.: Vaso hexagonal M">
+          <div id="pd-name-msg" role="alert"></div>
         </div>
         <div class="field">
           <label for="pd-cat">Categoria</label>
@@ -2911,7 +2920,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           <button type="button" class="btn primary" id="btn-pd-save">Salvar e voltar ao catálogo</button>
         </div>
         <div id="pd-save-msg" style="margin-top:10px"></div>
-        <p class="note" style="margin:10px 0 0">Nome, fotos, categoria, preço e textos já vão sendo salvos a cada tecla. Este botão fecha a ficha — e, se você mexeu nos números de <b>Produção e custo</b> sem gravar, ele grava antes de sair.</p>
+        <p class="note" style="margin:10px 0 0">Nome, fotos, categoria, preço e textos já vão sendo salvos a cada tecla. Este botão, igual ao <b>Salvar</b> do topo, fecha a ficha — e, se você mexeu nos números de <b>Produção e custo</b> sem gravar, ele grava antes de sair.</p>
         <div class="orline" style="margin:18px 0 12px"><span>outras ações</span></div>
         <div class="btnrow" style="margin-top:0">
           <button type="button" class="btn" id="btn-pd-dup">Duplicar</button>
@@ -4172,7 +4181,7 @@ var HELP = {
   waped:{t:'WhatsApp que recebe o pedido', d:'Quando o cliente termina de marcar as quantidades, o botão da vitrine abre o WhatsApp com o pedido já escrito. Ponha o número com DDD; o app completa o 55 do Brasil. Deixe em branco e o botão passa a copiar o pedido para a pessoa colar onde quiser.', e:'(41) 99999-0000'},
   linkpub:{t:'Link público', d:'Um endereço na internet com os produtos que você escolher: foto, vídeo, descrição, preço e um marcador de quantidade. Ele fica no ar até você tirar. Não é uma loja — não cobra nem processa pagamento; o pedido chega pelo WhatsApp e a venda continua na conversa, como já é hoje.', e:''},
   margem:{t:'Margem × Markup', d:'Margem é a fatia do PREÇO que sobra pra você. Markup é o quanto você soma EM CIMA do custo. Os dois números são diferentes — 50% de markup dá só 33% de margem.', e:'Custo R$ 29,03\n50% de markup → R$ 43,55\n50% de margem → R$ 58,06'},
-  calcnaficha:{t:'Produção e custo', d:'Mande o arquivo fatiado (.gcode ou .3mf) no topo do bloco e o produto é gravado com peso, tempo, cores, placas e quantas peças cabem na mesa, tudo lido do arquivo. Sem arquivo, digite os números: é a mesma conta da calculadora, dentro da ficha do produto. Mude o peso, o tempo, as mesas, a quantidade ou a margem e o custo, o preço sugerido e o lucro aparecem na hora, sem precisar abrir a calculadora e voltar. Enquanto você não tocar em "Gravar no produto", nada fica gravado — o que está na tela é uma simulação, e o botão fica marcado enquanto houver mudança pendente. Se você sair pelo "Salvar e voltar ao catálogo" com o cálculo pendente, ele é gravado antes de fechar. Os outros números do produto (desperdício, falhas, preparo, acabamento e insumos) continuam vindo do que está salvo; para mexer neles, use "Abrir na calculadora", no fim do bloco.', e:''},
+  calcnaficha:{t:'Produção e custo', d:'Mande o arquivo fatiado (.gcode ou .3mf) no topo do bloco e o produto é gravado com peso, tempo, cores, placas e quantas peças cabem na mesa, tudo lido do arquivo. Sem arquivo, digite os números: é a mesma conta da calculadora, dentro da ficha do produto. Mude o peso, o tempo, as mesas, a quantidade ou a margem e o custo, o preço sugerido e o lucro aparecem na hora, sem precisar abrir a calculadora e voltar. Enquanto você não tocar em "Gravar no produto", nada fica gravado — o que está na tela é uma simulação, e o botão fica marcado enquanto houver mudança pendente. Se você sair pelo "Salvar" (no topo ou no fim da ficha) com o cálculo pendente, ele é gravado antes de fechar. No "Voltar", o app grava sozinho se o produto ainda não tinha números, e pergunta se já tinha. Os outros números do produto (desperdício, falhas, preparo, acabamento e insumos) continuam vindo do que está salvo; para mexer neles, use "Abrir na calculadora", no fim do bloco.', e:''},
   precofinal:{t:'Preço que eu vou cobrar', d:'O app sugere um preço matemático. Aqui você grava o preço redondo que realmente vai praticar (R$ 49,90 em vez de R$ 48,38). A conferência recalcula o lucro real com o SEU preço, e ele fica salvo no produto.', e:''},
   gramas:{t:'Gramas', d:'O número que o fatiador mostra depois de fatiar. Com "A mesa cheia" marcado em cima, é o peso da mesa inteira, e o app divide pelas peças que estão nela.', e:''},
   escopo:{t:'1 peça ou a mesa cheia', d:'O jeito mais certo é fatiar a MESA CHEIA, do jeito que ela vai ser impressa, e digitar o peso e o tempo que o fatiador mostra para ela. Aquecer, calibrar, a primeira camada e (no multicolor) cada troca de cor acontecem uma vez por mesa — por camada, não por peça. Por isso uma peça fatiada sozinha costuma pesar e demorar bem mais do que a sua parte numa mesa cheia, e o custo sai inflado. Marque "A mesa cheia", digite o peso e o tempo da mesa e quantas peças tem nela: o app divide sozinho. Ressalva: o preço passa a contar que você imprime a mesa inteira. Se o pedido for de 1 e você vai imprimir só 1, fatie 1 peça.', e:'Mesa com 9 ímãs: 113 g e 4 h 44 min\nPor peça: 12,6 g e 32 min\nA mesma peça fatiada sozinha: 18 g e 1 h 01 min'},
@@ -8476,8 +8485,17 @@ function newProduct(){
 }
 function openProduct(id){
   /* o resumo do arquivo é do produto que o recebeu, não do próximo aberto */
-  if(id !== pdId && $('pd-gc-msg')) $('pd-gc-msg').innerHTML = '';
+  if(id !== pdId){
+    if($('pd-gc-msg')) $('pd-gc-msg').innerHTML = '';
+    if($('pd-calc-msg')) $('pd-calc-msg').innerHTML = '';
+    /* A ficha não redesenha o campo que está com o cursor, para a nuvem não
+       atropelar quem digita. Mas em outro produto isso deixava no campo as
+       gramas do anterior, prontas para gravar por cima deste. No celular,
+       tocar num botão não tira o cursor do campo: ele sai aqui. */
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  }
   pdId = id;
+  if($('pd-name-msg')) $('pd-name-msg').innerHTML = '';
   if($('pd-save-msg')) $('pd-save-msg').innerHTML = '';
   var p = S.products.filter(function(x){return x.id===id;})[0];
   if(!p){ go('products'); return; }
@@ -8620,6 +8638,31 @@ function loadProduct(p){
   activeProductId = p.id;
   renderExtras(); render(); go('calc');
 }
+/* A ficha do produto usa a calculadora para fazer a conta, e tem de devolvê-la
+   como estava. Sem isso o produto gravado ficava preso nela: o próximo cálculo
+   nascia com os números dele, e "Salvar como produto" queria gravar em cima. */
+var CALC_FIELDS = ['f-piece','f-grams','f-h','f-m','f-qty','f-perplate','f-parts','f-waste','f-fail','f-prep',
+                   'f-finish','f-printer','f-filament','f-margin','f-final','f-purge'];
+function calcSnap(){
+  var v = {};
+  CALC_FIELDS.forEach(function(id){ v[id] = $(id).value; });
+  return {v:v, multi:multi, mats:mats, purgeStr:purgeStr, scope:scope, assembled:assembled, mesas:mesas,
+          multiPlate:multiPlate, extras:extras, mode:mode, margin:margin, active:activeProductId};
+}
+function calcRestore(s, p){
+  /* o produto já estava aberto na calculadora: ali ficam os números novos dele,
+     e não os antigos, que voltariam a valer num "Atualizar o produto" */
+  if(s.active === p.id) return;
+  multi = s.multi; mats = s.mats; purgeStr = s.purgeStr;
+  extras = s.extras; mode = s.mode; margin = s.margin; activeProductId = s.active;
+  setSeg('seg-multi', multi ? 'multi' : 'one');
+  setSeg('seg-mode', mode); syncMarginLabel();
+  setParts(s.assembled ? s.v['f-parts'] : 0);
+  scope = s.scope; setSeg('seg-scope', scope);
+  mesas = s.mesas; setMultiPlate(s.multiPlate, false);
+  CALC_FIELDS.forEach(function(id){ $(id).value = s.v[id]; });
+  renderMats(); renderExtras(); render();
+}
 /* zera os campos da peça; impressora, filamento, margem, desperdício e falhas
    são do jeito de trabalhar, não da peça, e ficam como estão */
 function clearCalc(){
@@ -8682,6 +8725,7 @@ function applySlicedToProduct(res, fileName, box){
     return;
   }
   pdCommitFields(p);                 /* nome e preço digitados não se perdem */
+  var calcWas = calcSnap();
   loadProduct(p);                    /* os parâmetros salvos vão para a conta */
   /* o arquivo diz de novo quantas mesas e quantas peças: o que estava salvo
      não pode sobrar por cima do que foi lido agora */
@@ -8689,6 +8733,7 @@ function applySlicedToProduct(res, fileName, box){
   applySliced(res, fileName, box);   /* e o que veio do fatiador sobrescreve */
   fillProductFromCalc(p);
   persist();
+  calcRestore(calcWas, p);
   openProduct(p.id);                 /* volta para a ficha, já atualizada */
 }
 
@@ -8903,6 +8948,7 @@ function pdDirtyUi(){
   var dirty = pdCalcDirty();
   b.classList.toggle('pend', dirty);
   b.textContent = dirty ? 'Gravar no produto — há mudanças' : 'Gravar no produto';
+  $('btn-pd-save-top').classList.toggle('pend', dirty);
 }
 /* a ficha fala a mesma língua da calculadora: montado, "1 peça" vira "1 produto" */
 function pdPartsUi(){
@@ -8959,7 +9005,8 @@ function pdCalcDirty(){
   /* ficha ainda sem peso e sem tempo não tem cálculo nenhum a gravar */
   if(!(g > 0) && !(hrs > 0)) return false;
   if(Math.abs(g   - num(p.grams)) > 0.05)  return true;
-  if(Math.abs(hrs - num(p.hours)) > 0.005) return true;
+  /* o campo guarda minutos inteiros: meio minuto de diferença é arredondamento */
+  if(Math.abs(hrs - num(p.hours)) > 0.5/60 + 1e-6) return true;
   if(set.n !== plateSet(p.plates).n) return true;
   if(Math.max(1, Math.round(num($('pd-m-qty').value)) || 1) !==
      Math.max(1, Math.round(num(p.qty)) || 1)) return true;
@@ -9008,6 +9055,7 @@ function pdApplyManual(opts){
      brim, suporte e purga. Peso igual ao salvo não mexe em nenhum dos dois. */
   var fresh = pdFreshWeight(p, g);
 
+  var calcWas = calcSnap();
   loadProduct(p);                 /* o produto vai inteiro para a calculadora */
   if(fresh){
     /* um peso só não separa cor: quem quiser multicolor manda o arquivo ou cola as linhas */
@@ -9041,18 +9089,19 @@ function pdApplyManual(opts){
   persist();
   openProduct(p.id);              /* volta para a ficha, já com preço refeito */
 
+  /* o resumo lê a conta que ainda está na calculadora; depois ela é devolvida */
+  var np = partsCount(), fit = plateFit(), sc = scope;
+  calcRestore(calcWas, p);
   if(opts.quiet) return true;
 
   var li = [];
-  var np = partsCount();
   li.push(set.n
     ? 'Somados de <b>' + plateWord(set.n) + '</b>, que é o que cada ' + unitWord(1, np) + ' usa.'
-    : (scope === 'plate'
+    : (sc === 'plate'
         ? (function(d){ return 'Contados como a <b>mesa cheia</b>, com ' + dec(d, d % 1 ? 1 : 0) + ' ' + unitWord(d, np) +
-            (np > 1 ? ' — ' + pieceWord(d * np) + ' impressas.' : '.'); })(plateDiv('plate', qty, plateFit(), np))
+            (np > 1 ? ' — ' + pieceWord(d * np) + ' impressas.' : '.'); })(plateDiv('plate', qty, fit, np))
         : 'Contados como <b>1 ' + unitWord(1, np) + '</b>.'));
   if(np > 1) li.push('Produto <b>montado com ' + pieceWord(np) + '</b>: o peso e o tempo acima valem pelo conjunto inteiro, e na mesa ele ocupa ' + pieceWord(np) + '.');
-  var fit = plateFit();
   if(set.n){
     li.push('O <b>preparo</b> é cobrado uma vez por mesa: ' + dec(num(p.prep),0) + ' min × ' + dec(set.n,0) +
       ' = <b>' + dec(num(p.prep)*set.n,0) + ' min</b> por ' + unitWord(1, np) + '. Com a lista de mesas, "cabem por mesa" fica fora da conta.');
@@ -11704,7 +11753,19 @@ function bindProducts(){
     var inp = last[last.length-1];
     if(inp){ inp.focus(); inp.select(); }
   });
-  $('btn-back-products').addEventListener('click', function(){ renderCatFilter(); renderProducts(); go('products'); });
+  /* Voltar também não joga número fora: num produto que ainda não tinha peso
+     nem tempo não há o que perder, então grava direto; se já tinha, pergunta. */
+  $('btn-back-products').addEventListener('click', function(){
+    var p = S.products.filter(function(x){return x.id===pdId;})[0];
+    if(p && pdCalcDirty()){
+      var had = num(p.grams) > 0 || num(p.hours) > 0;
+      if(!had || confirm('Você mudou os números de "' + (p.name || 'sem nome') + '" e ainda não gravou.\n\nOK grava neste produto. Cancelar sai sem gravar.')){
+        if(pdApplyManual({force:true, quiet:true}))
+          productMsg('<div class="gcok"><b>' + esc(p.name || 'Produto sem nome') + '</b> salvo no catálogo, com o cálculo que estava na tela.</div>');
+      }
+    }
+    go('products');
+  });
 
   function upd(field, fn){
     $(field).addEventListener('input', function(){
@@ -11713,6 +11774,7 @@ function bindProducts(){
       fn(p, this.value);
       p.updatedAt = Date.now();
       persist();
+      if(field === 'pd-name') $('pd-name-msg').innerHTML = '';
       $('pd-title').textContent = p.name || 'Novo produto';
       if(field === 'pd-stl'){
         $('pd-stl-go').setAttribute('aria-disabled', safeUrl(this.value) ? 'false' : 'true');
@@ -11840,17 +11902,17 @@ function bindProducts(){
     el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', renderPdPreview);
   });
   $('btn-pd-manual').addEventListener('click', function(){ pdApplyManual(); });
-  /* O botão do rodapé é o único "salvar" da ficha, e ele salva a ficha INTEIRA:
+  /* O "salvar" do topo e o do rodapé são o mesmo, e ele salva a ficha INTEIRA:
      se ficou cálculo por gravar lá em cima, ele grava antes de fechar. Era daqui
      que vinha o "cliquei e não salvou" — os campos de texto gravam a cada tecla,
      mas os números do cálculo só existiam na tela até alguém tocar no outro
      botão, e sair da ficha os jogava fora sem avisar. */
-  $('btn-pd-save').addEventListener('click', function(){
+  function pdSaveAll(){
     var p = S.products.filter(function(x){return x.id===pdId;})[0];
     if(!p) return;
     pdCommitFields(p);
     if(!String(p.name).trim()){
-      $('pd-save-msg').innerHTML = '<div class="alert bad" style="margin-bottom:0">Dê um nome ao produto antes de salvar.</div>';
+      $('pd-name-msg').innerHTML = '<div class="alert bad">Dê um nome ao produto antes de salvar.</div>';
       $('pd-name').focus();
       return;
     }
@@ -11865,7 +11927,9 @@ function bindProducts(){
         ' Ainda sem gramas e tempo — abra a ficha e digite o peso e o tempo do fatiador para o preço sair.') +
       '</div>');
     go('products');
-  });
+  }
+  $('btn-pd-save').addEventListener('click', pdSaveAll);
+  $('btn-pd-save-top').addEventListener('click', pdSaveAll);
   /* Abrir a calculadora não é salvar — mas também não pode ser perder: o que
      estava digitado no bloco de produção vai gravado antes da troca de tela. */
   $('btn-pd-calc').addEventListener('click', function(){
