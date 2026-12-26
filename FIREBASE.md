@@ -191,7 +191,8 @@ monta e publica em **Loja**, no menu.
   `pub/loja/orders`.
 - Os produtos vêm do catálogo. Custo, margem, gramas, tempo e observações não
   são publicados.
-- A **chave Pix** é publicada, porque o QR Code precisa dela. Se não quiser
+- A **chave Pix** só é mostrada na tela do pedido concluído, mas vai junto com
+  os dados da loja, então alguém com conhecimento técnico consegue achá-la. Se não quiser
   mostrar CPF ou telefone, use uma chave aleatória.
 - Os códigos dos cupons vão embaralhados (SHA-256). Um código curto e óbvio
   ainda pode ser adivinhado.

@@ -1984,6 +1984,9 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 .swrow{display:flex;align-items:center;gap:14px}
 .swrow .tx{flex:1;font-size:14.5px;font-weight:600}
 .swrow .tx span{display:block;font-weight:400;font-size:13px;color:var(--ink2);line-height:1.5}
+#shop-tips .chips button{min-height:44px}
+#shop-tips .chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-theme="dark"] #shop-tips .chips button[aria-pressed="true"]{color:#08110f}
 #shop-frame{display:none}
 @media (min-width:1240px){
   main.single.shoplook{max-width:1180px}
@@ -3160,6 +3163,11 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           <h2 class="section ptitle">Visual da loja</h2>
           <p class="viewintro">O que a pessoa vê ao entrar.</p>
           <div class="btnrow" id="shop-prevrow" style="margin:0 0 14px"><button type="button" class="btn" data-shprev>Abrir a prévia</button></div>
+          <h2 class="section">Jeito de mostrar os produtos</h2>
+          <div class="card">
+            <div class="seg" data-shseg="lay"><button type="button" data-v="menu">Cardápio</button><button type="button" data-v="vitrine">Vitrine</button></div>
+            <p class="note" style="margin:10px 0 0"><b>Cardápio</b>: a loja inteira numa página, categoria por categoria, com a descrição ao lado da foto. <b>Vitrine</b>: fotos grandes e cada categoria na sua página.</p>
+          </div>
           <h2 class="section">Marca</h2>
           <div class="card">
             <div class="row"><div class="field"><label for="sh-name">Nome da loja</label><input id="sh-name" data-sh="name" type="text" maxlength="60" placeholder="L.Y.K.E 3D"></div></div>
@@ -3173,7 +3181,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
             <div class="field"><label for="sh-notice">Aviso no alto da página <span class="hint">— opcional</span></label><input id="sh-notice" data-sh="notice" type="text" maxlength="110" placeholder="Ex.: encomendas de Natal até 10 de dezembro"></div>
           </div>
           <h2 class="section">Banners</h2>
-          <p class="suphint">Até 5 imagens que se alternam no topo. No celular elas aparecem em pé, então deixe o assunto no meio da foto.</p>
+          <p class="suphint">Até 5 imagens que se alternam no topo. Deixe o assunto no meio da foto: as bordas podem ser cortadas conforme a tela.</p>
           <div class="card">
             <div id="shop-banners"></div>
             <button type="button" class="btn" id="btn-shop-ban">+ Adicionar banner</button>
@@ -3190,6 +3198,26 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <div class="toolbar"><input id="shop-find" type="search" placeholder="Buscar produto..."></div>
         <div id="shop-count"></div>
         <div class="card" id="shop-list"></div>
+      </div>
+
+      <!-- ideias -->
+      <div id="shop-ideas" hidden>
+        <h2 class="section ptitle">Ideias e Instagram</h2>
+        <p class="viewintro">A página <b>Ideias</b> da loja, para quem entrou sem saber o que quer.</p>
+        <h2 class="section">Em alta</h2>
+        <div class="card">
+          <div class="swrow"><span class="tx">Mostrar o que está em alta<span>As peças que mais saíram nos seus pedidos dos últimos 90 dias. O cliente vê a ordem, nunca a quantidade.</span></span><button type="button" class="sw" role="switch" data-shsw="hot" aria-label="Mostrar o que está em alta"></button></div>
+          <div id="shop-hot" data-shif="hot"></div>
+        </div>
+        <h2 class="section">Sugestões de compra</h2>
+        <p class="suphint">Junte peças por ocasião: presente de aniversário, mesa de trabalho, para quem ama plantas. <b>Presentes até R$ 50</b> e <b>Para levar logo</b> a loja monta sozinha quando houver peças assim.</p>
+        <div class="card"><div id="shop-tips"></div><button type="button" class="btn" id="btn-shop-tip">+ Criar sugestão</button></div>
+        <h2 class="section">Instagram</h2>
+        <div class="card">
+          <div class="field"><label for="sh-insta2">Seu perfil</label><input id="sh-insta2" data-sh="insta" type="text" placeholder="@sualoja"></div>
+          <div class="field"><label for="sh-posts">Postagens para mostrar <span class="hint">— até 6, um link por linha</span></label><textarea id="sh-posts" data-sh="posts" placeholder="https://www.instagram.com/p/..."></textarea><div id="shop-postmsg"></div></div>
+          <p class="note" style="margin:0">No Instagram, abra a postagem, toque em compartilhar e em <b>Copiar link</b>. O perfil precisa ser público. O Instagram não deixa uma página comum buscar as últimas sozinha, então troque os links quando quiser renovar.</p>
+        </div>
       </div>
 
       <!-- entrega -->
@@ -4515,6 +4543,7 @@ var ICO = {
   shop:'<path d="M4.2 10.4V20h15.6v-9.600"/><path d="M2.800 8.200L5 3.600h14l2.200 4.600a3 3 0 01-6.100.600 3.100 3.100 0 01-6.200 0 3 3 0 01-6.100-.600z"/><path d="M9.600 20v-5.200h4.800V20"/>',
   shoplook:'<rect x="3.200" y="4" width="17.600" height="16" rx="2.400"/><path d="M3.200 9h17.600"/><path d="M6.600 16.800l3.200-3.600 2.600 2.600 2-2 3 3"/>',
   shopitems:'<path d="M12 3.400l2.700 5.500 6 .900-4.400 4.200 1 6-5.300-2.800L6.700 20l1-6-4.400-4.200 6-.900z"/>',
+  shopideas:'<path d="M8.600 15.400a6.400 6.400 0 116.800 0c-.700.600-1 1.200-1 2H9.600c0-.800-.300-1.400-1-2z"/><path d="M10 20.600h4"/>',
   shopship:'<path d="M2.600 6.400h11.200v10H2.600zM13.800 10h4l3.600 3.400v3h-7.600"/><circle cx="7" cy="17.600" r="1.900"/><circle cx="17.400" cy="17.600" r="1.900"/>',
   shoppay:'<rect x="2.800" y="5.400" width="18.400" height="13.200" rx="2.400"/><path d="M2.800 10h18.400"/><line x1="6.400" y1="14.800" x2="10.400" y2="14.800"/>',
   shopinfo:'<path d="M20.500 11.800a8.300 8.300 0 01-12.200 7.300L3.500 20.500l1.400-4.700a8.300 8.300 0 1115.600-4z"/>',
@@ -4549,6 +4578,7 @@ var NAV = [
     {id:'shop',      t:'Minha loja',     s:'sua loja na internet',  kw:'loja virtual online site ecommerce nuvemshop publicar endereco vender vitrine'},
     {id:'shoplook',  t:'Visual da loja', s:'logo, cor e banners',   kw:'layout tema banner carrossel logo cor aparencia personalizar loja'},
     {id:'shopitems', t:'Produtos na loja', s:'o que está à venda',  kw:'destaque promocao esgotado mostrar esconder loja'},
+    {id:'shopideas', t:'Ideias e Instagram', s:'em alta e sugestões', kw:'instagram postagens posts em alta tendencia mais vendidos sugestao presente guia ideias loja'},
     {id:'shopship',  t:'Entrega',        s:'frete e retirada',      kw:'frete correios motoboy retirada cep prazo envio gratis loja'},
     {id:'shoppay',   t:'Pagamento e cupons', s:'Pix, cartão, desconto', kw:'pix qr code chave cartao parcela cupom desconto dinheiro loja'},
     {id:'shopinfo',  t:'Contato e textos', s:'rodapé da loja',      kw:'whatsapp instagram cnpj quem somos troca devolucao politica loja'}
@@ -4577,6 +4607,7 @@ var ROUTE = {
   shop:      {v:'shop', shop:'home'},
   shoplook:  {v:'shop', shop:'look'},
   shopitems: {v:'shop', shop:'items'},
+  shopideas: {v:'shop', shop:'ideas'},
   shopship:  {v:'shop', shop:'ship'},
   shoppay:   {v:'shop', shop:'pay'},
   shopinfo:  {v:'shop', shop:'info'},
@@ -13235,10 +13266,10 @@ var shopTab = 'home', shopQuery = '', shopFileTo = null, SHBUSY = false, SHDRAFT
 
 function shopNew(){
   var c = String(S.settings.contact || '');
-  return {id:'loja', name:'', slogan:'', notice:'', logo:'', color:'#CF3550', banners:[], auto:true,
+  return {id:'loja', name:'', slogan:'', notice:'', logo:'', color:'#CF3550', lay:'menu', banners:[], auto:true,
     wa:waPhone(c) ? c : '', mail:'', insta:'', hours:'', owner:'', doc:'', addr:'', about:'', policy:'', prodDays:'',
     pay:{pix:false, pixType:'cpf', pixKey:'', pixName:'', pixCity:'', off:'', card:false, inst:'', instMin:'', cash:false},
-    ship:[], cups:[], publishedAt:0, since:0, pubPhotos:[], pubHash:'', createdAt:Date.now(), updatedAt:0};
+    ship:[], cups:[], tips:[], posts:'', hot:true, publishedAt:0, since:0, pubPhotos:[], pubHash:'', createdAt:Date.now(), updatedAt:0};
 }
 /* olhar a loja não a cria: enquanto ninguém mexeu ela é só um rascunho na
    memória. Criá-la na leitura subiria uma loja vazia por cima da que já está
@@ -13253,8 +13284,9 @@ function shopFix(s){
   var d = shopNew();
   Object.keys(d).forEach(function(k){ if(s[k] === undefined || s[k] === null || typeof s[k] !== typeof d[k]) s[k] = d[k]; });
   Object.keys(d.pay).forEach(function(k){ if(typeof s.pay[k] !== typeof d.pay[k]) s.pay[k] = d.pay[k]; });
-  ['banners','ship','cups','pubPhotos'].forEach(function(k){ if(!Array.isArray(s[k])) s[k] = []; });
-  ['banners','ship','cups'].forEach(function(k){ s[k] = s[k].filter(function(x){ return x && typeof x === 'object'; }); s[k].forEach(function(x){ if(!x.id) x.id = uid(); }); });
+  ['banners','ship','cups','tips','pubPhotos'].forEach(function(k){ if(!Array.isArray(s[k])) s[k] = []; });
+  s.tips.forEach(function(t){ if(t && !Array.isArray(t.prods)) t.prods = []; });
+  ['banners','ship','cups','tips'].forEach(function(k){ s[k] = s[k].filter(function(x){ return x && typeof x === 'object'; }); s[k].forEach(function(x){ if(!x.id) x.id = uid(); }); });
 }
 function shopAt(s, path){ return path.split('.').reduce(function(o,k){ return o == null ? o : o[k]; }, s); }
 function shopSet(s, path, v){ var ks = path.split('.'), l = ks.pop(); ks.reduce(function(o,k){ return o[k]; }, s)[l] = v; }
@@ -13309,14 +13341,32 @@ function shopPayload(){
       feat:v.x.feat, avail:v.x.avail || 'order', days:Math.round(num(v.x.days)), opts:shopOpts(v.x), at:num(p.createdAt)};
   });
   var key = pixKey(s.pay.pixType, s.pay.pixKey);
-  return {v:1, name:t(s.name) || t(S.settings.biz) || 'L.Y.K.E 3D', slogan:t(s.slogan), notice:t(s.notice), logo:String(s.logo || ''), color:safeColor(s.color, '#CF3550'),
+  return {v:1, name:t(s.name) || t(S.settings.biz) || 'L.Y.K.E 3D', slogan:t(s.slogan), notice:t(s.notice), logo:String(s.logo || ''), color:safeColor(s.color, '#CF3550'), lay:s.lay === 'vitrine' ? 'vitrine' : 'menu',
     banners:s.banners.filter(function(b){ return b.photo; }).slice(0,5).map(function(b){ return {photo:String(b.photo), title:t(b.title), sub:t(b.sub), btn:t(b.btn), to:String(b.to || '')}; }),
     cats:S.categories.filter(function(c){ return used[c.id]; }).map(function(c){ return {id:String(c.id), name:String(c.name || '')}; }).sort(function(a,b){ return a.name.localeCompare(b.name, 'pt-BR', {sensitivity:'base'}); }),
-    items:items, prodDays:Math.round(num(s.prodDays)),
+    items:items, hot:s.hot ? shopHot().map(function(p){ return String(p.id); }) : [],
+    tips:s.tips.filter(function(x){ return t(x.title); }).map(function(x){ return {title:t(x.title), text:t(x.text), prods:x.prods.map(String).filter(function(id){ return items.some(function(i){ return i.id === id; }); })}; }).filter(function(x){ return x.prods.length || x.text; }),
+    posts:shopPosts(s.posts).filter(function(p){ return p.ok; }).map(function(p){ return p.u; }).slice(0,6),
+    prodDays:Math.round(num(s.prodDays)),
     ship:s.ship.filter(function(x){ return t(x.name); }).map(function(x){ return {id:String(x.id), name:t(x.name), kind:x.kind === 'pickup' ? 'pickup' : 'send', price:num(x.price), ask:x.kind !== 'pickup' && t(x.price) === '', days:t(x.days), freeOver:num(x.freeOver), ceps:t(x.ceps), note:t(x.note)}; }),
     pay:{pix:!!(s.pay.pix && key), pixKey:s.pay.pix ? key : '', pixName:t(s.pay.pixName), pixCity:t(s.pay.pixCity), off:num(s.pay.off), card:!!s.pay.card, inst:Math.round(num(s.pay.inst)), instMin:num(s.pay.instMin), cash:!!s.pay.cash},
     cups:s.cups.filter(function(c){ return c.on !== false && shopCode(c.code) && (c.type === 'ship' || num(c.v) > 0); }).map(function(c){ return {code:shopCode(c.code), type:c.type === 'brl' || c.type === 'ship' ? c.type : 'pct', v:num(c.v), min:num(c.min), until:String(c.until || '')}; }),
     wa:waPhone(s.wa) ? t(s.wa) : '', mail:t(s.mail), insta:t(s.insta), hours:t(s.hours), owner:t(s.owner), doc:t(s.doc), addr:t(s.addr), about:t(s.about), policy:t(s.policy)};
+}
+/* O QUE ESTÁ EM ALTA: sai dos pedidos aprovados dos últimos 90 dias, contando
+   unidades. A loja recebe só a ordem das peças, nunca a quantidade vendida. */
+function shopHot(){
+  var by = {}, since = Date.now() - 90*864e5;
+  S.jobs.forEach(function(j){
+    if(!jobIsSale(j) || num(j.createdAt) < since) return;
+    jobItems(j).forEach(function(it){ if(it.productId) by[it.productId] = (by[it.productId] || 0) + itemQty(it); });
+  });
+  return shopProducts().filter(function(p){ return by[p.id] > 0 && shopOf(p).avail !== 'out'; })
+    .sort(function(a, b){ return by[b.id] - by[a.id] || (String(a.id) < String(b.id) ? -1 : 1); }).slice(0, 8);
+}
+/* endereços de postagens colados um por linha */
+function shopPosts(txt){
+  return String(txt || '').split(/\s+/).filter(Boolean).map(function(u){ return {u:u, ok:/^https?:\/\/(www\.)?instagram\.com\/([\w.]+\/)?(p|reel|tv)\/[\w-]{5,40}/i.test(u)}; });
 }
 function shopCode(c){ return String(c || '').toUpperCase().replace(/\s+/g,''); }
 /* o código do cupom não vai aberto para a internet: vai o resumo SHA-256 dele */
@@ -13429,7 +13479,7 @@ function openShopPreview(){
 
 /* ---- as telas ---- */
 function renderShop(){
-  each(['home','look','items','ship','pay','info'], function(k){ $('shop-' + k).hidden = k !== shopTab; });
+  each(['home','look','items','ideas','ship','pay','info'], function(k){ $('shop-' + k).hidden = k !== shopTab; });
   var s = shop();
   each(qsa($('v-shop'), '[data-sh]'), function(i){ if(document.activeElement !== i) i.value = shopAt(s, i.getAttribute('data-sh')) || ''; });
   shopFlags();
@@ -13437,6 +13487,7 @@ function renderShop(){
   if(shopTab === 'look') renderShopLook();
   if(shopTab === 'items') renderShopItems();
   if(shopTab === 'ship') renderShopShips();
+  if(shopTab === 'ideas') renderShopIdeas();
   if(shopTab === 'pay') renderShopCups();
 }
 function shopFlags(){
@@ -13446,6 +13497,8 @@ function shopFlags(){
   each(qsa(v, '[data-shseg]'), function(g){ var x = shopAt(s, g.getAttribute('data-shseg')); each(qsa(g,'button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === x); }); });
   $('shop-auto').setAttribute('aria-checked', s.auto !== false);
   $('shop-poltip').hidden = !!String(s.policy).trim();
+  var ps = shopPosts(s.posts), bad = ps.filter(function(p){ return !p.ok; }).length;
+  $('shop-postmsg').innerHTML = bad ? '<div class="alert bad" style="margin:8px 0 0">' + (bad === 1 ? 'Um link não é' : bad + ' links não são') + ' de postagem do Instagram e não vai aparecer. Ele precisa ter /p/ ou /reel/ no endereço.</div>' : ps.length > 6 ? '<p class="note" style="margin:8px 0 0">Só as 6 primeiras aparecem.</p>' : '';
   var k = String(s.pay.pixKey).trim();
   $('shop-pixmsg').innerHTML = !s.pay.pix ? '' : !k ? '<p class="note" style="margin:8px 0 0">Sem a chave, o Pix não aparece na loja.</p>'
     : pixKey(s.pay.pixType, k) ? '<p class="note" style="margin:8px 0 0">Ela vai dentro do código do Pix, então quem compra consegue ver. Abra a prévia, faça um pedido e confira no app do banco se o seu nome aparece.</p>'
@@ -13533,6 +13586,15 @@ function productShopSet(p, fn){
      outro aparelho pode ter só parte dos campos */
   var x = shopOf(p); fn(x); p.shop = x; p.updatedAt = Date.now(); persist(); shopPreviewSoon();
 }
+function renderShopIdeas(){
+  var s = shop(), hot = shopHot(), ps = shopProducts().sort(byProductName);
+  $('shop-hot').innerHTML = '<p class="note" style="margin:14px 0 0">' + (hot.length ? 'Agora: ' + hot.map(function(p, i){ return (i+1) + '. ' + esc(p.name); }).join(', ') + '.' : 'Ainda não há vendas registradas com produtos da loja, então esta parte fica escondida. Ela aparece sozinha quando houver.') + '</p>';
+  $('shop-tips').innerHTML = s.tips.map(function(x, i){
+    return '<div class="shbox">' + shopHd('Sugestão ' + (i+1), i, s.tips.length, 'tips', x.id, true) + shopFld('tips', x, 'title', 'Título', 'type="text" maxlength="60" placeholder="Ex.: Para quem ama plantas"') + shopFld('tips', x, 'text', 'Texto', 'type="text" maxlength="200"', '— opcional') +
+      '<div class="field"><label>Peças</label>' + (ps.length ? '<div class="chips">' + ps.map(function(p){ return '<button type="button" data-tip="' + x.id + '" data-p="' + esc(p.id) + '" aria-pressed="' + (x.prods.indexOf(p.id) > -1) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>' : '<p class="note" style="margin:0">Nenhum produto à venda na loja ainda.</p>') + '</div></div>';
+  }).join('') + (s.tips.length ? '<div style="height:16px"></div>' : '<p class="note" style="margin:0 0 14px">Nenhuma ainda.</p>');
+  $('btn-shop-tip').disabled = s.tips.length >= 6;
+}
 function renderShopShips(){
   var s = shop();
   $('shop-ships').innerHTML = s.ship.length ? s.ship.map(function(x, i){
@@ -13577,13 +13639,18 @@ function bindShop(){
     if((x = b.getAttribute('data-k'))){
       id = b.getAttribute('data-id');
       if(b.hasAttribute('data-rm')){
-        if(!confirm('Remover ' + {banners:'este banner', ship:'esta forma de entrega', cups:'este cupom'}[x] + '?')) return;
+        if(!confirm('Remover ' + {banners:'este banner', ship:'esta forma de entrega', cups:'este cupom', tips:'esta sugestão'}[x] + '?')) return;
         shopTouch(function(s){ var it = shopSub(x, id); if(it && it.photo) photoDel(it.photo); s[x] = s[x].filter(function(y){ return y.id !== id; }); });
       } else shopTouch(function(s){ var a = s[x], i = a.map(function(y){ return y.id; }).indexOf(id), j = i + (+b.getAttribute('data-mv')); if(i > -1 && a[j]) a.splice(j, 0, a.splice(i,1)[0]); });
       return renderShop();
     }
     if((id = b.getAttribute('data-cupon'))){ shopTouch(function(){ var c = shopSub('cups', id); c.on = c.on === false; }); return renderShopCups(); }
     if((id = b.parentNode.getAttribute('data-cupt'))){ shopTouch(function(){ shopSub('cups', id).type = b.getAttribute('data-v'); }); return renderShopCups(); }
+    if((id = b.getAttribute('data-tip'))){
+      var pid = b.getAttribute('data-p');
+      shopTouch(function(){ var y = shopSub('tips', id), i = y.prods.indexOf(pid); if(i > -1) y.prods.splice(i, 1); else y.prods.push(pid); });
+      return b.setAttribute('aria-pressed', shopSub('tips', id).prods.indexOf(pid) > -1);
+    }
     if((id = b.getAttribute('data-op'))) return openProduct(id);
     if((id = b.getAttribute('data-st') || b.getAttribute('data-on'))){
       var p = collById('products', id); if(!p) return;
@@ -13599,6 +13666,7 @@ function bindShop(){
   $('shop-auto').addEventListener('click', function(){ shopTouch(function(s){ s.auto = s.auto === false; }); renderShop(); });
   $('btn-shop-ban').addEventListener('click', function(){ shopFileTo = 'new'; $('shop-file').click(); });
   $('btn-shop-cup').addEventListener('click', function(){ var c = {id:uid(), code:'', type:'pct', v:'10', min:'', until:'', on:true}; shopTouch(function(s){ s.cups.push(c); }); renderShopCups(); $('sh-cups-' + c.id + '-code').focus(); });
+  $('btn-shop-tip').addEventListener('click', function(){ var t = {id:uid(), title:'', text:'', prods:[]}; shopTouch(function(s){ s.tips.push(t); }); renderShopIdeas(); $('sh-tips-' + t.id + '-title').focus(); });
   $('btn-shop-pol').addEventListener('click', function(){ shopTouch(function(s){ s.policy = SHOP_POLICY; }); renderShop(); $('sh-policy').focus(); });
   $('shop-file').addEventListener('change', function(){
     var f = this.files && this.files[0], to = shopFileTo; this.value = '';

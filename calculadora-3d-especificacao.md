@@ -1768,7 +1768,7 @@ nome e preço. O que é só de venda fica em `p.shop`, na ficha do produto, bloc
 ## 75. No app
 
 O menu ganhou o grupo **Loja**: Minha loja, Visual da loja, Produtos na loja,
-Entrega, Pagamento e cupons, Contato e textos. Tudo fica num documento,
+Ideias e Instagram, Entrega, Pagamento e cupons, Contato e textos. Tudo fica num documento,
 `S.shop[0]` (`orgs/empresa/shop/loja`), criado só na primeira edição.
 
 - **Prévia**: `loja.html?previa=1` lê `localStorage['calc3d-loja-previa']` e as
@@ -1785,7 +1785,23 @@ publicadas. *Pedidos do catálogo* virou **Pedidos online** e reúne loja e link
 `inbCheck` refaz a conta com os preços do app e avisa quando o pedido não bate.
 *Levar para o orçamento* leva também frete, desconto, opções e endereço.
 
-## 77. Limites
+## 77. Dois jeitos de mostrar e a página Ideias
+
+- **Cardápio** (`lay:'menu'`, o padrão): a loja inteira numa página, com capa,
+  logo, cálculo de entrega, busca que filtra na hora, barra de categorias que
+  acompanha a rolagem e o produto em linha. No computador o carrinho fica ao
+  lado. **Vitrine** (`lay:'vitrine'`): fotos grandes, uma página por categoria.
+- No celular há um menu embaixo: Início, Ideias, Ofertas, Pedidos e WhatsApp.
+  **Pedidos** mostra os 12 últimos feitos naquele aparelho.
+- **Ideias**: *Em alta* sai dos pedidos aprovados dos últimos 90 dias
+  (`shopHot`; vai só a ordem, sem quantidades), sugestões montadas em **Loja ›
+  Ideias e Instagram** (`tips`), *Presentes até R$ 50* e *Para levar logo*
+  automáticos, e postagens do Instagram (`posts`) no quadro oficial `/embed/`.
+- O código e a **chave Pix** só são mostrados na tela do pedido concluído, com o
+  total fechado.
+
+## 78. Limites
 
 Cartão não é cobrado na loja (você manda o link), o Pix não é confirmado sozinho
-e o frete é o valor cadastrado, sem consulta aos Correios.
+e o frete é o valor cadastrado, sem consulta aos Correios. As postagens do Instagram são links colados à mão:
+buscar as últimas sozinho exige um servidor com autorização do Instagram.
