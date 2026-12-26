@@ -1041,6 +1041,8 @@ body.menu-open .scrim{opacity:1;visibility:visible}
 /* ---------- impressão ---------- */
 #print{display:none}
 @media print{
+  /* no tema escuro o navegador pinta a margem do papel de preto se o esquema não voltar para claro */
+  :root,:root[data-theme="dark"],:root[data-palette][data-theme="dark"]{color-scheme:light !important;background:#fff !important}
   html,body{background:#fff !important;color:#000 !important;background-image:none !important;padding:0 !important}
   body::before{display:none !important}
   body>*{display:none !important}
@@ -8147,7 +8149,7 @@ function extStatus(j){
 }
 /* orçado ainda é proposta, não dívida. Como ele entra no "em aberto" da ficha,
    o extrato precisa dizer isso em voz alta antes que vire uma cobrança errada */
-var EXT_QUOTED = 'Pedidos marcados como Orçado ainda são proposta: só viram cobrança depois do seu ok.';
+var EXT_QUOTED = 'Pedidos marcados como Orçado ainda são proposta — só viram cobrança depois do seu ok.';
 function extText(c){
   var jobs = extJobs(c.id), t = extTotals(jobs), st = S.settings;
   var out = [];
