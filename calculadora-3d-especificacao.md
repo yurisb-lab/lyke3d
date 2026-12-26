@@ -1870,3 +1870,47 @@ A conta do preço não mudou. Os campos novos do pedido (`done`, `onPrinter`,
 `deliveredAt`, `stockPending`) são opcionais, e os antigos abrem como estavam. As
 horas por dia (`dayHours`) sincronizam com os outros ajustes; o orçamento em
 montagem (`due`, `fromJob`) fica só no aparelho.
+
+# Adendo: visual novo da loja e do app
+
+## 84. O que motivou
+
+O app e a loja usavam o visual padrão de sistema web (Inter, cinza, cartões iguais),
+o contrário do que a seção 7 pede. No celular, a primeira tela da loja no modo
+Cardápio não mostrava nenhum produto. No computador, o Painel era uma coluna só com
+quase 3.000 px de altura.
+
+## 85. O sistema visual
+
+- **Cores da logo.** Mesa creme `#F6EEE8`, folha `#FFFDFB`, texto e ação principal em
+  azul-marinho `#16233F`, vermelho só para detalhe da marca e problema real. Verde é
+  lucro e concluído, marrom é atenção. O tema escuro é composto, não invertido.
+- **Letra.** Albert Sans no texto. Os algarismos das colunas vêm de uma versão
+  embutida (`Albert Num`) com largura fixa, para os valores alinharem.
+- **Assinatura.** A barra de camadas (seção 7) continua sendo o centro da
+  calculadora, e virou também o ícone de status do pedido: quanto mais adiantado,
+  mais camadas cheias. Crescer camada por camada é o único movimento do app.
+- **Cor de cada parte do custo.** Refeitas para serem distinguíveis por quem não
+  enxerga bem vermelho e verde. Vêm de `--s-mat`, `--s-ene`, `--s-maq`, `--s-fix`,
+  `--s-mao`, `--s-ins`, `--s-fal`, `--s-tax` e `--s-luc`.
+- **Raios.** 22 px em painel e foto, 14 px em botão e campo, 8 px em peça pequena.
+- **Paletas.** *Marca* é o padrão. O visual anterior continua disponível como
+  *Moderna*, ao lado de Grafite, Papel e Bosque, em Ajustes › Aplicativo.
+
+## 86. O que mudou nas telas
+
+- **Loja.** Foto grande em todos os produtos, abertura com bloco de cor ao lado da
+  foto (sem texto por cima da imagem), carrinho aberto ao lado no computador, botão
+  de comprar sempre à mão no celular e amostra de cor nas opções. Os banners não
+  passam mais sozinhos: no celular a pessoa desliza, no computador ficam lado a lado.
+- **App.** Foto do produto em Pedidos, Início e Fila. Pedido em linha no computador,
+  com as ações numa fileira só. Painel em duas colunas. Resultado da calculadora num
+  painel único. Iniciais do cliente na agenda.
+- **PDF.** Orçamento e catálogo seguem a letra e as cores novas. No tema escuro o PDF
+  saía com moldura preta; agora sai sempre branco.
+
+## 87. Compatibilidade
+
+Nenhuma conta mudou, nem campo salvo, endereço, nome de menu ou mensagem de WhatsApp.
+O `VERSION` do `sw.js` subiu para `calc3d-v15`. A página do link público (`p.html`)
+continua com o visual anterior.
