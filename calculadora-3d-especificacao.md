@@ -1750,3 +1750,42 @@ que fica com você passou a se chamar **Sua margem**. No prejuízo, continua
   sem gravar.
 - **Segundos não contam como mudança.** Tempo importado com segundos fazia a
   ficha acusar "há mudanças" sem ninguém ter mexido.
+
+# Adendo — Loja
+
+## 74. A loja virtual
+
+`loja.html` é uma loja com endereço fixo, no espírito das plataformas prontas:
+página inicial com banners, categorias, destaques, ofertas e novidades; página
+de produto com opções e cálculo de entrega por CEP; carrinho; cupom; e uma
+página só para finalizar, com Pix (QR Code e copia e cola com o valor certo).
+
+**A loja não tem cadastro de produto.** Entra nela todo produto do catálogo com
+nome e preço. O que é só de venda fica em `p.shop`, na ficha do produto, bloco
+**Na loja**: `off`, `feat` (destaque), `mode` (`promo` ou `ask`, sob consulta),
+`promo`, `avail` (`ready` ou `out`), `days` e `opts` (até 3, mesmo preço).
+
+## 75. No app
+
+O menu ganhou o grupo **Loja**: Minha loja, Visual da loja, Produtos na loja,
+Entrega, Pagamento e cupons, Contato e textos. Tudo fica num documento,
+`S.shop[0]` (`orgs/empresa/shop/loja`), criado só na primeira edição.
+
+- **Prévia**: `loja.html?previa=1` lê `localStorage['calc3d-loja-previa']` e as
+  fotos do aparelho. Não envia pedido.
+- **Publicar** grava `pub/loja` e só as fotos que ainda não subiram.
+- **Atualizar sozinha**: seis segundos depois de uma edição neste aparelho, fora
+  da ficha do produto e com a nuvem toda recebida. `pubHash` diz se mudou algo.
+
+## 76. O pedido
+
+Vai para `pub/loja/orders`. Entrega, desconto e pagamento são linhas de `items`
+com `kind` (`entrega`, `desconto`, `pagamento`), então cabem nas regras já
+publicadas. *Pedidos do catálogo* virou **Pedidos online** e reúne loja e links.
+`inbCheck` refaz a conta com os preços do app e avisa quando o pedido não bate.
+*Levar para o orçamento* leva também frete, desconto, opções e endereço.
+
+## 77. Limites
+
+Cartão não é cobrado na loja (você manda o link), o Pix não é confirmado sozinho
+e o frete é o valor cadastrado, sem consulta aos Correios.
