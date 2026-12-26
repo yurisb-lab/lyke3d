@@ -101,7 +101,7 @@ existir.
 ### Pedidos que chegam pelo link
 
 A regra de `pub/{code}/orders` é a única do projeto que deixa **criar** um
-documento sem conta — é ela que faz o carrinho do cliente chegar em **Negócio ›
+documento sem conta — é ela que faz o carrinho do cliente chegar em **Catálogo ›
 Pedidos do catálogo**. Ela é estreita de propósito: só criar (nunca ler, mudar
 ou apagar), só os campos do pedido, nome obrigatório e no máximo 100 itens.
 Quem tem o link manda o pedido dele; ninguém enxerga o pedido de ninguém.
@@ -161,12 +161,12 @@ dela e pode ser trazido com **Backup › Exportar** e **Backup › Importar**.
 
 ### O link público (catálogo)
 
-Em **Negócio › Link público** você escolhe produtos do catálogo — ou marca
+Em **Catálogo › Link público** você escolhe produtos do catálogo — ou marca
 **Catálogo inteiro** — e recebe um endereço para mandar no WhatsApp, algo como
 `https://yurisb-lab.github.io/calc3d/p.html?v=k7m2pq9xrb`. Quem abrir busca,
 filtra por categoria, vê as fotos, os vídeos, a descrição e o preço, monta o
 carrinho e envia o pedido com o nome, o WhatsApp e o e-mail dele. O pedido
-chega no seu WhatsApp e também em **Negócio › Pedidos do catálogo**, onde vira
+chega no seu WhatsApp e também em **Catálogo › Pedidos do catálogo**, onde vira
 orçamento com um toque.
 
 - O catálogo é a página `p.html`, que fica ao lado do app. Ela não pede login,
