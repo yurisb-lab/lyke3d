@@ -1815,3 +1815,58 @@ escuro demais para ler o texto é trocado pelo bege padrão. A loja usa uma font
 só, Albert Sans, e na lista a peça inteira é o link, sem botão sobre a foto. O logo de fábrica da
 loja é `lyke-loja.webp`, com o relevo e as sombras e o fundo já transparente; o
 fundo de fábrica, `#F6EEE8`, é o tom do arquivo original.
+
+---
+
+# Adendo — Início, fila de produção e pedidos que andam
+
+## 80. O problema
+
+O app calculava bem e parava aí. Abria numa calculadora vazia, no celular tudo
+ficava atrás do ☰, o pedido aprovado não ia para lugar nenhum, a data de entrega
+só aparecia dentro do pedido e a primeira abertura começava com um tutorial de
+26 telas.
+
+## 81. O que entrou
+
+- **Início** é a primeira tela. Diz o que precisa de você: prazo de até dois dias
+  ou vencido, entregue sem receber, orçamento sem resposta há 3 a 30 dias,
+  filamento acabando e pedido que chegou pela loja ou pelo link. Cada linha tem o botão que
+  resolve (*Começar*, *Entreguei*, *Cobrar*, *Recebi*, *Lembrar*, *Comprei*). Ao
+  lado, o que vem na impressora e o dinheiro do mês.
+- **Primeiros passos**, no Início, para quem tem menos de três pedidos e
+  produtos somados. Some sozinho ou em *Esconder esta lista*. O tutorial da
+  primeira abertura ficou com 6 passos; o completo continua em *Rever o tutorial*.
+- **Fila de produção.** São os itens dos pedidos *Aprovado* e *Imprimindo*,
+  separados por impressora: primeiro o que já está na mesa, depois por data de
+  entrega. Marca-se quantas peças saíram, troca-se de impressora e, com tudo
+  pronto, o pedido sobe para **Prontos para entregar**. A data em que cada item
+  fica pronto é estimativa: horas que faltam ÷ horas por dia que a impressora roda
+  (12 por padrão, ajustável na própria tela). Se passar do prazo, a tela avisa.
+- **Pedidos.** O cartão mostra status, prazo e um botão com o próximo passo.
+  Toda mudança tem **Desfazer**. A lista abre em *Em aberto*, com o que tem prazo
+  em cima, e ganhou o filtro *Atrasados*.
+- **Editar não duplica.** Abrir um pedido na calculadora e salvar atualiza o mesmo
+  pedido; *Salvar como novo pedido* faz a cópia. A primeira peça já abre para
+  edição, e o que foi mudado nela entra ao salvar, enviar ou gerar o PDF. O
+  estoque só acompanha a diferença de filamento.
+- **Entrega no orçamento.** O campo fica em *Cliente, entrega e desconto* e a data
+  sai no WhatsApp e no PDF.
+- **Navegação.** Barra inferior no celular (Início, Pedidos, Calcular, Fila,
+  Produtos), menu em Dia a dia, Preço, Catálogo, Loja, Dinheiro, Cadastros e
+  Ajustes. *Pedidos online* fica no Dia a dia. O voltar do aparelho volta uma tela,
+  e com o menu ou a busca abertos só os fecha. A busca também acha clientes,
+  pedidos e produtos.
+
+## 82. O que mudou de sentido
+
+- **A receber** não soma mais orçamentos: eles aparecem à parte, como *fora do
+  total*. O valor pode ficar menor do que era, sem nenhum pedido ter mudado.
+- Enviar pelo WhatsApp não tira mais o app da tela em que estava.
+
+## 83. Compatibilidade
+
+A conta do preço não mudou. Os campos novos do pedido (`done`, `onPrinter`,
+`deliveredAt`, `stockPending`) são opcionais, e os antigos abrem como estavam. As
+horas por dia (`dayHours`) sincronizam com os outros ajustes; o orçamento em
+montagem (`due`, `fromJob`) fica só no aparelho.

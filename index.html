@@ -888,6 +888,9 @@ select{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns=
    descuido — junto com o rótulo, que passa a dizer que há mudanças. */
 .btn.pend{border-color:var(--hot);box-shadow:var(--sh-2),0 0 0 3px var(--hot-soft)}
 .btnrow{display:flex;gap:10px;margin-top:8px}
+#ord-addrow{flex-wrap:wrap}
+#ord-addrow .btn.primary{flex:1 0 100%}
+#ord-addrow .btn.ghost{flex:1 1 0;width:auto}
 
 /* ---------- sticky result strip ---------- */
 .strip{
@@ -1149,8 +1152,10 @@ h2.section .scope,.subhead .scope{
    no computador.
 
    As telas vem agrupadas por PERGUNTA, nao por tipo de dado:
-     Calcular  — "quanto eu cobro?"
-     Negocio   — "como esta indo?"
+     Dia a dia — "o que eu faco agora?"
+     Preco     — "quanto eu cobro?"
+     Catalogo  — "o que eu vendo, e como mostro?"
+     Dinheiro  — "esta sobrando?"
      Cadastros — "de onde saem os numeros?"
      Ajustes   — "como o app se comporta?"
    Tudo o que antes vivia escondido numa aba de dentro (impressoras,
@@ -1716,8 +1721,10 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 .dashhead .field{flex:1;min-width:0;margin-bottom:0}
 .dashhead .btn{width:auto;flex:none;padding:12px 14px;font-size:18px;line-height:1}
 .delta{font-size:11.5px;font-weight:600;font-family:var(--num);display:block;margin-top:3px;color:var(--on-panel-2)}
-.delta.up{color:#7FE3C9}
-.delta.down{color:#FFB4A8}
+/* as cores do painel, e nao tons fixos: com o painel claro o rosa e o verde
+   palidos de antes sumiam no branco */
+.delta.up{color:var(--teal-panel)}
+.delta.down{color:var(--hot-panel)}
 .hbar{display:flex;height:14px;border-radius:20px;overflow:hidden;background:var(--surface3);box-shadow:var(--sh-in);margin:2px 0 12px}
 .hbar span{display:block;min-width:2px}
 .hkey{display:flex;flex-wrap:wrap;gap:4px 14px;margin:-6px 0 14px;font-size:11.5px;color:var(--ink3)}
@@ -2174,6 +2181,162 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 .strip.idle .big{color:var(--on-panel-2)}
 
 /* ============================================================
+   INÍCIO, FILA E BARRA DE BAIXO
+   ============================================================ */
+
+/* ---------- barra de baixo (celular e tablet) ----------
+   As cinco telas do dia, no alcance do polegar. O menu do ☰ continua com
+   todas; aqui ficam só as que se abre dez vezes por dia. */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--chrome);border-top:1px solid var(--chrome-line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  -webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);
+}
+.tabbar button{
+  position:relative;border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;
+  color:var(--on-chrome-3);cursor:pointer;min-height:50px;padding:5px 2px 4px;border-radius:12px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+}
+.tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button[aria-current="true"]{color:var(--hot-panel,var(--hot))}
+.tabbar .bdg{
+  position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;padding:0 5px;border-radius:20px;
+  background:var(--red);color:#fff;font-size:10.5px;font-weight:700;line-height:17px;text-align:center;
+}
+[data-theme="dark"] .tabbar .bdg{color:#160909}
+/* com o teclado aberto a barra subiria junto e comeria o campo */
+body.typing .tabbar{display:none}
+@media (max-width:1023px){body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media (min-width:1024px){.tabbar{display:none}}
+
+/* ---------- aviso com "desfazer" ----------
+   Mudar o status de um pedido virou um toque só. Toque errado tem que ter
+   volta no mesmo lugar, sem procurar o pedido de novo. */
+.toast{
+  position:fixed;z-index:120;left:50%;transform:translateX(-50%);
+  bottom:calc(82px + env(safe-area-inset-bottom));
+  width:max-content;max-width:calc(100vw - 28px);
+  display:flex;align-items:center;gap:14px;
+  background:var(--tip);color:var(--on-tip);border-radius:12px;padding:11px 15px;
+  font-size:13.5px;line-height:1.4;box-shadow:var(--sh-4);
+}
+.toast button{
+  flex:none;background:none;border:0;color:inherit;font:inherit;font-weight:700;
+  text-decoration:underline;text-underline-offset:3px;padding:6px 2px;cursor:pointer;
+}
+@media (min-width:1024px){.toast{bottom:24px;left:calc(50% + var(--rail-w)/2)}}
+
+/* ---------- prazo ---------- */
+.due{font-weight:600;color:var(--ink2);white-space:nowrap}
+.due.soon{color:var(--warn-ink)}
+.due.late{color:var(--red)}
+.due.none{font-weight:400;color:var(--ink3)}
+
+/* ---------- início ---------- */
+@media (min-width:1024px){main.single.broad{max-width:1080px}}
+.hello{margin:4px 0 16px}
+.hello .d{display:block;font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink)}
+.hello .s{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.homefind{
+  width:100%;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 14px;min-height:48px;
+  background:var(--field);border:1px solid var(--line);border-radius:var(--r-sm);
+  color:var(--ink2);font:inherit;font-size:14.5px;text-align:left;cursor:pointer;
+}
+.homefind svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+@media (min-width:1024px){.homefind{display:none}}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:26px}
+.quick button{
+  display:flex;align-items:center;gap:11px;min-height:58px;padding:11px 13px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);
+  color:var(--ink);font:inherit;font-size:14px;font-weight:600;line-height:1.25;text-align:left;cursor:pointer;
+  box-shadow:var(--sh-1);transition:border-color .15s,box-shadow .15s;
+}
+.quick button:hover{border-color:var(--line2);box-shadow:var(--sh-2)}
+.quick svg{width:21px;height:21px;flex:none;stroke:var(--hot);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quick .pri{background:var(--btn-pri-bg);border-color:var(--btn-pri-line);color:var(--btn-pri-fg)}
+.quick .pri svg{stroke:currentColor}
+@media (min-width:640px){.quick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.homecols>div{min-width:0}
+.homecols>div+div{margin-top:28px}
+@media (min-width:1024px){
+  .homecols{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start}
+  .homecols>div+div{margin-top:0}
+}
+h2.section .more{margin-left:auto;font-size:13px;font-weight:600}
+
+/* uma linha que pede ação: toca no texto e abre, toca no botão e resolve */
+.arow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.arow:last-child{border-bottom:0;padding-bottom:0}
+.arow:first-child{padding-top:0}
+.arow .mid{
+  flex:1;min-width:0;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;
+}
+.arow .nm{display:block;font-size:14.5px;font-weight:600;overflow-wrap:anywhere}
+.arow .sb{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--ink2)}
+.arow .btn{flex:none;width:auto;min-height:42px;padding:9px 14px;font-size:13.5px}
+.agrp{font-size:13px;font-weight:600;color:var(--ink2);margin:20px 0 10px}
+.agrp:first-child{margin-top:0}
+.calm{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.calm b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:3px}
+
+/* primeiros passos */
+.step1{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;background:none;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;text-align:left;cursor:pointer}
+.step1 .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.step1 .ck svg{width:14px;height:14px;stroke:var(--surface);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.step1.ok .ck{background:var(--teal);border-color:var(--teal)}
+.step1.ok .ck svg{opacity:1}
+.step1 .mid{flex:1;min-width:0}
+.step1 .nm{display:block;font-size:14.5px;font-weight:600}
+.step1 .sb{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--ink2)}
+.step1.ok .nm{color:var(--ink2);font-weight:500}
+.step1.ok .sb{display:none}
+.stepfoot{display:flex;gap:18px;margin-top:14px}
+.stepfoot .linkbtn{font-size:13px}
+
+/* ---------- pedidos: o cartão com prazo e próximo passo ---------- */
+.jcard .jhead{display:block;padding:14px var(--pad) 0;min-height:0}
+.jcard .jhead:hover{background:none}
+.jcard .l1{display:flex;align-items:baseline;gap:12px}
+.jcard .l1 .nm{flex:1;min-width:0;font-size:15px}
+.jcard .l1 .amt{font-size:15px}
+.jcard .jhead .sb{font-size:13px;color:var(--ink2);margin-top:3px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.jcard .jfoot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:11px var(--pad) 13px;cursor:pointer}
+/* o prazo quebra em duas linhas antes de empurrar o botão para baixo */
+.jcard .jfoot .due{font-size:13px;flex:1 1 72px;min-width:72px;white-space:normal;line-height:1.35}
+@media (min-width:1024px){#job-filter{flex-wrap:wrap;gap:5px}#job-filter button{padding-left:10px;padding-right:10px}}
+.jcard .jfoot .btn{margin-left:auto;width:auto;flex:none;min-height:42px;padding:9px 15px;font-size:13.5px}
+.jcard .sumsub,.sumbar .sumsub{display:block;font-size:12px;color:var(--on-panel-3);margin-top:2px}
+
+/* ---------- fila de produção ---------- */
+.qday{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 22px;font-size:14px;color:var(--ink2)}
+.qday input{width:68px;min-height:42px;padding:8px 10px;text-align:center}
+.qrow{padding:15px 0;border-bottom:1px solid var(--line)}
+.qrow:first-child{padding-top:0}
+.qrow:last-child{border-bottom:0;padding-bottom:0}
+.qrow .qt{display:flex;align-items:baseline;gap:12px}
+.qrow .qt .nm{flex:1;min-width:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.qrow .qt .hh{flex:none;font-size:14px;font-weight:600}
+.qrow .qs{margin-top:3px;font-size:13px;line-height:1.5;color:var(--ink2)}
+.qrow .qs .linkbtn{font-size:13px}
+.qrow .qp{height:6px;border-radius:99px;background:var(--surface3);overflow:hidden;margin-top:10px}
+.qrow .qp i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.qrow .qc{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:11px}
+.qrow .qc .of{font-size:13.5px;color:var(--ink2);white-space:nowrap}
+.qrow .qc .btn{width:auto;flex:none;min-height:46px;padding:10px 16px;font-size:13.5px}
+.qrow .qc select{width:auto;max-width:180px;min-height:46px;font-size:14px;margin-left:auto}
+.qwarn{color:var(--red);font-weight:600}
+
+/* o orçamento aberto é um pedido que já existe */
+.ordedit{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;padding:11px 13px;
+  background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-sm);
+  font-size:13.5px;line-height:1.5;color:var(--warn-ink);
+}
+.ordedit .linkbtn{color:inherit;font-size:13.5px;font-weight:600}
+
+/* ============================================================
    RESPONSIVO — tres tamanhos, tres decisoes diferentes
 
    celular   (< 640)   uma coluna, menu em gaveta, resultado numa faixa fixa
@@ -2301,7 +2464,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
   </div>
   <button type="button" class="rail-search" id="rail-search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
-    <span class="t">Buscar tela ou ação</span><span class="k">Ctrl K</span>
+    <span class="t">Buscar</span><span class="k">Ctrl K</span>
   </button>
   <nav class="rail-nav" id="rail-nav"></nav>
   <div class="rail-foot">
@@ -2313,6 +2476,8 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
   </div>
 </aside>
 <div class="scrim" id="scrim"></div>
+
+<nav class="tabbar" id="tabbar" aria-label="Telas do dia a dia"></nav>
 
 <header class="topbar" id="topbar">
   <!-- o botao-marca: hamburguer + logo, exatamente onde a mao ja procura -->
@@ -2355,6 +2520,29 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
   </div>
 
   <div id="col-a">
+
+    <!-- ============ INÍCIO ============
+         A porta do app. Não tem número novo aqui: ela LÊ os pedidos, os rolos
+         e os links que já existem e responde "o que eu faço agora?" — o que
+         está atrasado, quem falta pagar, o que imprimir a seguir. -->
+    <section class="view" id="v-home" hidden>
+      <div id="home-body"></div>
+    </section>
+
+    <!-- ============ FILA DE PRODUÇÃO ============
+         O pedido aprovado entra aqui sozinho e sai sozinho quando a última
+         peça fica pronta. Nada é cadastrado: a fila é o próprio pedido, visto
+         pela impressora. -->
+    <section class="view" id="v-queue" hidden>
+      <h2 class="section ptitle">Fila de produção</h2>
+      <div class="sumbar" id="fq-sum" hidden></div>
+      <div class="qday" id="fq-day" hidden>
+        <label for="fq-dayh" style="margin:0;font-size:14px">Cada impressora roda</label>
+        <input id="fq-dayh" type="text" inputmode="decimal">
+        <span>horas por dia</span><button type="button" class="help" data-h="horasdia" aria-label="O que é isso?">?</button>
+      </div>
+      <div id="queue-body"></div>
+    </section>
 
     <!-- ============ CÁLCULO RÁPIDO ============ -->
     <!-- Modo emergência: a pergunta é só "estou perdendo dinheiro nisso?".
@@ -2416,7 +2604,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
     </section>
 
     <!-- ============ CALCULAR ============ -->
-    <section class="view" id="v-calc">
+    <section class="view" id="v-calc" hidden>
       <div id="active-banner"></div>
       <!-- a tela é uma receita em passos: o que todo mundo preenche fica
            aberto, numerado, na ordem em que a conta acontece. O que só vale
@@ -2657,11 +2845,12 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 
       <h2 class="section amtrow"><span class="stepn">5</span>Orçamento<button type="button" class="help" data-h="orcamento" aria-label="O que é isso?">?</button><span class="amt" id="ord-total">R$ 0,00</span></h2>
       <div class="card" id="ord-card">
+        <div class="ordedit" id="ord-edit" hidden></div>
         <div id="ord-items"></div>
         <div class="btnrow" id="ord-addrow" style="margin-top:10px"></div>
 
         <details class="fold inset" id="fold-ocli">
-          <summary>Cliente, desconto e frete <span class="tag" id="ocli-tag"></span></summary>
+          <summary>Cliente, entrega e desconto <span class="tag" id="ocli-tag"></span></summary>
           <div class="body">
             <div class="field">
               <label for="o-client-pick">Cliente <span class="hint">— opcional</span><button type="button" class="help" data-h="cliente" aria-label="O que é isso?">?</button></label>
@@ -2676,6 +2865,10 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
               <input id="o-contact" type="tel" inputmode="tel" placeholder="(11) 91234-5678">
             </div>
             <p class="note" id="o-client-msg" style="margin:-6px 0 14px"></p>
+            <div class="field">
+              <label for="o-due">Entrega combinada <span class="hint">— opcional</span><button type="button" class="help" data-h="entrega" aria-label="O que é isso?">?</button></label>
+              <input id="o-due" type="date">
+            </div>
             <div class="discrow" style="margin-bottom:14px">
               <div class="field">
                 <label for="o-discount">Desconto</label>
@@ -2749,7 +2942,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <div id="cat-exp-msg" style="margin-top:10px"></div>
       </div>
 
-      <p class="gohint">As categorias que aparecem aqui em cima são criadas em <button type="button" class="golink" data-go="cadastros" data-cad="cats">Cadastros › Categorias</button>.</p>
+      <p class="gohint">As categorias que aparecem aqui em cima são criadas em <button type="button" class="golink" data-go="cats">Catálogo › Categorias</button>.</p>
     </section>
 
     <!-- ============ PRODUTO (detalhe) ============
@@ -3405,7 +3598,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
     <section class="view" id="v-saved" hidden>
       <h2 class="section ptitle">Pedidos e orçamentos</h2>
       <div class="sumbar">
-        <div><span class="k" id="job-k1">Em aberto</span><span class="v" id="job-v1">R$ 0,00</span></div>
+        <div><span class="k" id="job-k1">A receber</span><span class="v" id="job-v1">R$ 0,00</span><span class="sumsub" id="job-s1"></span></div>
         <div><span class="k">Recebido este mês</span><span class="v" id="job-v2">R$ 0,00</span></div>
       </div>
       <div class="toolbar">
@@ -3486,7 +3679,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         <p class="cadhint">Cada ficha junta os dados de contato e <b>todo o histórico de pedidos</b> da pessoa: quanto já pagou, o que está em aberto e o ticket médio. Ao salvar um orçamento com o nome preenchido, o cliente entra aqui sozinho.</p>
         <div class="sumbar" id="cad-cl-sum" hidden>
           <div><span class="k">Clientes</span><span class="v" id="cl-v1">0</span></div>
-          <div><span class="k">A receber</span><span class="v" id="cl-v2">R$ 0,00</span></div>
+          <div><span class="k">Em aberto</span><span class="v" id="cl-v2">R$ 0,00</span></div>
         </div>
         <div id="client-list"></div>
       </div>
@@ -3795,11 +3988,11 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 <!-- ============ BUSCA DE TELAS E ACOES ============
      A rede de seguranca da navegacao: quem nao sabe em que grupo a funcao
      mora digita o nome dela e chega la. Ctrl+K, ou a busca no topo do menu. -->
-<div id="palette" hidden role="dialog" aria-modal="true" aria-label="Buscar tela ou ação">
+<div id="palette" hidden role="dialog" aria-modal="true" aria-label="Buscar no app">
   <div class="pal-card">
     <div class="pal-top">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
-      <input id="pal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Buscar tela ou ação...">
+      <input id="pal-input" type="text" autocomplete="off" spellcheck="false" placeholder="Cliente, pedido, produto ou tela">
     </div>
     <div id="pal-list"></div>
   </div>
@@ -3930,12 +4123,16 @@ var DEFAULTS = {
   shop:[],
   /* fixed/fixedHours nascem em 0: quem nunca abriu Ajustes continua com o preço
      de antes, e o rateio só entra depois que o usuário informa os dois números */
-  settings:{kwh:0.75,hour:25,waste:8,fail:8,fee:0,fixed:0,fixedHours:0,biz:'',contact:'',valid:7,tiers:'1, 10, 50',margin:50,round:'2, 4, 5, 7, 8, 0'},
+  settings:{kwh:0.75,hour:25,waste:8,fail:8,fee:0,fixed:0,fixedHours:0,biz:'',contact:'',valid:7,tiers:'1, 10, 50',margin:50,round:'2, 4, 5, 7, 8, 0',
+    /* quantas horas por dia cada impressora roda: só serve para a fila estimar datas */
+    dayHours:12},
   jobs:[],
   /* orçamento em montagem: fica só neste aparelho (não entra em COLLS, não sincroniza).
      Um rascunho meio pronto pulando de celular para celular no meio de uma venda
      confundiria mais do que ajudaria. */
-  order:{client:'',contact:'',clientId:'',note:'',items:[],discount:0,discountType:'brl',shipping:0}
+  /* due: entrega combinada. fromJob: o pedido salvo que está aberto para edição —
+     com ele, salvar atualiza aquele pedido em vez de criar um segundo. */
+  order:{client:'',contact:'',clientId:'',note:'',due:'',fromJob:'',items:[],discount:0,discountType:'brl',shipping:0}
 };
 var S;
 try { S = JSON.parse(load('calc3d')) || null; } catch(e){ S = null; }
@@ -4005,7 +4202,7 @@ function migrate(seed){
 
   if(!S.order || typeof S.order !== 'object') S.order = JSON.parse(JSON.stringify(DEFAULTS.order));
   if(!Array.isArray(S.order.items)) S.order.items = [];
-  ['client','contact','clientId','note'].forEach(function(k){ if(typeof S.order[k] !== 'string') S.order[k] = ''; });
+  ['client','contact','clientId','note','due','fromJob'].forEach(function(k){ if(typeof S.order[k] !== 'string') S.order[k] = ''; });
   if(S.order.clientId && !clientById(S.order.clientId)) S.order.clientId = '';
   if(S.order.discountType !== 'pct') S.order.discountType = 'brl';
   S.order.items.forEach(function(it){ if(!it.id) it.id = uid(); });
@@ -4451,6 +4648,8 @@ var HELP = {
   filurl:{t:'Link do filamento', d:'A página onde você comprou esse rolo. Quando acabar, é um toque pra recomprar exatamente o mesmo — e dá pra conferir se o preço mudou.', e:''},
   nf:{t:'Nº da nota / pedido', d:'Guarde o número da nota fiscal ou do pedido junto com a foto do comprovante. É o que salva na hora da garantia, da troca e do fechamento do mês.', e:''},
   custofixo:{t:'Custo fixo mensal', d:'O que você paga todo mês exista pedido ou não: aluguel do espaço, internet, assinatura do fatiador, energia da máquina parada, contador. O app divide esse total pelas horas impressas no mês e cobra a fatia de cada peça. Deixe 0 se não quiser ratear.', e:'R$ 300/mês ÷ 100 h = R$ 3,00/h\nPeça de 9 h → R$ 27,00 de custo fixo'},
+  horasdia:{t:'Horas por dia de impressora', d:'Quantas horas cada impressora costuma ficar imprimindo num dia comum, contando a noite se você deixa rodando. O app usa isso só para estimar quando cada item da fila fica pronto. Não entra em preço nenhum.', e:'Começa em 12. Se as datas saírem otimistas demais, diminua.'},
+  entrega:{t:'Entrega combinada', d:'O dia que você prometeu ao cliente. Sai no orçamento, ordena a fila de produção e faz o Início avisar quando o prazo estiver perto ou passar.', e:''},
   horasmes:{t:'Horas impressas por mês', d:'A base do rateio: quantas horas as suas impressoras rodam num mês típico. Use um número conservador — se você imprimir menos que isso, o custo fixo do mês não se paga. O Painel mostra a média real dos seus pedidos para você calibrar.', e:''},
   estoque:{t:'Estoque do rolo', d:'Quantos gramas ainda existem no rolo. Ao salvar um orçamento o app dá baixa sozinho, já contando o desperdício. Deixe vazio para não controlar este filamento. Quando chegar no aviso, o link de compra do cadastro fica a um toque.', e:'1000 g − (82 g + 8%) × 3 peças = 734,4 g'},
   lucrohora:{t:'Lucro por hora de máquina', d:'Seu recurso escasso não é dinheiro, é hora de impressora. Duas peças com o mesmo lucro não valem o mesmo se uma leva 2 h e a outra 20 h. Ordene o catálogo por este número para saber o que compensa colocar na mesa.', e:'Lucro R$ 24,00 ÷ 9 h = R$ 2,67/h\nLucro R$ 8,00 ÷ 1,5 h = R$ 5,33/h'},
@@ -4528,6 +4727,8 @@ function bindHelp(){
    de aba: se existe, está escrito no menu. */
 
 var ICO = {
+  home:'<path d="M3.8 11.2L12 4l8.2 7.2"/><path d="M6 9.6V20h12V9.6"/><path d="M10 20v-5.4h4V20"/>',
+  queue:'<path d="M12 3.2l8.6 4.6L12 12.4 3.4 7.8z"/><path d="M3.4 12.2l8.6 4.6 8.6-4.6"/><path d="M3.4 16.6l8.6 4.6 8.6-4.6"/>',
   calc:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="12" x2="8" y2="12.01"/><line x1="12" y1="12" x2="12" y2="12.01"/><line x1="16" y1="12" x2="16" y2="12.01"/><line x1="8" y1="17" x2="12" y2="17"/>',
   quick:'<path d="M13 2.5L4.5 13.4h6L11 21.5l8.5-10.9h-6z"/>',
   saved:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',
@@ -4563,18 +4764,21 @@ var ICO = {
    busca deve encontra-lo — inclusive o nome ANTIGO da tela, para quem ja
    conhecia o app. */
 var NAV = [
-  {g:'Calcular', items:[
-    {id:'calc',      t:'Calculadora',    s:'preço de venda',        kw:'preco orcamento peca gramas horas margem markup gcode'},
-    {id:'quick',     t:'Cálculo rápido', s:'dá lucro ou prejuízo?', kw:'rapido emergencia veredicto lucro prejuizo cliente na frente'},
-    {id:'saved',     t:'Orçamentos',     s:'pedidos salvos',        kw:'salvos pedidos historico recebido em aberto propostas'}
-  ]},
-  {g:'Negócio', items:[
-    {id:'dash',      t:'Painel do mês',  s:'como o mês está indo',  kw:'painel dashboard faturamento resumo mes graficos'},
-    {id:'products',  t:'Produtos',       s:'seu catálogo',          kw:'catalogo pecas itens produto'},
-    {id:'share',     t:'Link público',   s:'catálogo para o cliente', kw:'link publico vitrine compartilhar catalogo online site loja whatsapp pedido divulgar'},
+  {g:'Dia a dia', items:[
+    {id:'home',      t:'Início',         s:'o que pede a sua atenção', kw:'inicio hoje resumo pendencias atrasado cobrar home'},
+    {id:'saved',     t:'Pedidos',        s:'orçamentos e entregas', kw:'orcamentos salvos pedidos historico recebido em aberto propostas entrega status'},
     {id:'inbox',     t:'Pedidos online', s:'o que chegou pela loja e pelo link', kw:'pedidos do catalogo recebidos caixa entrada carrinho cliente vitrine link site encomenda'},
-    {id:'buys',      t:'Compras',        s:'material que entrou',   kw:'compras gastos material nota entrada despesa'},
+    {id:'queue',     t:'Fila de produção', s:'o que imprimir agora', kw:'fila producao imprimir impressora mesa prazo agenda proximo'},
     {id:'clients',   t:'Clientes',       s:'sua agenda',            kw:'clientes agenda contatos whatsapp telefone'}
+  ]},
+  {g:'Preço', items:[
+    {id:'calc',      t:'Calculadora',    s:'preço de venda e orçamento', kw:'calcular preco orcamento peca gramas horas margem markup gcode'},
+    {id:'quick',     t:'Cálculo rápido', s:'dá lucro ou prejuízo?', kw:'rapido emergencia veredicto lucro prejuizo cliente na frente'}
+  ]},
+  {g:'Catálogo', items:[
+    {id:'products',  t:'Produtos',       s:'seu catálogo',          kw:'catalogo pecas itens produto'},
+    {id:'cats',      t:'Categorias',     s:'grupos do catálogo',    kw:'categoria grupo etiqueta tag'},
+    {id:'share',     t:'Link público',   s:'catálogo para o cliente', kw:'link publico vitrine compartilhar catalogo online site loja whatsapp pedido divulgar'}
   ]},
   {g:'Loja', items:[
     {id:'shop',      t:'Minha loja',     s:'sua loja na internet',  kw:'loja virtual online site ecommerce nuvemshop publicar endereco vender vitrine'},
@@ -4585,10 +4789,13 @@ var NAV = [
     {id:'shoppay',   t:'Pagamento e cupons', s:'Pix, cartão, desconto', kw:'pix qr code chave cartao parcela cupom desconto dinheiro loja'},
     {id:'shopinfo',  t:'Contato e textos', s:'rodapé da loja',      kw:'whatsapp instagram cnpj quem somos troca devolucao politica loja'}
   ]},
+  {g:'Dinheiro', items:[
+    {id:'dash',      t:'Painel do mês',  s:'como o mês está indo',  kw:'painel dashboard faturamento resumo mes graficos lucro'},
+    {id:'buys',      t:'Compras',        s:'material que entrou',   kw:'compras gastos material nota entrada despesa'}
+  ]},
   {g:'Cadastros', items:[
     {id:'printers',  t:'Impressoras',    s:'custo por hora',        kw:'impressora maquina equipamento depreciacao manutencao'},
-    {id:'filaments', t:'Filamentos',     s:'preço por grama',       kw:'filamento rolo bobina pla petg abs estoque material marca linha premium silk tricolor'},
-    {id:'cats',      t:'Categorias',     s:'grupos do catálogo',    kw:'categoria grupo etiqueta tag'}
+    {id:'filaments', t:'Filamentos',     s:'preço por grama',       kw:'filamento rolo bobina pla petg abs estoque material marca linha premium silk tricolor'}
   ]},
   {g:'Ajustes', items:[
     {id:'biz',       t:'Meus números',   s:'entram em todo cálculo', kw:'energia kwh tarifa hora custo fixo taxa maquininha negocio'},
@@ -4596,9 +4803,13 @@ var NAV = [
     {id:'data',      t:'Meus dados',     s:'backup e conta',        kw:'dados backup exportar importar apagar conta login sincronizacao'}
   ]}
 ];
+/* a barra de baixo do celular: cinco telas, na ordem do dia de trabalho */
+var TABS = [['home','Início'],['saved','Pedidos'],['calc','Calcular'],['queue','Fila'],['products','Produtos']];
 
 /* id do menu -> secao do DOM (+ aba interna, quando a secao guarda mais de uma) */
 var ROUTE = {
+  home:      {v:'home'},
+  queue:     {v:'queue'},
   calc:      {v:'calc'},
   quick:     {v:'quick'},
   saved:     {v:'saved'},
@@ -4624,7 +4835,7 @@ var ROUTE = {
   /* telas de detalhe: nao tem item proprio, acendem o item de onde vieram */
   productdetail:{v:'productdetail', nav:'products', t:'Produto',  s:'catálogo'},
   sell:         {v:'sell',          nav:'products', t:'Venda rápida', s:'catálogo'},
-  pickprod:     {v:'pickprod',      nav:'clients',  t:'Vender do catálogo', s:'agenda'},
+  pickprod:     {v:'pickprod',      nav:'saved',    t:'Vender do catálogo', s:'novo pedido'},
   buynew:       {v:'buynew',        nav:'buys',     t:'Nova compra', s:'o que chegou'},
   buydetail:    {v:'buydetail',     nav:'buys',     t:'Compra',   s:'compras'},
   clientdetail: {v:'clientdetail',  nav:'clients',  t:'Cliente',  s:'agenda'}
@@ -4639,8 +4850,8 @@ var ALIAS = {
 var NAVITEM = {};
 NAV.forEach(function(g){ g.items.forEach(function(it){ NAVITEM[it.id] = it; }); });
 
-var current = 'calc';       /* item do menu que esta aceso */
-var currentView = 'calc';   /* secao do DOM que esta visivel */
+var current = '';           /* item do menu que esta aceso */
+var currentView = '';       /* secao do DOM que esta visivel */
 
 /* atalhos escritos no meio do texto: levam para a tela certa e, se for o caso,
    já param na aba de dentro */
@@ -4660,6 +4871,7 @@ function bindGoLinks(){
 function wide(){ return window.matchMedia('(min-width:1024px)').matches; }
 function openMenu(){
   if(wide()) return;
+  histGuard();
   document.body.classList.add('menu-open');
   $('menu-btn').setAttribute('aria-expanded','true');
   var f = $('rail-nav').querySelector('button[aria-current="true"]') || $('rail-nav').querySelector('button');
@@ -4681,14 +4893,34 @@ function buildNav(){
              '<span class="n" id="n-'+it.id+'" hidden>0</span></button>';
     }).join('') + '</div>';
   }).join('');
+  $('tabbar').innerHTML = TABS.map(function(x){
+    return '<button type="button" data-t="'+x[0]+'" id="tab-'+x[0]+'">'+
+           '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[x[0]]+'</svg><span>'+x[1]+'</span>'+
+           (x[0] === 'saved' ? '<span class="bdg" id="tab-late" hidden></span>' : '')+'</button>';
+  }).join('');
   each(qsa(document,'[data-t]'), function(b){
     b.addEventListener('click', function(){ go(b.getAttribute('data-t')); });
+  });
+  /* teclado aberto: a barra sai da frente do campo que está sendo digitado. Ela
+     só volta depois do toque terminar: tocar em "Registrar venda" tira o foco do
+     campo, e se a barra reaparecesse nesse instante ficaria por cima do botão e
+     o toque cairia nela */
+  var typingT = null;
+  document.addEventListener('focusin', function(e){
+    var t = e.target, on = t && /^(INPUT|TEXTAREA)$/.test(t.tagName) && !/^(date|checkbox|radio|file|color|button)$/.test(t.type);
+    clearTimeout(typingT);
+    if(on) document.body.classList.add('typing');
+    else typingT = setTimeout(function(){ document.body.classList.remove('typing'); }, 350);
+  });
+  document.addEventListener('focusout', function(){
+    clearTimeout(typingT);
+    typingT = setTimeout(function(){ document.body.classList.remove('typing'); }, 350);
   });
   $('menu-btn').addEventListener('click', toggleMenu);
   $('rail-close').addEventListener('click', closeMenu);
   $('scrim').addEventListener('click', closeMenu);
-  $('rail-home').addEventListener('click', function(){ go('calc'); });
-  $('rail-tour').addEventListener('click', function(){ closeMenu(); go('calc'); tourStart(); });
+  $('rail-home').addEventListener('click', function(){ go('home'); });
+  $('rail-tour').addEventListener('click', function(){ closeMenu(); tourStart(); });
   $('rail-search').addEventListener('click', function(){ closeMenu(); openPalette(); });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && document.body.classList.contains('menu-open')){ closeMenu(); $('menu-btn').focus(); }
@@ -4701,7 +4933,12 @@ function buildNav(){
 /* contadores do menu: quanta coisa tem em cada tela, sem precisar entrar */
 function paintNavCounts(){
   if(typeof S === 'undefined' || !S) return;
-  var m = {saved:(S.jobs||[]).length, products:(S.products||[]).length, buys:(S.buys||[]).length,
+  /* Pedidos conta o que falta resolver, não o arquivo inteiro: um número que
+     só cresce não diz nada */
+  var late = lateJobs().length, tb = $('tab-late');
+  if(tb){ tb.textContent = late; tb.hidden = !late; }
+  if($('tab-saved')) $('tab-saved').setAttribute('aria-label', 'Pedidos' + (late ? ', ' + plural(late, 'atrasado', 'atrasados') : ''));
+  var m = {saved:(S.jobs||[]).filter(function(j){ return jobStatus(j) !== 'pago'; }).length, queue:queueRows().length, products:(S.products||[]).length, buys:(S.buys||[]).length,
            share:(S.links||[]).length, inbox:(INB && INB.list ? INB.list.length : 0),
            clients:(S.clients||[]).length, printers:(S.printers||[]).length,
            filaments:(S.filaments||[]).length, cats:(S.categories||[]).length};
@@ -4715,12 +4952,13 @@ function paintNavCounts(){
 function go(id, opt){
   if(ALIAS[id]) id = ALIAS[id]();
   var r = ROUTE[id];
-  if(!r){ id = 'calc'; r = ROUTE.calc; }
+  if(!r){ id = 'home'; r = ROUTE.home; }
   if(r.cad) cadTab = r.cad;
   if(r.set) setTab = r.set;
   if(r.shop) shopTab = r.shop;
 
-  current = id; currentView = r.v;
+  current = id; currentView = r.v; pdLeft = false;
+  histNote(id, opt);
   each(qsa($('col-a'), '.view'), function(v){ v.hidden = (v.id !== 'v-'+r.v); });
 
   var navid = r.nav || id;
@@ -4738,12 +4976,15 @@ function go(id, opt){
   $('col-b').style.display = showResult ? '' : 'none';
   $('strip').style.display = showResult ? '' : 'none';
   $('main').classList.toggle('single', !showResult);
+  $('main').classList.toggle('broad', r.v === 'home');
   $('main').classList.toggle('shoplook', r.shop === 'look');
 
   closeMenu();
   hideTip();
   if(!(opt && opt.keepScroll)) window.scrollTo(0,0);
 
+  if(r.v === 'home') renderHome();
+  if(r.v === 'queue') renderQueue();
   if(r.v === 'quick') renderQuick();
   if(r.v === 'saved') renderSaved();
   if(r.v === 'products'){ renderCatFilter(); renderProducts(); renderCats(); }
@@ -4761,6 +5002,81 @@ function go(id, opt){
   paintNavCounts();
 }
 
+/* ============ o botão voltar do aparelho ============
+   Sem isto, o "voltar" do Android fechava o app no meio de uma ficha. Cada tela
+   aberta vira uma entrada no histórico, com o que precisa para ser remontada
+   (qual produto, qual cliente). O endereço não muda. */
+var HIST = [], histPos = -1, histSkip = 0, pdLeft = false;
+function histCtx(id){ return {p:0, id:id, pd:pdId, cd:cdId, bd:bdId, sp:sellPid, pp:ppClientId}; }
+function histSame(a, b){
+  if(!a || !b || a.id !== b.id) return false;
+  if(a.id === 'productdetail') return a.pd === b.pd;
+  if(a.id === 'clientdetail')  return a.cd === b.cd;
+  if(a.id === 'buydetail')     return a.bd === b.bd;
+  return true;
+}
+function histNote(id, opt){
+  if(opt && opt.pop) return;
+  var c = histCtx(id);
+  try {
+    /* a primeira tela e o passeio do tutorial não empilham nada */
+    if(histPos < 0 || tourOn || histSame(HIST[histPos], c)){
+      /* depois de recarregar a página as entradas antigas continuam lá: segue
+         a numeração delas em vez de recomeçar do zero */
+      if(histPos < 0) histPos = (history.state && num(history.state.p)) || 0;
+      c.p = histPos; HIST[histPos] = c;
+      history.replaceState(c, '');
+      return;
+    }
+    var over = history.state && history.state.over;
+    histPos++; c.p = histPos;
+    HIST.length = histPos; HIST.push(c);
+    if(over) history.replaceState(c, ''); else history.pushState(c, '');
+  } catch(e){}
+}
+/* na primeira tela não há entrada anterior: com o menu ou a busca abertos, o
+   voltar sairia do app em vez de fechar o que está por cima. Esta entrada
+   repetida segura o toque; a próxima tela aberta ocupa o lugar dela. */
+function histGuard(){
+  if(histPos !== 0 || tourOn || (history.state && history.state.over)) return;
+  try { var c = histCtx(current); c.over = 1; history.pushState(c, ''); } catch(e){}
+}
+/* o "‹ Voltar" da tela: se a anterior é a de destino, volta de verdade em vez
+   de empilhar mais uma — senão o voltar do aparelho reabriria a ficha */
+function goBack(id, ctx){
+  var want = histCtx(id);
+  if(ctx) Object.keys(ctx).forEach(function(k){ want[k] = ctx[k]; });
+  if(histPos > 0 && histSame(HIST[histPos-1], want)){ history.back(); return; }
+  if(id === 'productdetail') openProduct(want.pd);
+  else if(id === 'clientdetail') openClient(want.cd);
+  else go(id);
+}
+function bindHistory(){
+  window.addEventListener('popstate', function(e){
+    if(histSkip > 0){ histSkip--; return; }
+    var c = e.state;
+    if(!c || !ROUTE[c.id]) return;
+    /* com algo aberto por cima, voltar fecha o que está por cima */
+    if(tourOn){ histPos = c.p; HIST[c.p] = c; tourEnd(); return; }
+    var over = !$('palette').hidden || document.body.classList.contains('menu-open');
+    if(over){
+      closePalette(); closeMenu();
+      if(c.p !== histPos){ histSkip++; history.go(histPos - c.p); }
+      return;
+    }
+    if(current === 'productdetail' && !pdLeft && !(c.id === 'productdetail' && c.pd === pdId)) pdLeave();
+    histPos = c.p; HIST[c.p] = c;
+    if(c.id === 'productdetail'){ pdId = c.pd; if(!collById('products', pdId)) return go('products', {pop:true}); }
+    if(c.id === 'clientdetail'){ cdId = c.cd; if(!clientById(cdId)) return go('clients', {pop:true}); }
+    if(c.id === 'buydetail'){ bdId = c.bd; if(!collById('buys', bdId)) return go('buys', {pop:true}); }
+    if(c.id === 'sell'){ sellPid = c.sp; if(!collById('products', sellPid)) return go('products', {pop:true}); }
+    if(c.id === 'pickprod') ppClientId = c.pp || '';
+    go(c.id, {pop:true});
+    if(c.id === 'productdetail') renderProductDetail();
+    if(c.id === 'buydetail') renderBuyDetail();
+  });
+}
+
 /* ============ busca de telas e ações ============
    A rede de segurança da navegação. Menu bom é menu que você lê; busca boa é
    para quando você sabe O QUE quer e não ONDE isso mora. Por isso ela indexa
@@ -4769,20 +5085,21 @@ function go(id, opt){
 var PALACT = [
   {t:'Nova impressora',        s:'Cadastros › Impressoras', ic:'add',   go:'printers',  click:'btn-add-printer',  kw:'adicionar maquina equipamento'},
   {t:'Novo filamento',         s:'Cadastros › Filamentos',  ic:'add',   go:'filaments', click:'btn-add-filament', kw:'adicionar rolo bobina material'},
-  {t:'Nova categoria',         s:'Cadastros › Categorias',  ic:'add',   go:'cats',      click:'btn-add-cat',      kw:'adicionar grupo'},
-  {t:'Novo cliente',           s:'Negócio › Clientes',      ic:'add',   go:'clients',   click:'btn-add-client',   kw:'adicionar contato agenda'},
-  {t:'Novo produto',           s:'Negócio › Produtos',      ic:'add',   go:'products',  click:'btn-add-product',  kw:'adicionar catalogo item'},
-  {t:'Nova compra',            s:'Negócio › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'adicionar gasto nota material rolo insumo comprei repor estoque'},
-  {t:'Comprei um rolo',        s:'Negócio › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'filamento reposicao repor estoque bobina chegou'},
-  {t:'Comprei insumo',         s:'Negócio › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'embalagem saquinho argola ima etiqueta parafuso chegou'},
-  {t:'Novo link público',      s:'Negócio › Link público',  ic:'share', go:'share',     click:'btn-add-link',     kw:'vitrine compartilhar catalogo cliente whatsapp divulgar loja'},
+  {t:'Nova categoria',         s:'Catálogo › Categorias',  ic:'add',   go:'cats',      click:'btn-add-cat',      kw:'adicionar grupo'},
+  {t:'Novo cliente',           s:'Dia a dia › Clientes',      ic:'add',   go:'clients',   click:'btn-add-client',   kw:'adicionar contato agenda'},
+  {t:'Novo produto',           s:'Catálogo › Produtos',      ic:'add',   go:'products',  click:'btn-add-product',  kw:'adicionar catalogo item'},
+  {t:'Nova compra',            s:'Dinheiro › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'adicionar gasto nota material rolo insumo comprei repor estoque'},
+  {t:'Comprei um rolo',        s:'Dinheiro › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'filamento reposicao repor estoque bobina chegou'},
+  {t:'Comprei insumo',         s:'Dinheiro › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'embalagem saquinho argola ima etiqueta parafuso chegou'},
+  {t:'Novo link público',      s:'Catálogo › Link público',  ic:'share', go:'share',     click:'btn-add-link',     kw:'vitrine compartilhar catalogo cliente whatsapp divulgar loja'},
+  {t:'Vender do catálogo',     s:'Dia a dia › Pedidos',     ic:'products', fn:function(){ openPickProd(''); }, kw:'novo pedido venda orcamento varios produtos'},
   {t:'Publicar a loja',         s:'Loja › Minha loja',        ic:'shop',  go:'shop',      kw:'loja online site vender endereco atualizar'},
   {t:'Trocar o banner da loja', s:'Loja › Visual da loja',    ic:'shop',  go:'shoplook',  kw:'carrossel imagem capa topo'},
   {t:'Criar cupom de desconto', s:'Loja › Pagamento e cupons', ic:'shop', go:'shoppay',   click:'btn-shop-cup', kw:'codigo promocao desconto cupom'},
   {t:'Salvar este orçamento',  s:'Calculadora',             ic:'saved', go:'calc',      click:'btn-save',         kw:'guardar pedido proposta'},
   {t:'Gerar PDF do orçamento', s:'Calculadora',             ic:'pdf',   go:'calc',      click:'btn-pdf',          kw:'imprimir proposta papel'},
-  {t:'Catálogo em PDF',        s:'Negócio › Produtos',      ic:'pdf',   go:'products',  click:'btn-cat-pdf',      kw:'exportar catalogo imprimir fotos precos tabela lista vitrine'},
-  {t:'Catálogo em Word',       s:'Negócio › Produtos',      ic:'pdf',   go:'products',  click:'btn-cat-docx',     kw:'exportar catalogo docx word documento fotos precos tabela lista'},
+  {t:'Catálogo em PDF',        s:'Catálogo › Produtos',      ic:'pdf',   go:'products',  click:'btn-cat-pdf',      kw:'exportar catalogo imprimir fotos precos tabela lista vitrine'},
+  {t:'Catálogo em Word',       s:'Catálogo › Produtos',      ic:'pdf',   go:'products',  click:'btn-cat-docx',     kw:'exportar catalogo docx word documento fotos precos tabela lista'},
   {t:'Limpar o cálculo',       s:'Calculadora',             ic:'broom', go:'calc',      click:'btn-clear',        kw:'zerar apagar recomecar'},
   {t:'Exportar meus dados',    s:'Ajustes › Meus dados',    ic:'down',  go:'data',      click:'btn-export',       kw:'backup copia seguranca arquivo'},
   {t:'Importar dados',         s:'Ajustes › Meus dados',    ic:'up',    go:'data',      click:'btn-import',       kw:'restaurar backup arquivo'},
@@ -4803,6 +5120,21 @@ function palRows(q){
   q = (q||'').toLowerCase().trim();
   var out = [];
   function ok(hay){ if(!q) return true; return palNorm(hay).indexOf(palNorm(q)) > -1; }
+  /* o que é SEU vem antes das telas: quem digita "maria" quer a Maria */
+  if(q.length > 1){
+    var top = function(list, n){ return list.slice(0, n); };
+    top(S.clients.filter(function(c){ return ok(clientName(c)+' '+(c.contact||'')); }), 4).forEach(function(c){
+      var st = clientStats(c.id);
+      out.push({kind:'Clientes', t:clientName(c), s:st.n ? clientSubtitle(st) : 'sem pedidos ainda', ic:'clients', fn:function(){ openClient(c.id); }});
+    });
+    top(sortedJobs().filter(function(j){ return ok(jobClientName(j)+' '+jobLabel(j)+' '+(j.note||'')); }), 5).forEach(function(j){
+      out.push({kind:'Pedidos', t:jobWho(j), s:STATUS[jobStatus(j)].n+' · '+brl(jobTotals(j).total)+(jobClientName(j) ? ' · '+jobLabel(j) : ''), ic:'saved', fn:function(){ openJob(j.id); }});
+    });
+    top(S.products.filter(function(p){ return ok((p.name||'')+' '+((catById(p.category)||{}).name||'')); }), 5).forEach(function(p){
+      var v = productPrice(p);
+      out.push({kind:'Produtos', t:p.name || 'Sem nome', s:v > 0 ? brl(v) : 'sem preço salvo', ic:'products', fn:function(){ openProduct(p.id); }});
+    });
+  }
   NAV.forEach(function(g){
     g.items.forEach(function(it){
       if(ok(g.g+' '+it.t+' '+it.s+' '+it.kw)) out.push({kind:'Telas', t:it.t, s:g.g+' › '+it.s, ic:it.id, go:it.id});
@@ -4812,7 +5144,7 @@ function palRows(q){
     /* acao cujo botao nem existe neste aparelho (instalar, por exemplo) nao
        aparece na busca: prometer o que nao acontece e pior que nao oferecer */
     if(a.click && (!$(a.click) || $(a.click).hidden)) return;
-    if(ok(a.t+' '+a.s+' '+a.kw)) out.push({kind:'Ações', t:a.t, s:a.s, ic:a.ic, go:a.go, click:a.click, tour:a.tour});
+    if(ok(a.t+' '+a.s+' '+a.kw)) out.push({kind:'Ações', t:a.t, s:a.s, ic:a.ic, go:a.go, click:a.click, tour:a.tour, fn:a.fn});
   });
   return out;
 }
@@ -4821,7 +5153,7 @@ function renderPalette(){
   palHits = palRows(q);
   if(palSel >= palHits.length) palSel = 0;
   if(!palHits.length){
-    $('pal-list').innerHTML = '<p class="pal-empty">Nada com esse nome. Tente "filamento", "backup" ou "cliente".</p>';
+    $('pal-list').innerHTML = '<p class="pal-empty">Nada com esse nome. Tente o nome de um cliente, de um produto ou de uma tela.</p>';
     return;
   }
   var last = '', h = '';
@@ -4840,14 +5172,16 @@ function runPal(i){
   var r = palHits[i];
   if(!r) return;
   closePalette();
+  if(r.fn){ r.fn(); return; }
   if(r.go) go(r.go);
-  if(r.tour){ go('calc'); tourStart(); return; }
+  if(r.tour){ tourStart(); return; }
   if(r.click){
     /* a tela precisa estar montada antes do clique: um quadro de folga basta */
     requestAnimationFrame(function(){ var b = $(r.click); if(b) b.click(); });
   }
 }
 function openPalette(){
+  histGuard();
   $('palette').hidden = false;
   $('pal-input').value = ''; palSel = 0;
   renderPalette();
@@ -6198,7 +6532,7 @@ function renderActiveBanner(){
    saber que existe um carrinho. Assim que o primeiro item entra, ele passa a
    mandar: o PDF, o WhatsApp e o "Salvar" trabalham sobre a lista. */
 var PENSVG = '<svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 00-3-3L5 17v3z"/><line x1="14.5" y1="6.5" x2="17.5" y2="9.5"/></svg>';
-var editingItemId = null;
+var editingItemId = null, editingFrom = '';
 
 function calcPayload(){
   var r = compute();
@@ -6353,6 +6687,7 @@ function paintOcliTag(){
   if(!tag) return;
   var o = S.order, on = [];
   if(String(o.client || '').trim()) on.push(String(o.client).trim());
+  if(o.due) on.push('entrega ' + brDate(o.due).slice(0,5));
   if(num(o.discount) > 0) on.push('desconto');
   if(num(o.shipping) > 0) on.push('frete ' + brl(num(o.shipping)));
   tag.textContent = on.join(' · ');
@@ -6363,6 +6698,7 @@ function refreshOrderInputs(){
   set('o-client', o.client || '');
   set('o-contact', o.contact || '');
   set('o-note', o.note || '');
+  set('o-due', o.due || '');
   fillClientSelect();
   renderOrderClientMsg();
   /* porcentagem nao pode ser arredondada na exibicao: 12,5% viraria 13% e o
@@ -6374,9 +6710,32 @@ function refreshOrderInputs(){
   setSeg('seg-disc', o.discountType);
 }
 
+/* editar um pedido salvo e montar um novo são a mesma tela: o aviso e o nome do
+   botão dizem qual dos dois está acontecendo */
+function paintOrderEdit(){
+  var j = jobById(S.order.fromJob), el = $('ord-edit'), b = $('btn-save');
+  if(S.order.fromJob && !j) S.order.fromJob = '';
+  el.hidden = !j;
+  if(!b.__t) b.textContent = j ? 'Salvar no pedido' : 'Salvar orçamento';
+  b.classList.toggle('primary', !!j);
+  $('btn-wa').classList.toggle('primary', !j);
+  if(!j){ el.innerHTML = ''; return; }
+  el.innerHTML = '<span>Editando o pedido de <b>'+esc(jobWho(j))+'</b> ('+STATUS[jobStatus(j)].n.toLowerCase()+').</span>'+
+    '<button type="button" class="linkbtn" id="oe-new">Salvar como novo pedido</button>'+
+    '<button type="button" class="linkbtn" id="oe-quit">Sair sem mudar</button>';
+  $('oe-new').addEventListener('click', function(){
+    S.order.fromJob = ''; persist(); renderOrder();
+    toast('Agora é um orçamento novo. O pedido original não muda.');
+  });
+  $('oe-quit').addEventListener('click', function(){
+    S.order = JSON.parse(JSON.stringify(DEFAULTS.order));
+    editingItemId = null;
+    persist(); refreshOrderInputs(); renderOrder(); openJob(j.id);
+  });
+}
 function renderOrder(){
   var o = S.order, lines = orderLines(), t = orderTotals(lines, o);
-  paintOcliTag();
+  paintOcliTag(); paintOrderEdit();
   var el = $('ord-items');
 
   if(o.items.length){
@@ -6403,14 +6762,14 @@ function renderOrder(){
   var editing = editingItemId && o.items.some(function(x){ return x.id === editingItemId; });
   $('ord-addrow').innerHTML = editing
     ? '<button type="button" class="btn primary" id="btn-ord-save">Salvar alterações no item</button>'+
+      '<button type="button" class="btn ghost" id="btn-ord-add">Adicionar como outra peça</button>'+
       '<button type="button" class="btn ghost" id="btn-ord-cancel">Cancelar</button>'
     : '<button type="button" class="btn ghost" id="btn-ord-add">+ Adicionar esta peça ao orçamento</button>';
   if(editing){
     $('btn-ord-save').addEventListener('click', orderApplyEdit);
     $('btn-ord-cancel').addEventListener('click', function(){ editingItemId = null; renderOrder(); });
-  } else {
-    $('btn-ord-add').addEventListener('click', orderAdd);
   }
+  $('btn-ord-add').addEventListener('click', orderAdd);
 
   /* o subtotal só existe para mostrar de onde o desconto e o frete saíram:
      sem nenhum dos dois ele repete o total, palavra diferente e mesmo número —
@@ -6445,9 +6804,32 @@ function orderAdd(){
 function orderEdit(id){
   var it = S.order.items.filter(function(x){ return x.id === id; })[0];
   if(!it) return;
-  editingItemId = id;
-  restoreCalc(it.calc);
+  orderEditItem(it);
   window.scrollTo(0,0);
+}
+/* põe a peça nos campos e guarda como eles ficaram: é o que permite saber, na
+   hora de salvar, se algo mudou mesmo */
+function orderEditItem(it){
+  editingItemId = it.id;
+  restoreCalc(it.calc);
+  editingFrom = calcSig();
+}
+/* só o que se digita: o sugerido e a baixa por rolo mudam sozinhos quando um
+   custo muda, e isso não é uma edição da peça */
+function calcSig(){
+  var c = calcPayload();
+  delete c.suggested; delete c.use;
+  return JSON.stringify(c);
+}
+/* salvar ou enviar com uma peça aberta para edição leva junto o que foi mudado
+   nela: antes a mudança ficava só nos campos e sumia sem aviso. Sem mudança
+   nada é recalculado, para o preço combinado não andar com o custo de hoje.
+   Devolve false quando a peça ficou sem preço e não dá para seguir. */
+function orderFlush(){
+  if(!editingItemId || !S.order.items.some(function(x){ return x.id === editingItemId; })) return true;
+  if(calcSig() === editingFrom) return true;
+  orderApplyEdit();
+  return !editingItemId;
 }
 function orderApplyEdit(){
   var r = compute();
@@ -6469,7 +6851,7 @@ function orderRemove(id){
 function orderClear(){
   var o = S.order;
   if((o.items.length || o.client || o.contact || o.note || num(o.discount) || num(o.shipping)) &&
-     !confirm('Limpar o orçamento (itens, cliente, desconto e frete)?')) return;
+     !confirm('Limpar o orçamento (itens, cliente, entrega, desconto e frete)?')) return;
   S.order = JSON.parse(JSON.stringify(DEFAULTS.order));
   editingItemId = null;
   $('save-msg').innerHTML = '';
@@ -6506,6 +6888,7 @@ function quoteText(o, lines, when){
   out.push('*Total: ' + brl(t.total) + '*');
   out.push('');
   if(t.hours > 0) out.push('Prazo estimado de produção: ' + dec(Math.ceil(t.hours),0) + ' h de impressão.');
+  if(o.due && dayDiff(o.due) >= 0) out.push('Entrega combinada: ' + brDate(o.due) + '.');
   out.push('Orçamento válido até ' + vd + '.');
   if(o.note) out.push(o.note);
   if(st.contact){ out.push(''); out.push(st.contact); }
@@ -6539,8 +6922,11 @@ function waPhone(v){
 }
 function waOpen(txt, phone){
   var url = 'https://wa.me/' + waPhone(phone) + '?text=' + encodeURIComponent(txt);
-  var w = window.open(url, '_blank', 'noopener');
-  if(!w) location.href = url;   /* bloqueador de pop-up: vai na propria aba */
+  /* sem 'noopener' na chamada: com ele o navegador devolve null mesmo quando
+     abre, e o app saía da tela achando que a janela tinha sido bloqueada */
+  var w = window.open(url, '_blank');
+  if(w){ try { w.opener = null; } catch(e){} }
+  else location.href = url;   /* bloqueador de pop-up: vai na propria aba */
 }
 function copyText(txt, btn){
   var done = function(ok){ flash(btn, ok ? 'Copiado ✓' : 'Não deu para copiar'); };
@@ -6564,6 +6950,7 @@ function bindOrder(){
   $('fold-ocli').addEventListener('input', paintOcliTag);
   $('fold-ocli').addEventListener('change', paintOcliTag);
   $('o-note').addEventListener('input', function(){ S.order.note = this.value; persist(); });
+  $('o-due').addEventListener('change', function(){ S.order.due = this.value || ''; persist(); paintOcliTag(); });
 
   /* Escolher na lista preenche nome e WhatsApp e prende o orçamento à ficha.
      "cliente avulso" limpa os dois campos: deixar o nome ali faria o vínculo
@@ -6616,16 +7003,19 @@ function bindOrder(){
   $('btn-ord-clear').addEventListener('click', orderClear);
 
   $('btn-wa').addEventListener('click', function(){
+    if(!orderFlush()) return;
     if(!orderLines().length){ alert('Preencha gramas e tempo antes de enviar o orçamento.'); return; }
     waOpen(orderText(), S.order.contact);
   });
   $('btn-copy').addEventListener('click', function(){
+    if(!orderFlush()) return;
     if(!orderLines().length){ alert('Preencha gramas e tempo antes de copiar o orçamento.'); return; }
     copyText(orderText(), this);
   });
   if(navigator.share){
     $('btn-share').hidden = false;
     $('btn-share').addEventListener('click', function(){
+      if(!orderFlush()) return;
       if(!orderLines().length){ alert('Preencha gramas e tempo antes de compartilhar.'); return; }
       navigator.share({title:'Orçamento', text:orderText()}).catch(function(){});
     });
@@ -8304,7 +8694,7 @@ function renderClientDetail(){
           '<span class="vl"><b>'+brl(t.total)+'</b>'+
           '<span><button type="button" class="linkbtn" data-cdj="'+esc(j.id)+'">abrir</button></span></span></div>';
       }).join('')
-    : '<div class="empty"><span class="et">Nenhum pedido ainda</span><span class="es">Monte um orçamento em <b>Calcular</b> escolhendo este cliente e ele aparece aqui.</span></div>';
+    : '<div class="empty"><span class="et">Nenhum pedido ainda</span><span class="es">Monte um orçamento na <b>Calculadora</b> escolhendo este cliente e ele aparece aqui.</span></div>';
 
   each(qsa($('cd-jobs'),'[data-cdj]'), function(b){
     b.addEventListener('click', function(){
@@ -9944,7 +10334,8 @@ function bnWire(el){
 /* Um orcamento salvo e um PEDIDO em andamento: nasce orcado e caminha ate pago.
    Por isso a aba tem status, data de entrega, busca e duplicar — e nao so abrir
    e excluir. */
-var jobFilter = 'all', jobQuery = '', jobOpen = {};
+/* a tela abre no que ainda falta resolver; o pago fica a um toque, em Todos */
+var jobFilter = 'open', jobQuery = '', jobOpen = {};
 /* filtro vindo da ficha do cliente: mostra só os pedidos daquela pessoa */
 var jobClientFilter = '';
 
@@ -9986,7 +10377,9 @@ function statusPill(st){
 }
 function jobMatch(j){
   if(jobClientFilter && j.clientId !== jobClientFilter) return false;
-  if(jobFilter !== 'all' && jobStatus(j) !== jobFilter) return false;
+  if(jobFilter === 'open' && jobStatus(j) === 'pago') return false;
+  if(jobFilter === 'late'){ var di = dueInfo(j); if(!di || di.c !== 'late') return false; }
+  else if(jobFilter !== 'all' && jobFilter !== 'open' && jobStatus(j) !== jobFilter) return false;
   if(!jobQuery) return true;
   var hay = [j.client || '', jobClientName(j), j.note || '', jobLabel(j)].join(' ').toLowerCase();
   return hay.indexOf(jobQuery) > -1;
@@ -10014,13 +10407,20 @@ function renderJobFilter(){
   var base = jobClientFilter
     ? S.jobs.filter(function(j){ return j.clientId === jobClientFilter; })
     : S.jobs;
-  var counts = {all:base.length};
-  base.forEach(function(j){ var k = jobStatus(j); counts[k] = (counts[k]||0)+1; });
-  var html = '<button type="button" data-jf="all" aria-pressed="'+(jobFilter === 'all')+'">Todos <span class="n">'+counts.all+'</span></button>';
+  var counts = {all:base.length, open:0, late:0};
+  base.forEach(function(j){
+    var k = jobStatus(j), di = dueInfo(j);
+    counts[k] = (counts[k]||0)+1;
+    if(k !== 'pago') counts.open++;
+    if(di && di.c === 'late') counts.late++;
+  });
+  if(jobFilter === 'late' && !counts.late) jobFilter = 'open';
+  var chip = function(k, t){ return '<button type="button" data-jf="'+k+'" aria-pressed="'+(jobFilter === k)+'">'+t+' <span class="n">'+counts[k]+'</span></button>'; };
+  var html = chip('open', 'Em aberto') + (counts.late ? chip('late', 'Atrasados') : '');
   html += STATUS_ORDER.map(function(k){
     if(!counts[k]) return '';
     return '<button type="button" data-jf="'+k+'" aria-pressed="'+(jobFilter === k)+'">'+STATUS[k].n+' <span class="n">'+counts[k]+'</span></button>';
-  }).join('');
+  }).join('') + chip('all', 'Todos');
   $('job-filter').innerHTML = html;
   each(qsa($('job-filter'),'[data-jf]'), function(b){
     b.addEventListener('click', function(){ jobFilter = b.getAttribute('data-jf'); renderJobFilter(); renderSaved(); });
@@ -10031,32 +10431,42 @@ function renderSaved(){
   renderJobFilter();
 
   var ym = todayISO().slice(0,7);
-  var openTot = 0, paidTot = 0;
+  var openTot = 0, paidTot = 0, quoteTot = 0;
   S.jobs.forEach(function(j){
     var t = jobTotals(j);
     if(jobStatus(j) === 'pago'){
       if(String(j.paidAt || '').slice(0,7) === ym) paidTot += t.total;
-    } else openTot += t.total;
+    } else if(jobStatus(j) === 'orcado') quoteTot += t.total;
+    else openTot += t.total;
   });
+  /* orçamento sem resposta não é dinheiro a receber: somados, os dois diziam
+     que ia entrar o que ninguém aprovou ainda */
   $('job-v1').textContent = brl(openTot);
+  $('job-s1').textContent = quoteTot > 0 ? 'mais ' + brl(quoteTot) + ' em orçamentos' : '';
   $('job-v2').textContent = brl(paidTot);
 
   var list = sortedJobs().filter(jobMatch);
+  /* o que tem prazo sobe, na ordem do prazo; o resto continua do mais novo
+     para o mais antigo */
+  if(jobFilter !== 'all' && jobFilter !== 'pago'){
+    var dued = list.filter(function(j){ return jobActive(j) && j.due; }).sort(byDue);
+    list = dued.concat(list.filter(function(j){ return dued.indexOf(j) < 0; }));
+  }
   var el = $('saved-list');
   if(!list.length){
     el.innerHTML = S.jobs.length
       ? (jobQuery ? emptyFind(jobQuery, ' pedido') : emptyFilter('os pedidos de novo'))
       : emptyBox('Nenhum orçamento salvo ainda',
-          'Monte o orçamento em <b>Calcular</b> e toque em <b>Salvar orçamento</b>. Ele vira um pedido com status: orçado, aprovado, entregue e pago.');
+          'Monte o orçamento na <b>Calculadora</b> e toque em <b>Salvar orçamento</b>. Ele aparece aqui, e quando o cliente aprovar entra na fila de produção.');
     return;
   }
 
   el.innerHTML = list.map(function(j){
     var st = jobStatus(j), t = jobTotals(j), items = jobItems(j);
-    var sub = [j.date || ''];
-    if(t.n > 1) sub.push(t.n + ' itens');
-    if(j.due) sub.push('entrega ' + brDate(j.due));
+    var sub = [];
     if(jobClientName(j)) sub.push(jobLabel(j));
+    if(j.date) sub.push((st === 'orcado' ? 'orçado em ' : 'pedido de ') + j.date.slice(0,5));
+    if(st === 'pago' && j.paidAt) sub.push('pago em ' + brDate(j.paidAt).slice(0,5));
 
     var lines = items.map(function(it){
       var q = itemQty(it);
@@ -10066,11 +10476,12 @@ function renderSaved(){
     if(t.ship > 0) lines += '<div class="l"><span class="n">Frete / entrega</span><span class="v">'+brl(t.ship)+'</span></div>';
     lines += '<div class="l tt"><span class="n">Total</span><span class="v">'+brl(t.total)+'</span></div>';
 
-    return '<div class="item">'+
-      '<div class="jhead" data-j="'+esc(j.id)+'">'+statusPill(st)+
-        '<span class="mid"><span class="nm">'+esc(jobClientName(j) || jobLabel(j) || 'Sem nome')+'</span>'+
-        '<span class="sb">'+esc(sub.join(' · '))+'</span></span>'+
-        '<span class="amt">'+brl(t.total)+'</span></div>'+
+    return '<div class="item jcard">'+
+      '<div class="jhead" data-j="'+esc(j.id)+'" role="button" tabindex="0" aria-expanded="'+(jobOpen[j.id] ? 'true' : 'false')+'">'+
+        '<span class="l1"><span class="nm">'+esc(jobWho(j))+'</span><span class="amt">'+brl(t.total)+'</span></span>'+
+        '<span class="sb">'+esc(sub.join(' · '))+'</span></div>'+
+      '<div class="jfoot" data-j2="'+esc(j.id)+'">'+statusPill(st)+dueHtml(j)+
+        (JOBNEXT[st] ? '<button type="button" class="btn" data-jn="'+esc(j.id)+'">'+JOBNEXT[st]+'</button>' : '')+'</div>'+
       '<div class="body" id="jb-'+esc(j.id)+'"'+(jobOpen[j.id] ? '' : ' hidden')+'>'+
         '<div class="jlines">'+lines+'</div>'+
         (j.note ? '<p class="note" style="margin:-4px 0 12px">'+esc(j.note)+'</p>' : '')+
@@ -10082,39 +10493,41 @@ function renderSaved(){
         '<input id="jd-'+esc(j.id)+'" type="date" data-jd="'+esc(j.id)+'" value="'+esc(j.due || '')+'"></div>'+
         '<div class="btnrow"><button type="button" class="btn primary" data-jw="'+esc(j.id)+'">WhatsApp</button>'+
         '<button type="button" class="btn" data-jc="'+esc(j.id)+'">Copiar</button></div>'+
-        '<div class="btnrow"><button type="button" class="btn" data-jo="'+esc(j.id)+'">Abrir</button>'+
+        '<div class="btnrow"><button type="button" class="btn" data-jo="'+esc(j.id)+'">Editar</button>'+
         '<button type="button" class="btn" data-jp="'+esc(j.id)+'">Duplicar</button></div>'+
         '<div class="btnrow"><button type="button" class="btn danger" data-jx="'+esc(j.id)+'">Excluir</button></div>'+
       '</div></div>';
   }).join('');
 
-  var byId = function(id){ return S.jobs.filter(function(x){ return x.id === id; })[0]; };
-
+  var byId = jobById;
+  var toggle = function(id){
+    var b = $('jb-'+id);
+    if(!b) return;
+    b.hidden = !b.hidden;
+    jobOpen[id] = !b.hidden;
+    b.closest('.item').querySelector('.jhead').setAttribute('aria-expanded', b.hidden ? 'false' : 'true');
+  };
   each(qsa(el,'[data-j]'), function(h){
-    h.addEventListener('click', function(){
-      var id = h.getAttribute('data-j'), b = $('jb-'+id);
-      if(!b) return;
-      b.hidden = !b.hidden;
-      jobOpen[id] = !b.hidden;
+    h.addEventListener('click', function(){ toggle(h.getAttribute('data-j')); });
+    h.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(h.getAttribute('data-j')); }
     });
   });
+  each(qsa(el,'[data-j2]'), function(h){
+    h.addEventListener('click', function(e){ if(!e.target.closest('button')) toggle(h.getAttribute('data-j2')); });
+  });
+  each(qsa(el,'[data-jn]'), function(b){
+    b.addEventListener('click', function(){ jobAdvance(b.getAttribute('data-jn')); });
+  });
   each(qsa(el,'[data-js]'), function(b){
-    b.addEventListener('click', function(){
-      var j = byId(b.getAttribute('data-js'));
-      if(!j) return;
-      j.status = b.getAttribute('data-v');
-      /* a data do pagamento e o que faz o "recebido este mes" fechar */
-      if(j.status === 'pago'){ if(!j.paidAt) j.paidAt = todayISO(); }
-      else j.paidAt = '';
-      persist(); renderSaved();
-    });
+    b.addEventListener('click', function(){ jobSetStatus(byId(b.getAttribute('data-js')), b.getAttribute('data-v')); });
   });
   each(qsa(el,'[data-jd]'), function(inp){
     inp.addEventListener('change', function(){
       var j = byId(inp.getAttribute('data-jd'));
       if(!j) return;
       j.due = inp.value || '';
-      persist(); renderSaved();
+      persist(); renderSaved(); paintNavCounts();
     });
   });
   each(qsa(el,'[data-jw]'), function(b){
@@ -10141,7 +10554,8 @@ function renderSaved(){
       var id = b.getAttribute('data-jx');
       S.jobs = S.jobs.filter(function(x){ return x.id !== id; });
       delete jobOpen[id];
-      persist(); renderSaved();
+      if(S.order.fromJob === id) S.order.fromJob = '';
+      persist(); renderSaved(); paintNavCounts();
     });
   });
 }
@@ -10150,9 +10564,10 @@ function duplicateJob(j){
   if(!j) return;
   var c = JSON.parse(JSON.stringify(j));
   c.id = uid(); c.createdAt = Date.now(); c.date = new Date().toLocaleDateString('pt-BR');
-  c.status = 'orcado'; c.due = ''; c.paidAt = '';
+  c.status = 'orcado'; c.due = ''; c.paidAt = ''; c.deliveredAt = '';
+  c.done = {}; c.onPrinter = {};
   /* a cópia é um orçamento novo: só desconta o rolo se for salva de novo */
-  c.stockApplied = true;
+  c.stockApplied = true; c.stockPending = true;
   c.items = jobItems(j).map(function(it){ var n = JSON.parse(JSON.stringify(it)); n.id = uid(); return n; });
   S.jobs.unshift(c);
   if(S.jobs.length > 200) S.jobs.length = 200;
@@ -10162,25 +10577,531 @@ function duplicateJob(j){
 }
 
 /* abre um pedido salvo de volta na calculadora: os itens voltam para o orcamento
-   e a PRIMEIRA peca volta para os campos, pronta para ser ajustada */
+   e a PRIMEIRA peca volta para os campos, pronta para ser ajustada. O orçamento
+   fica preso ao pedido (fromJob): salvar atualiza aquele, em vez de deixar dois
+   na lista, um certo e um velho. */
 function restore(j){
   if(!j) return;
   var o = S.order;
   var dirty = o.items.length || o.client || o.contact || o.note || num(o.discount) || num(o.shipping);
-  if(dirty && !confirm('Abrir este pedido substitui o orçamento que está em montagem. Continuar?')) return;
+  if(dirty && o.fromJob !== j.id && !confirm('Abrir este pedido substitui o orçamento que está em montagem. Continuar?')) return;
 
-  var items = jobItems(j).map(function(it){ var n = JSON.parse(JSON.stringify(it)); n.id = uid(); return n; });
+  /* os ids dos itens ficam: é por eles que a fila sabe quantas já saíram */
+  var items = JSON.parse(JSON.stringify(jobItems(j)));
   S.order = {
     client:j.client || '', contact:j.contact || '',
     clientId:clientById(j.clientId) ? j.clientId : '',
-    note:j.note || '',
+    note:j.note || '', due:j.due || '', fromJob:j.id,
     items:items, discount:num(j.discount),
     discountType:j.discountType === 'pct' ? 'pct' : 'brl', shipping:num(j.shipping)
   };
   editingItemId = null;
-  restoreCalc(items[0] && items[0].calc);
+  if(items[0] && items[0].calc) orderEditItem(items[0]);
   persist();
+  $('save-msg').innerHTML = '';
   refreshOrderInputs(); renderOrder(); go('calc');
+  $('ord-card').scrollIntoView({block:'center'});
+}
+/* o rolo só acompanha a diferença: o que o pedido já tinha descontado não sai
+   de novo, e o que deixou de ser usado volta. Rolo que está em zero não recebe
+   de volta, porque não dá para saber quanto faltou descontar da outra vez. */
+function stockDiff(before, after){
+  var d = {}, hit = [];
+  before.forEach(function(it){ itemUse(it).forEach(function(u){ d[u.id] = (d[u.id]||0) - u.g; }); });
+  after.forEach(function(it){ itemUse(it).forEach(function(u){ d[u.id] = (d[u.id]||0) + u.g; }); });
+  Object.keys(d).forEach(function(id){
+    var f = S.filaments.filter(function(x){ return x.id === id; })[0];
+    if(!f || !stockOn(f) || Math.abs(d[id]) < 0.05) return;
+    if(d[id] < 0 && !(stockG(f) > 0)) return;
+    setStock(f, stockG(f) - d[id]);
+    hit.push(f);
+  });
+  return hit;
+}
+function orderSaveOver(j, lines, cli){
+  var o = S.order, t = orderTotals(lines, o), first = lines[0], old = jobItems(j);
+  var items = JSON.parse(JSON.stringify(lines));
+  if(j.stockPending){ stockApply(items); j.stockPending = false; }
+  /* venda rápida nunca mexeu no estoque, e editar não muda isso */
+  else if(j.stockApplied) stockDiff(old, items);
+  j.clientId = cli ? cli.id : '';
+  j.client = o.client || ''; j.contact = o.contact || ''; j.note = o.note || ''; j.due = o.due || '';
+  j.discount = num(o.discount); j.discountType = o.discountType; j.shipping = num(o.shipping);
+  j.items = items;
+  j.subtotal = t.sub; j.total = t.total; j.cost = t.cost; j.profit = t.profit;
+  j.grams = t.grams; j.hours = t.hours; j.qty = t.qty;
+  j.piece = first.name; j.price = num(first.unit); j.productId = first.productId || '';
+  S.order = JSON.parse(JSON.stringify(DEFAULTS.order));
+  editingItemId = null;
+  persist();
+  refreshOrderInputs(); renderOrder(); renderFilaments(); renderClients(); fillClientSelect();
+  openJob(j.id);
+  toast('Pedido de ' + jobWho(j) + ' atualizado');
+}
+
+/* ============ prazo e próximo passo ============
+   O pedido sempre teve status e data de entrega; o que faltava era o app LER os
+   dois juntos. Daqui saem o "atrasado 2 dias", o botão do próximo passo, a tela
+   de Início e a fila — uma leitura só, para as quatro telas nunca discordarem. */
+var JOBNEXT = {orcado:'Cliente aprovou', aprovado:'Começar', imprimindo:'Entreguei', entregue:'Recebi'};
+function jobById(id){ return id ? (S.jobs.filter(function(x){ return x.id === id; })[0] || null) : null; }
+function jobWho(j){ return jobClientName(j) || jobLabel(j) || 'Sem nome'; }
+function dayDiff(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||''));
+  if(!m) return null;
+  var n = new Date();
+  /* UTC dos dois lados: com horário de verão um dia pode ter 23 h */
+  return Math.round((Date.UTC(+m[1], +m[2]-1, +m[3]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()))/86400000);
+}
+function plural(n, um, muitos){ return n + ' ' + (n === 1 ? um : muitos); }
+function jobActive(j){ var st = jobStatus(j); return st === 'aprovado' || st === 'imprimindo'; }
+/* prazo só aperta enquanto ainda há o que entregar */
+function dueInfo(j){
+  var st = jobStatus(j);
+  if(st === 'entregue' || st === 'pago') return null;
+  var d = dayDiff(j.due);
+  if(d === null) return jobActive(j) ? {c:'none', t:'sem data de entrega', d:null} : null;
+  if(st === 'orcado') return {c:'', t:'entrega ' + brDate(j.due).slice(0,5), d:d};
+  if(d < 0)   return {c:'late', t:'atrasado ' + plural(-d, 'dia', 'dias'), d:d};
+  if(d === 0) return {c:'soon', t:'entrega hoje', d:d};
+  if(d === 1) return {c:'soon', t:'entrega amanhã', d:d};
+  if(d <= 6)  return {c:d <= 2 ? 'soon' : '', t:'entrega em ' + d + ' dias', d:d};
+  return {c:'', t:'entrega ' + brDate(j.due).slice(0,5), d:d};
+}
+function dueHtml(j){
+  var i = dueInfo(j);
+  return i ? '<span class="due' + (i.c ? ' ' + i.c : '') + '">' + esc(i.t) + '</span>' : '';
+}
+function lateJobs(){
+  return S.jobs.filter(function(j){ var i = dueInfo(j); return i && i.c === 'late'; });
+}
+/* sem data vai para o fim: quem tem prazo não pode ficar atrás de quem não tem */
+function byDue(a, b){
+  var x = a.due || '9999-99-99', y = b.due || '9999-99-99';
+  return x < y ? -1 : (x > y ? 1 : num(a.createdAt) - num(b.createdAt));
+}
+
+/* ---- aviso com desfazer ---- */
+var toastT = null;
+function toast(msg, undo){
+  var el = $('toast');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'toast'; el.className = 'toast';
+    el.setAttribute('role', 'status');
+    document.body.appendChild(el);
+  }
+  clearTimeout(toastT);
+  el.hidden = false;
+  el.innerHTML = '<span>' + esc(msg) + '</span>' + (undo ? '<button type="button">Desfazer</button>' : '');
+  if(undo) el.querySelector('button').addEventListener('click', function(){ hideToast(); undo(); });
+  toastT = setTimeout(hideToast, undo ? 7000 : 3500);
+}
+function hideToast(){ clearTimeout(toastT); if($('toast')) $('toast').hidden = true; }
+
+/* a tela que estiver aberta se redesenha; as outras leem na hora de abrir */
+function repaintJobs(){
+  if(current === 'saved') renderSaved();
+  else if(current === 'home') renderHome();
+  else if(current === 'queue') renderQueue();
+  else if(current === 'dash') renderDash();
+  else if(current === 'clientdetail') renderClientDetail();
+  paintNavCounts();
+}
+/* TODA mudança de status passa por aqui: a data do pagamento é o que faz o
+   "recebido este mês" fechar, e ela não pode depender de qual botão foi tocado */
+function jobSetStatus(j, st, silent){
+  if(!j || !STATUS[st] || j.status === st) return;
+  var was = {status:j.status, paidAt:j.paidAt || '', deliveredAt:j.deliveredAt || ''};
+  j.status = st;
+  j.paidAt = st === 'pago' ? (j.paidAt || todayISO()) : '';
+  if(st === 'entregue') j.deliveredAt = j.deliveredAt || todayISO();
+  else if(st !== 'pago') j.deliveredAt = '';
+  persist(); repaintJobs();
+  if(!silent) toast(jobWho(j) + ': ' + STATUS[st].n.toLowerCase(), function(){
+    /* pelo id: a nuvem pode ter trocado o objeto enquanto o aviso estava aberto */
+    var k = jobById(j.id);
+    if(!k) return;
+    k.status = was.status; k.paidAt = was.paidAt; k.deliveredAt = was.deliveredAt;
+    persist(); repaintJobs();
+  });
+}
+function jobAdvance(id){
+  var j = jobById(id);
+  if(j) jobSetStatus(j, STATUS[jobStatus(j)].next);
+}
+/* leva para a tela de Pedidos com o cartão certo aberto e à vista */
+function openJob(id){
+  var j = jobById(id);
+  if(!j) return;
+  jobClientFilter = ''; jobQuery = ''; if($('j-search')) $('j-search').value = '';
+  jobFilter = jobStatus(j) === 'pago' ? 'all' : 'open';
+  jobOpen[id] = true;
+  go('saved');
+  var b = $('jb-' + id);
+  if(b) b.closest('.item').scrollIntoView({block:'center'});
+}
+
+/* ---- recados prontos: abrem no WhatsApp, onde ainda dá para mexer no texto ---- */
+function msgSign(){ return S.settings.biz ? '\n\n' + S.settings.biz : ''; }
+function jobNudge(j){
+  return 'Oi! Tudo bem? Passando para saber se ficou alguma dúvida sobre o orçamento de ' +
+    jobLabel(j) + ', no total de ' + brl(jobTotals(j).total) + '. Se quiser fechar, é só me avisar por aqui.' + msgSign();
+}
+function jobCharge(j){
+  return 'Oi! Tudo bem? O pedido de ' + jobLabel(j) +
+    (j.deliveredAt ? ', entregue em ' + brDate(j.deliveredAt) + ',' : '') +
+    ' ficou em ' + brl(jobTotals(j).total) + '. Quando puder, me confirma o pagamento?' + msgSign();
+}
+function jobReady(j){
+  return 'Oi! Seu pedido ficou pronto: ' + jobLabel(j) + '. Podemos combinar a entrega?' + msgSign();
+}
+
+/* ============ fila de produção ============
+   A fila não é um cadastro novo: são os itens dos pedidos aprovados, olhados
+   pela impressora em que cada um foi calculado. O que o pedido guarda a mais é
+   só quantas peças já saíram (`done`) e, se você trocou de máquina na hora, em
+   qual ela vai rodar (`onPrinter`). */
+function itemKey(it, i){ return it.id || ('i' + i); }
+function itemDone(j, it, i){
+  var d = j.done && typeof j.done === 'object' ? Math.round(num(j.done[itemKey(it, i)])) : 0;
+  return Math.max(0, Math.min(itemQty(it), d));
+}
+function itemPrinter(j, it, i){
+  var id = (j.onPrinter && j.onPrinter[itemKey(it, i)]) || (it.calc && it.calc.printer) || '';
+  return S.printers.some(function(p){ return p.id === id; }) ? id : ((S.printers[0]||{}).id || '');
+}
+function dayHours(){
+  var h = num(S.settings.dayHours);
+  return h > 0 ? Math.min(24, h) : 12;
+}
+function queueRows(){
+  var out = [];
+  S.jobs.forEach(function(j){
+    if(!jobActive(j)) return;
+    jobItems(j).forEach(function(it, i){
+      var q = itemQty(it), d = itemDone(j, it, i);
+      if(d >= q) return;
+      out.push({j:j, it:it, i:i, k:itemKey(it, i), q:q, d:d, left:q - d,
+                h:num(it.hours)*(q - d), pid:itemPrinter(j, it, i), on:jobStatus(j) === 'imprimindo'});
+    });
+  });
+  /* o que já está na mesa vem primeiro; depois manda o prazo */
+  return out.sort(function(a, b){
+    if(a.on !== b.on) return a.on ? -1 : 1;
+    return byDue(a.j, b.j);
+  });
+}
+/* a hora em que cada item deve acabar, se a impressora rodar o que você disse
+   que ela roda por dia. É estimativa, e a tela diz isso. */
+function queuePlan(){
+  var acc = {}, H = dayHours(), rows = queueRows();
+  rows.forEach(function(r){
+    acc[r.pid] = (acc[r.pid] || 0) + r.h;
+    r.end = new Date(Date.now() + acc[r.pid]/H*86400000);
+    r.endISO = isoOf(r.end);
+    r.miss = !!(r.j.due && r.h > 0 && r.endISO > r.j.due);
+  });
+  return {rows:rows, by:acc};
+}
+function isoOf(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dayName(d){
+  var n = dayDiff(isoOf(d));
+  if(n === 0) return 'hoje';
+  if(n === 1) return 'amanhã';
+  return d.toLocaleDateString('pt-BR', {weekday:'short'}).replace('.', '') + ', ' + brDate(isoOf(d)).slice(0,5);
+}
+/* pedidos com todas as peças feitas, esperando sair da bancada */
+function readyJobs(){
+  return S.jobs.filter(function(j){
+    if(!jobActive(j)) return false;
+    return jobItems(j).every(function(it, i){ return itemDone(j, it, i) >= itemQty(it); });
+  }).sort(byDue);
+}
+function setDone(id, k, n){
+  var j = jobById(id);
+  if(!j) return;
+  var was = {done:JSON.parse(JSON.stringify(j.done || {})), status:j.status}, q = 0;
+  jobItems(j).forEach(function(it, i){ if(itemKey(it, i) === k) q = itemQty(it); });
+  n = Math.max(0, Math.min(q, Math.round(num(n))));
+  if(!j.done || typeof j.done !== 'object') j.done = {};
+  j.done[k] = n;
+  if(n > 0 && jobStatus(j) === 'aprovado') j.status = 'imprimindo';
+  persist(); repaintJobs();
+  if(n >= q){
+    var all = readyJobs().some(function(x){ return x.id === id; });
+    toast(all ? jobWho(j) + ': tudo impresso, pronto para entregar' : 'Item pronto', function(){
+      var x = jobById(id);
+      if(!x) return;
+      x.done = was.done; x.status = was.status;
+      persist(); repaintJobs();
+    });
+  }
+}
+
+function queueRowHtml(r){
+  var id = esc(r.j.id), k = esc(r.k), due = dueHtml(r.j);
+  var late = dueInfo(r.j) && dueInfo(r.j).c === 'late';
+  var when = r.h > 0 ? 'fica pronto por volta de ' + dayName(r.end) : 'sem tempo de impressão salvo';
+  var sub = [];
+  if(jobClientName(r.j)) sub.push(esc(jobClientName(r.j)));
+  if(due) sub.push(due);
+  sub.push(r.miss && !late ? '<span class="qwarn">' + when + ', depois do prazo</span>' : when);
+  var sel = S.printers.length > 1
+    ? '<select data-qp="'+id+'" data-k="'+k+'" aria-label="Impressora deste item">' + S.printers.map(function(p){
+        return '<option value="'+esc(p.id)+'"'+(p.id === r.pid ? ' selected' : '')+'>'+esc(p.name || 'Sem nome')+'</option>';
+      }).join('') + '</select>' : '';
+  var ctl = r.on
+    ? '<div class="qty"><button type="button" data-qd="'+id+'" data-k="'+k+'" data-n="'+(r.d-1)+'" aria-label="Uma peça a menos">&minus;</button>'+
+        '<input type="text" inputmode="numeric" data-qn="'+id+'" data-k="'+k+'" value="'+r.d+'" aria-label="Peças prontas">'+
+        '<button type="button" data-qd="'+id+'" data-k="'+k+'" data-n="'+(r.d+1)+'" aria-label="Mais uma peça pronta">+</button></div>'+
+      '<span class="of">de '+r.q+' '+(r.q === 1 ? 'pronta' : 'prontas')+'</span>'+
+      '<button type="button" class="btn" data-qd="'+id+'" data-k="'+k+'" data-n="'+r.q+'">Tudo pronto</button>'
+    : '<button type="button" class="btn primary" data-qs="'+id+'">Começar</button>';
+  return '<div class="qrow"><div class="qt"><span class="nm">'+r.q+'x '+esc(itemLabel(r.it))+'</span>'+
+      (r.h > 0 ? '<span class="hh">'+(r.d ? 'faltam ' : '')+hmWord(r.h)+'</span>' : '')+'</div>'+
+    '<div class="qs">'+sub.join(' · ')+' · <button type="button" class="linkbtn" data-qo="'+id+'">ver pedido</button></div>'+
+    (r.on ? '<div class="qp"><i style="width:'+(r.d/r.q*100).toFixed(1)+'%"></i></div>' : '')+
+    '<div class="qc">'+ctl+sel+'</div></div>';
+}
+function renderQueue(){
+  var el = $('queue-body');
+  if(!el) return;
+  if(busyIn('#queue-body') && document.activeElement.tagName === 'INPUT') return;
+  var plan = queuePlan(), rows = plan.rows, ready = readyJobs();
+  var hours = rows.reduce(function(a, r){ return a + r.h; }, 0);
+  var end = rows.reduce(function(a, r){ return !a || r.end > a ? r.end : a; }, null);
+
+  $('fq-sum').hidden = $('fq-day').hidden = !rows.length;
+  if(rows.length) $('fq-sum').innerHTML =
+    '<div><span class="k">Falta imprimir</span><span class="v">'+(hours > 0 ? hmWord(hours) : '—')+'</span></div>'+
+    '<div><span class="k">A fila termina</span><span class="v">'+(hours > 0 ? dayName(end) : '—')+'</span></div>';
+  var inp = $('fq-dayh');
+  if(document.activeElement !== inp) inp.value = decx(dayHours());
+
+  var out = '';
+  if(ready.length){
+    out += '<h2 class="section">Prontos para entregar</h2><div class="card">'+ready.map(function(j){
+      return '<div class="arow"><button type="button" class="mid" data-qo="'+esc(j.id)+'"><span class="nm">'+esc(jobWho(j))+'</span>'+
+        '<span class="sb">'+[jobClientName(j) ? esc(jobLabel(j)) : '', dueHtml(j)].filter(Boolean).join(' · ')+'</span></button>'+
+        '<button type="button" class="btn ghost" data-qw="'+esc(j.id)+'">Avisar</button>'+
+        '<button type="button" class="btn primary" data-qe="'+esc(j.id)+'">Entreguei</button></div>';
+    }).join('')+'</div>';
+  }
+  if(rows.length){
+    S.printers.forEach(function(p){
+      var mine = rows.filter(function(r){ return r.pid === p.id; });
+      if(!mine.length) return;
+      out += '<h2 class="section amtrow">'+esc(p.name || 'Impressora')+
+        '<span class="amt">'+(plan.by[p.id] > 0 ? hmWord(plan.by[p.id]) : '')+'</span></h2>'+
+        '<div class="card">'+mine.map(queueRowHtml).join('')+'</div>';
+    });
+    out += queueFilHtml(rows);
+  }
+  if(!rows.length && !ready.length){
+    var q = S.jobs.filter(function(j){ return jobStatus(j) === 'orcado'; }).length;
+    out = emptyBox('Nada para imprimir agora',
+      'Pedido <b>aprovado</b> entra nesta fila sozinho, em ordem de entrega, com o tempo que falta em cada impressora.' +
+      (q ? ' Você tem ' + plural(q, 'orçamento esperando resposta', 'orçamentos esperando resposta') + '.' : ''),
+      'tab-saved', q ? 'Ver os orçamentos' : 'Ver os pedidos');
+  }
+  el.innerHTML = out;
+
+  var on = function(attr, ev, fn){ each(qsa(el, '['+attr+']'), function(b){ b.addEventListener(ev, function(){ fn(b, b.getAttribute(attr)); }); }); };
+  on('data-qo','click', function(b, id){ openJob(id); });
+  on('data-qs','click', function(b, id){ jobSetStatus(jobById(id), 'imprimindo'); });
+  on('data-qe','click', function(b, id){ jobSetStatus(jobById(id), 'entregue'); });
+  on('data-qw','click', function(b, id){ var j = jobById(id); if(j) waOpen(jobReady(j), j.contact); });
+  on('data-qd','click', function(b, id){ setDone(id, b.getAttribute('data-k'), +b.getAttribute('data-n')); });
+  on('data-qn','change', function(b, id){ var v = b.value; b.blur(); setDone(id, b.getAttribute('data-k'), v); });
+  on('data-qp','change', function(b, id){
+    var j = jobById(id);
+    if(!j) return;
+    if(!j.onPrinter || typeof j.onPrinter !== 'object') j.onPrinter = {};
+    j.onPrinter[b.getAttribute('data-k')] = b.value;
+    persist(); renderQueue();
+  });
+}
+/* quanto de cada rolo a fila ainda gasta. Só a quantidade: salvar o orçamento
+   já descontou do estoque, e comparar com ele aqui contaria duas vezes. */
+function queueFilHtml(rows){
+  var by = {}, ids = [];
+  rows.forEach(function(r){
+    itemUse(r.it).forEach(function(u){
+      if(!by[u.id]){ by[u.id] = 0; ids.push(u.id); }
+      by[u.id] += u.g * r.left/r.q;
+    });
+  });
+  var list = ids.map(function(id){ return {f:S.filaments.filter(function(x){ return x.id === id; })[0], g:by[id]}; })
+    .filter(function(x){ return x.f && x.g > 0; }).sort(function(a, b){ return b.g - a.g; });
+  if(!list.length) return '';
+  return '<h2 class="section">Filamento para esta fila</h2><div class="card">'+list.map(function(x){
+    var w = num(x.f.spoolWeight), n = w > 0 ? x.g/w : 0;
+    return '<div class="kv"><span>'+esc(x.f.name || 'Sem nome')+'</span><span class="v">'+dec(x.g,0)+' g'+
+      (n >= 1 ? ' · '+dec(n,1)+' rolos' : '')+'</span></div>';
+  }).join('')+'<p class="dashnote">Já com o desperdício. Serve para separar os rolos antes de começar.</p></div>';
+}
+function bindQueue(){
+  $('fq-dayh').addEventListener('input', function(){
+    var v = num(this.value);
+    if(!(v > 0)) return;
+    S.settings.dayHours = Math.min(24, v);
+    persist(); renderQueue();
+  });
+  $('fq-dayh').addEventListener('blur', function(){ this.value = decx(dayHours()); });
+}
+
+/* ============ início ============
+   A tela que faltava entre as outras. Nenhum número nasce aqui: cada linha é um
+   pedido, um rolo ou um link que já existe, e o botão ao lado resolve o assunto
+   sem precisar descobrir em que tela ele mora. */
+var STEPS_KEY = 'calc3d.passos';
+function stepsState(){ try { return JSON.parse(load(STEPS_KEY)) || {}; } catch(e){ return {}; } }
+function stepsSet(k){ var o = stepsState(); o[k] = 1; save(STEPS_KEY, JSON.stringify(o)); }
+function homeSteps(){
+  var st = stepsState(), s = S.settings;
+  if(st.hide || S.jobs.length + S.products.length >= 3) return [];
+  var list = [
+    {t:'Cadastre a sua impressora', d:'O valor dela e a vida útil viram o custo por hora.', go:'printers',
+     ok:S.printers.some(function(p){ return !(p.id === 'seed-printer' && num(p.price) === 2500 && p.name === 'Minha impressora'); })},
+    {t:'Cadastre o filamento que você usa', d:'Preço e peso do rolo viram o custo por grama.', go:'filaments',
+     ok:S.filaments.some(function(f){ return !(f.id === 'seed-filament' && num(f.spoolPrice) === 110 && f.name === 'PLA genérico'); })},
+    {t:'Confira os seus números', d:'Tarifa de energia, valor da sua hora e o nome que sai no orçamento.', go:'biz',
+     ok:!!(st.biz || s.biz || num(s.fixed) > 0 || num(s.kwh) !== 0.75 || num(s.hour) !== 25)},
+    {t:'Calcule o primeiro preço', d:'Com as gramas e as horas do fatiador, ou o próprio arquivo.', go:'calc',
+     ok:S.jobs.length + S.products.length > 0}
+  ];
+  return list.every(function(x){ return x.ok; }) ? [] : list;
+}
+function ageDays(j){ return Math.floor((Date.now() - num(j.createdAt))/86400000); }
+function attention(){
+  var o = {due:[], pay:[], quote:[], stock:lowFilaments(), inbox:(INB && INB.list ? INB.list.filter(function(x){ return !x.done; }).length : 0)};
+  S.jobs.forEach(function(j){
+    var st = jobStatus(j);
+    if(jobActive(j)){ var i = dueInfo(j); if(i && i.d !== null && i.d <= 2) o.due.push(j); }
+    else if(st === 'entregue') o.pay.push(j);
+    /* depois de um mês sem resposta o orçamento esfriou: parar de cobrar
+       atenção é melhor do que uma lista que nunca esvazia */
+    else if(st === 'orcado' && ageDays(j) >= 3 && ageDays(j) <= 30) o.quote.push(j);
+  });
+  o.due.sort(byDue);
+  o.quote.sort(function(a, b){ return num(b.createdAt) - num(a.createdAt); });
+  return o;
+}
+function owedJobs(){ return S.jobs.filter(function(j){ return jobIsSale(j) && jobStatus(j) !== 'pago'; }); }
+function sumJobs(list){ return list.reduce(function(a, j){ return a + jobTotals(j).total; }, 0); }
+
+function homeRow(j, sub, btn){
+  return '<div class="arow"><button type="button" class="mid" data-hj="'+esc(j.id)+'"><span class="nm">'+esc(jobWho(j))+'</span>'+
+    '<span class="sb">'+sub+'</span></button>'+btn+'</div>';
+}
+function homeGroup(title, list, max, draw){
+  if(!list.length) return '';
+  var rest = list.length - max;
+  return '<p class="agrp">'+title+'</p>'+list.slice(0, max).map(draw).join('')+
+    (rest > 0 ? '<p class="note"><button type="button" class="golink" data-go="saved">Ver mais '+rest+'</button></p>' : '');
+}
+function renderHome(){
+  var el = $('home-body');
+  if(!el) return;
+  /* pedidos que chegaram pela loja ou pelo link: uma busca por sessão, em silêncio */
+  if(!INB.at && !INB.busy && online() && inbSources().length) inbLoad(true);
+
+  var a = attention(), late = a.due.filter(function(j){ return dueInfo(j).c === 'late'; }).length;
+  var soon = a.due.length - late, owed = sumJobs(owedJobs());
+  var say = [];
+  if(late) say.push('<b class="due late">'+plural(late, 'pedido atrasado', 'pedidos atrasados')+'</b>');
+  if(soon) say.push(plural(soon, 'entrega', 'entregas')+' até depois de amanhã');
+  if(owed > 0) say.push(brl(owed)+' para receber');
+  var line = say.length > 1 ? say.slice(0,-1).join(', ') + ' e ' + say[say.length-1] : (say[0] || '');
+  var d = new Date().toLocaleDateString('pt-BR', {weekday:'long', day:'numeric', month:'long'});
+
+  var out = '<div class="hello"><span class="d">'+esc(d.charAt(0).toUpperCase() + d.slice(1))+'</span>'+
+    (line ? '<p class="s">'+line+'.</p>' : '')+'</div>'+
+    '<button type="button" class="homefind" id="h-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>Buscar cliente, pedido ou produto</button>'+
+    '<div class="quick">'+[
+      ['calc','calc','Calcular preço',' class="pri"'],
+      ['products','pick','Vender do catálogo',''],
+      ['quick','quick','Cálculo rápido',''],
+      ['buys','buy','Comprei material','']
+    ].map(function(x){
+      return '<button type="button" data-hq="'+x[1]+'"'+x[3]+'><svg viewBox="0 0 24 24" aria-hidden="true">'+ICO[x[0]]+'</svg>'+x[2]+'</button>';
+    }).join('')+'</div>';
+
+  if(SYNC.status === 'signedout')
+    out += '<div class="alert" style="margin:14px 0 0">Este aparelho ainda não está na sua conta. <button type="button" class="golink" data-go="data">Entre para ver os dados da empresa</button>.</div>';
+
+  /* ---- coluna da esquerda: o que pede ação ---- */
+  var L = '', steps = homeSteps();
+  if(steps.length){
+    var n = steps.filter(function(x){ return x.ok; }).length;
+    L += '<h2 class="section amtrow">Primeiros passos<span class="amt">'+n+' de '+steps.length+'</span></h2><div class="card">'+
+      steps.map(function(x){
+        return '<button type="button" class="step1'+(x.ok ? ' ok' : '')+'" data-hs="'+x.go+'"><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>'+
+          '<span class="mid"><span class="nm">'+x.t+'</span><span class="sb">'+x.d+'</span></span></button>';
+      }).join('')+
+      '<div class="stepfoot"><button type="button" class="linkbtn" id="h-tour">Ver o tutorial</button>'+
+      '<button type="button" class="linkbtn" id="h-hide">Esconder esta lista</button></div></div>';
+  }
+  var body = '';
+  if(a.inbox) body += '<p class="agrp">Chegou pela internet</p><div class="arow"><button type="button" class="mid" data-go="inbox"><span class="nm">'+
+    plural(a.inbox, 'pedido online', 'pedidos online')+'</span><span class="sb">Esperando virar orçamento</span></button>'+
+    '<button type="button" class="btn primary" data-go="inbox">Ver</button></div>';
+  body += homeGroup('Prazo', a.due, 4, function(j){
+    return homeRow(j, (jobClientName(j) ? esc(jobLabel(j))+' · ' : '')+dueHtml(j),
+      '<button type="button" class="btn" data-hn="'+esc(j.id)+'">'+JOBNEXT[jobStatus(j)]+'</button>');
+  });
+  body += homeGroup('Entregue, falta receber', a.pay, 3, function(j){
+    return homeRow(j, brl(jobTotals(j).total)+(jobClientName(j) ? ' · '+esc(jobLabel(j)) : ''),
+      '<button type="button" class="btn ghost" data-hc="'+esc(j.id)+'">Cobrar</button>'+
+      '<button type="button" class="btn" data-hn="'+esc(j.id)+'">Recebi</button>');
+  });
+  body += homeGroup('Orçamento sem resposta', a.quote, 3, function(j){
+    var age = ageDays(j), v = num(S.settings.valid);
+    return homeRow(j, brl(jobTotals(j).total)+' · há '+plural(age, 'dia', 'dias')+(v > 0 && age > v ? ', já venceu' : ''),
+      '<button type="button" class="btn" data-hl="'+esc(j.id)+'">Lembrar</button>');
+  });
+  if(a.stock.length) body += '<p class="agrp">Filamento acabando</p>'+a.stock.slice(0,3).map(function(f){
+    return '<div class="arow"><button type="button" class="mid" data-go="filaments"><span class="nm">'+esc(f.name || 'Sem nome')+'</span>'+
+      '<span class="sb">'+(stockState(f) === 'out' ? 'Acabou' : dec(stockG(f),0)+' g restantes')+'</span></button>'+
+      '<button type="button" class="btn" data-gobuy="'+esc(f.id)+'">Comprei</button></div>';
+  }).join('');
+  if(body) L += '<h2 class="section">Precisa de você</h2><div class="card">'+body+'</div>';
+  else if(!steps.length) L += '<h2 class="section">Precisa de você</h2><div class="card"><p class="calm"><b>Tudo em dia</b>Nenhum pedido atrasado, nada para cobrar e nenhum rolo acabando.</p></div>';
+
+  /* ---- coluna da direita: impressora e dinheiro ---- */
+  var plan = queuePlan(), R = '';
+  R += '<h2 class="section">Na impressora<button type="button" class="linkbtn more" data-go="queue">Ver a fila</button></h2><div class="card">';
+  if(plan.rows.length){
+    R += plan.rows.slice(0,3).map(function(r){
+      return '<div class="arow"><button type="button" class="mid" data-go="queue"><span class="nm">'+r.q+'x '+esc(itemLabel(r.it))+'</span>'+
+        '<span class="sb">'+(r.on ? 'Imprimindo, '+r.d+' de '+r.q : 'A seguir')+(r.h > 0 ? ' · '+(r.d ? 'faltam ' : '')+hmWord(r.h) : '')+'</span></button></div>';
+    }).join('');
+  } else R += '<p class="calm">Fila vazia. Pedido aprovado aparece aqui sozinho.</p>';
+  R += '</div>';
+
+  var m = moneyOf(paidJobs(ymNow()));
+  R += '<h2 class="section">Dinheiro do mês<button type="button" class="linkbtn more" data-go="dash">Ver o painel</button></h2><div class="card">'+
+    '<div class="kv"><span>Recebido</span><span class="v">'+brl(m.total)+'</span></div>'+
+    '<div class="kv"><span>Lucro</span><span class="v">'+brl(m.profit)+'</span></div>'+
+    '<div class="kv"><span>A receber</span><span class="v">'+brl(owed)+'</span></div></div>';
+
+  el.innerHTML = out + '<div class="homecols"><div>'+L+'</div><div>'+R+'</div></div>';
+
+  var on = function(attr, fn){ each(qsa(el, '['+attr+']'), function(b){ b.addEventListener('click', function(){ fn(b.getAttribute(attr)); }); }); };
+  on('data-hj', openJob);
+  on('data-hn', jobAdvance);
+  on('data-hc', function(id){ var j = jobById(id); if(j) waOpen(jobCharge(j), j.contact); });
+  on('data-hl', function(id){ var j = jobById(id); if(j) waOpen(jobNudge(j), j.contact); });
+  on('data-hs', function(id){ if(id === 'biz') stepsSet('biz'); go(id); });
+  on('data-hq', function(k){
+    if(k === 'pick') openPickProd('');
+    else if(k === 'buy') openQuickBuy('');
+    else go(k);
+  });
+  $('h-find').addEventListener('click', openPalette);
+  if($('h-tour')) $('h-tour').addEventListener('click', function(){ tourStart(); });
+  if($('h-hide')) $('h-hide').addEventListener('click', function(){ stepsSet('hide'); renderHome(); });
 }
 
 /* ============ painel do mes ============ */
@@ -10364,7 +11285,7 @@ function renderDash(){
       'O frete é repasse e fica fora do lucro.</p>';
   } else {
     out += emptyBox('Nenhum pedido pago neste mês',
-      'O painel conta só o que já entrou no caixa. Em <b>Salvos</b>, marque o pedido como <b>Pago</b> para ele aparecer aqui.');
+      'O painel conta só o que já entrou no caixa. Em <b>Pedidos</b>, toque em <b>Recebi</b> no que já foi pago para ele aparecer aqui.');
   }
   out += '</div>';
 
@@ -10432,17 +11353,21 @@ function renderDash(){
 
   /* ---- em aberto ---- */
   var openJobs = S.jobs.filter(function(j){ return jobStatus(j) !== 'pago'; });
-  var openM = moneyOf(openJobs);
   out += '<h2 class="section">Em aberto agora</h2><div class="card">';
   if(openJobs.length){
     STATUS_ORDER.forEach(function(k){
-      if(k === 'pago') return;
+      if(k === 'pago' || k === 'orcado') return;
       var g = openJobs.filter(function(j){ return jobStatus(j) === k; });
       if(!g.length) return;
       out += '<div class="kv"><span>'+statusPill(k)+' <span style="color:var(--ink3)">· '+g.length+'</span></span>'+
         '<span class="v">'+brl(moneyOf(g).total)+'</span></div>';
     });
-    out += '<div class="kv tot"><span>Total a receber</span><span class="v">'+brl(openM.total)+'</span></div>'+
+    out += '<div class="kv tot"><span>Total a receber</span><span class="v">'+brl(sumJobs(owedJobs()))+'</span></div>'+
+      (function(){
+        var g = openJobs.filter(function(j){ return jobStatus(j) === 'orcado'; });
+        return g.length ? '<div class="kv"><span>'+statusPill('orcado')+' <span style="color:var(--ink3)">· '+g.length+', fora do total</span></span>'+
+          '<span class="v">'+brl(sumJobs(g))+'</span></div>' : '';
+      })()+
       '<p class="dashnote">Vale para todos os meses, não só o selecionado — é dinheiro que ainda não entrou.</p>';
   } else {
     out += '<div class="empty">Nada em aberto. Todos os pedidos estão pagos.</div>';
@@ -10977,12 +11902,20 @@ function refreshAfterSync(coll){
   if(!shBoot && !COLLS.some(function(c){ return !SYNC.ready[c]; })){ shBoot = true; shopBgCheck(); shopAutoSoon(); }
   if(coll === 'shop' && !INB.at && !INB.busy && inbSources().length) setTimeout(function(){ if(!INB.at) inbLoad(true); }, 1200);
   if(current === 'dash') renderDash();
+  if(current === 'home') renderHome();
+  if(current === 'queue') renderQueue();
+  paintNavCounts();
   render();
   updateSyncUI();
 }
 
 /* interface da sincronização */
-function setSync(st, msg){ SYNC.status = st; SYNC.msg = msg || ''; updateSyncUI(); }
+function setSync(st, msg){
+  var was = SYNC.status;
+  SYNC.status = st; SYNC.msg = msg || ''; updateSyncUI();
+  /* o Início avisa quando o aparelho está fora da conta */
+  if(was !== st && current === 'home') renderHome();
+}
 function updateSyncUI(){
   var dot = $('sync-dot'), stx = $('sync-status'), body = $('sync-body'), badge = $('sync-badge');
   if(!dot) return;
@@ -11201,6 +12134,7 @@ function buildPrint(){
       '<div class="tot"><span>Total</span><span>'+brl(t.total)+'</span></div>'+
       '<div class="note">Válido até '+vd+'.<br>'+
         'Impressão 3D em '+esc(mats.join(', '))+'. Prazo de produção estimado: '+dec(Math.ceil(t.hours),0)+' h de máquina.'+
+        (o.due && dayDiff(o.due) >= 0 ? '<br>Entrega combinada: '+brDate(o.due)+'.' : '')+
         (o.note ? '<br>'+esc(o.note) : '')+
         '<br>Valores sujeitos a alteração em caso de mudança no projeto.</div>';
 
@@ -11696,6 +12630,7 @@ function bindCalc(){
   $('btn-extra').addEventListener('click', function(){ extras.push({n:'',v:'',q:1}); renderExtras(); render(); });
 
   $('btn-save').addEventListener('click', function(){
+    if(!orderFlush()) return;
     var lines = orderLines();
     if(!lines.length){ alert('Preencha gramas e tempo antes de salvar.'); return; }
     var o = S.order, t = orderTotals(lines, o), first = lines[0];
@@ -11707,9 +12642,11 @@ function bindCalc(){
       o.clientId = cli.id;
       if(!cli.contact && o.contact){ cli.contact = o.contact; cli.updatedAt = Date.now(); }
     }
+    var from = jobById(o.fromJob);
+    if(from){ orderSaveOver(from, lines, cli); return; }
     S.jobs.unshift({
       id:uid(), createdAt:Date.now(), date:new Date().toLocaleDateString('pt-BR'),
-      status:'orcado', due:'', paidAt:'',
+      status:'orcado', due:o.due || '', paidAt:'',
       clientId:cli ? cli.id : '',
       client:o.client || '', contact:o.contact || '', note:o.note || '',
       discount:num(o.discount), discountType:o.discountType, shipping:num(o.shipping),
@@ -11730,7 +12667,19 @@ function bindCalc(){
     renderFilaments();
     renderClients(); fillClientSelect(); renderOrderClientMsg();
     render();
-    $('save-msg').innerHTML = stockSaveMsg(hit);
+    var ok = '<div class="gcok" style="margin-bottom:10px">Salvo em <b>Pedidos</b>. ' +
+      '<button type="button" class="golink" id="sv-ok">Cliente já aprovou: pôr na fila</button> ou ' +
+      '<button type="button" class="golink" id="sv-see">ver o pedido</button>.</div>';
+    $('save-msg').innerHTML = ok + stockSaveMsg(hit);
+    $('sv-ok').addEventListener('click', function(){
+      var j = jobById(job.id);
+      if(!j) return;
+      jobSetStatus(j, 'aprovado', true);
+      go('queue');
+      toast(jobWho(j) + ': aprovado, na fila');
+    });
+    $('sv-see').addEventListener('click', function(){ openJob(job.id); });
+    paintNavCounts();
     flash(this, 'Salvo ✓');
   });
 
@@ -11759,6 +12708,7 @@ function bindCalc(){
   });
 
   $('btn-pdf').addEventListener('click', function(){
+    if(!orderFlush()) return;
     if(!orderLines().length){ alert('Preencha gramas e tempo antes de gerar o orçamento.'); return; }
     buildPrint().then(function(){ window.print(); });
   });
@@ -11800,10 +12750,7 @@ function bindClients(){
     setTimeout(function(){ var i = $('cd-name'); if(i){ i.focus(); i.select(); } }, 60);
   });
 
-  $('btn-back-clients').addEventListener('click', function(){
-    cadTab = 'clients';
-    go('cadastros');
-  });
+  $('btn-back-clients').addEventListener('click', function(){ goBack('clients'); });
 
   /* os campos da ficha gravam enquanto se digita, como o resto do app.
      O nome também é o rótulo do pedido, então a lista de Salvos é redesenhada. */
@@ -11886,7 +12833,7 @@ function bindClients(){
     openPickProd(c.id);
   });
   $('btn-back-pickprod').addEventListener('click', function(){
-    if(ppClientId && clientById(ppClientId)) openClient(ppClientId); else go('products');
+    if(ppClientId && clientById(ppClientId)) goBack('clientdetail', {cd:ppClientId}); else goBack('home');
   });
   bindSearch('pp-search', function(v){ ppQuery = v; renderPickProd(); });
 
@@ -11906,7 +12853,7 @@ function bindClients(){
     persist();
     cadTab = 'clients';
     renderClients(); renderSaved(); fillClientSelect();
-    go('cadastros');
+    goBack('clients');
   });
 }
 
@@ -12033,17 +12980,7 @@ function bindProducts(){
   });
   /* Voltar também não joga número fora: num produto que ainda não tinha peso
      nem tempo não há o que perder, então grava direto; se já tinha, pergunta. */
-  $('btn-back-products').addEventListener('click', function(){
-    var p = S.products.filter(function(x){return x.id===pdId;})[0];
-    if(p && pdCalcDirty()){
-      var had = num(p.grams) > 0 || num(p.hours) > 0;
-      if(!had || confirm('Você mudou os números de "' + (p.name || 'sem nome') + '" e ainda não gravou.\n\nOK grava neste produto. Cancelar sai sem gravar.')){
-        if(pdApplyManual({force:true, quiet:true}))
-          productMsg('<div class="gcok"><b>' + esc(p.name || 'Produto sem nome') + '</b> salvo no catálogo, com o cálculo que estava na tela.</div>');
-      }
-    }
-    go('products');
-  });
+  $('btn-back-products').addEventListener('click', function(){ pdLeave(); pdLeft = true; goBack('products'); });
 
   function upd(field, fn){
     $(field).addEventListener('input', function(){
@@ -12117,7 +13054,7 @@ function bindProducts(){
   $('btn-back-sell').addEventListener('click', function(){
     var id = sellPid;
     sellDone = null;
-    if(id && collById('products', id)) openProduct(id); else go('products');
+    if(id && collById('products', id)) goBack('productdetail', {pd:id}); else goBack('products');
   });
   $('btn-pd-share').addEventListener('click', function(){
     var p = S.products.filter(function(x){return x.id===pdId;})[0];
@@ -12204,7 +13141,7 @@ function bindProducts(){
       (num(p.grams) > 0 || num(p.hours) > 0 ? '' :
         ' Ainda sem gramas e tempo — abra a ficha e digite o peso e o tempo do fatiador para o preço sair.') +
       '</div>');
-    go('products');
+    goBack('products');
   }
   $('btn-pd-save').addEventListener('click', pdSaveAll);
   $('btn-pd-save-top').addEventListener('click', pdSaveAll);
@@ -12248,7 +13185,7 @@ function bindProducts(){
     (p.photos||[]).forEach(photoDel);
     S.products = S.products.filter(function(x){ return x.id !== p.id; });
     if(activeProductId === p.id) activeProductId = null;
-    persist(); renderCatFilter(); renderProducts(); go('products');
+    persist(); renderCatFilter(); renderProducts(); goBack('products');
   });
 }
 function renderMoneyBox(p, m){
@@ -12377,6 +13314,18 @@ function renderClientProducts(c){
   each(qsa(el, '[data-cdp]'), function(b){
     b.addEventListener('click', function(){ openProduct(b.getAttribute('data-cdp')); });
   });
+}
+
+/* sair da ficha do produto, pelo "‹ Voltar" ou pelo botão do aparelho */
+function pdLeave(){
+  var p = S.products.filter(function(x){return x.id===pdId;})[0];
+  if(p && pdCalcDirty()){
+    var had = num(p.grams) > 0 || num(p.hours) > 0;
+    if(!had || confirm('Você mudou os números de "' + (p.name || 'sem nome') + '" e ainda não gravou.\n\nOK grava neste produto. Cancelar sai sem gravar.')){
+      if(pdApplyManual({force:true, quiet:true}))
+        productMsg('<div class="gcok"><b>' + esc(p.name || 'Produto sem nome') + '</b> salvo no catálogo, com o cálculo que estava na tela.</div>');
+    }
+  }
 }
 
 /* ============ venda rápida ============
@@ -13881,7 +14830,7 @@ function openInbox(){
      pedido, não apertar um botão para ver pedido */
   if(!INB.at && !INB.busy && online() && inbSources().length) return inbLoad();
   /* com a loja no ar os pedidos chegam em segundo plano, antes de alguém abrir
-     esta tela: vistos eles só ficam agora */
+     esta tela, e o Início também busca: vistos eles só ficam agora */
   var newest = INB.list.length ? num(INB.list[0].at) : 0;
   if(newest > inbSeen()) setTimeout(function(){ inbMarkSeen(newest); }, 1500);
 }
@@ -13925,6 +14874,7 @@ function inbLoad(quiet){
     paintNavCounts();
     if(currentView === 'shop' && shopTab === 'home') renderShopHome();
     var newest = INB.list.length ? num(INB.list[0].at) : 0;
+    if(current === 'home') renderHome();
     /* carregado em segundo plano ninguém viu nada ainda: o selo de novo fica */
     if(currentView === 'inbox' && newest > inbSeen()) setTimeout(function(){ inbMarkSeen(newest); }, 1500);
   }).catch(function(e){
@@ -14190,7 +15140,7 @@ function inbTest(){
 }
 
 function bindInbox(){
-  $('btn-inb-load').addEventListener('click', inbLoad);
+  $('btn-inb-load').addEventListener('click', function(){ inbLoad(); });
   $('btn-inb-test').addEventListener('click', inbTest);
 }
 
@@ -14202,7 +15152,10 @@ function bindBuys(){
      abre a prateleira, e a compra so nasce quando ha o que gravar. */
   $('btn-add-buy').addEventListener('click', function(){ openQuickBuy(''); });
   $('btn-back-buynew').addEventListener('click', function(){
-    bnReset(); renderBuyFilter(); renderBuys(); go('buys');
+    bnReset();
+    /* "Comprei" também é tocado no Início e no Painel: volta para lá */
+    var from = HIST[histPos-1];
+    goBack(from && (from.id === 'home' || from.id === 'dash') ? from.id : 'buys');
   });
   /* "Ja comprei" nos avisos de estoque: o app sabe QUAL rolo faltou, entao
      nao devia devolver o usuario para uma lista */
@@ -14210,7 +15163,7 @@ function bindBuys(){
     var b = e.target.closest && e.target.closest('[data-gobuy]');
     if(b) openQuickBuy(b.getAttribute('data-gobuy'));
   });
-  $('btn-back-buys').addEventListener('click', function(){ renderBuyFilter(); renderBuys(); go('buys'); });
+  $('btn-back-buys').addEventListener('click', function(){ goBack('buys'); });
   $('btn-buy-csv').addEventListener('click', function(){
     if(!S.buys.length){ alert('Nenhuma compra registrada ainda.'); return; }
     downloadBlob(buysCSV(), 'text/csv;charset=utf-8', 'compras-3d.csv');
@@ -14246,7 +15199,7 @@ function bindBuys(){
     if(!confirm('Excluir esta compra e os comprovantes dela?')) return;
     (b.photos||[]).forEach(photoDel);
     S.buys = S.buys.filter(function(x){ return x.id !== b.id; });
-    persist(); renderBuyFilter(); renderBuys(); go('buys');
+    persist(); renderBuyFilter(); renderBuys(); goBack('buys');
   });
 }
 
@@ -14515,17 +15468,22 @@ function bindScrollShadow(){
 
 /* ============ tutorial guiado ============
    Um passo por vez: leva o app até a tela certa, recorta o elemento de que o
-   texto está falando e explica em uma frase. Aparece sozinho na primeira
-   abertura, com "pular" bem visível, e fica guardado em Ajustes › Aplicativo
-   para rever quando quiser. */
+   texto está falando e explica em uma frase. Na primeira abertura aparece só a
+   versão curta (os passos com `q`): mais de vinte telas de explicação antes do
+   primeiro toque ninguém lê. O passeio inteiro fica em Ajustes › Aplicativo. */
 var TOUR_KEY = 'calc3d.tour.v1';
 var TOUR = [
-  {t:'Bem-vindo à Calculadora 3D',
-   d:'Ela pega as <b>gramas</b> e as <b>horas</b> que o fatiador mostrou e devolve o preço certo da peça — com filamento, energia, máquina, sua mão de obra e o seu lucro já dentro da conta.<br><br>São dois minutos de passeio. Dá para pular e voltar depois.'},
+  {q:1, view:'home',
+   t:'Bem-vindo à Calculadora 3D',
+   d:'O app acompanha a peça do começo ao fim: calcula o <b>preço</b>, vira <b>pedido</b>, entra na <b>fila</b> da impressora e mostra o que sobrou no fim do mês.<br><br>Dá para pular e voltar depois.'},
+
+  {q:1, view:'home', sel:'#v-home .homecols',
+   t:'O Início diz o que fazer agora',
+   d:'Pedido atrasado, entrega perto, quem ainda não pagou, orçamento sem resposta e rolo acabando aparecem aqui sozinhos, cada um com o botão que resolve.'},
 
   {sel:'#rail-nav', menu:true,
    t:'O menu do app',
-   d:'Toda tela do app está nesta lista, agrupada pelo que você quer fazer: <b>Calcular</b> o preço, olhar o <b>Negócio</b>, mexer nos <b>Cadastros</b> ou nos <b>Ajustes</b>.<br><br>No celular ele abre pelo botão da logo, no canto de cima à esquerda. Não achou alguma coisa? <b>Buscar tela ou ação</b>, ali no topo do menu.'},
+   d:'Toda tela do app está nesta lista, agrupada por assunto: <b>Dia a dia</b>, <b>Preço</b>, <b>Catálogo</b>, <b>Dinheiro</b>, <b>Cadastros</b> e <b>Ajustes</b>.<br><br>No celular ele abre pelo botão da logo, no canto de cima à esquerda, e as cinco telas mais usadas ficam na barra de baixo. Em <b>Buscar</b> você acha telas, clientes, pedidos e produtos pelo nome.'},
 
   {view:'quick', sel:'#v-quick .verdict',
    t:'Rápido: para emergência',
@@ -14533,7 +15491,7 @@ var TOUR = [
 
   {view:'cadastros', cad:'printers', sel:'#printer-list',
    t:'Comece pelos Cadastros',
-   d:'No menu, o grupo <b>Cadastros</b> tem as três coisas de que a calculadora precisa: <b>impressoras</b>, <b>filamentos</b> e <b>categorias</b>. Preencha uma vez e todo cálculo já sai com os seus números.'},
+   d:'No menu, o grupo <b>Cadastros</b> tem as duas coisas de que a calculadora precisa: <b>impressoras</b> e <b>filamentos</b>. Preencha uma vez e todo cálculo já sai com os seus números.'},
 
   {view:'cadastros', cad:'printers', sel:'#printer-list',
    t:'Impressoras',
@@ -14551,7 +15509,7 @@ var TOUR = [
    t:'Ajustes › Meus números',
    d:'Tarifa de energia, quanto vale a sua hora, o custo fixo do mês e a taxa da maquininha. <b>Estes quatro números entram em todo cálculo</b> — vale preencher com calma.'},
 
-  {view:'calc', sel:'#gc-drop',
+  {q:1, view:'calc', sel:'#gc-drop',
    t:'Comece pelo arquivo fatiado',
    d:'Arraste aqui o <b>.gcode</b> ou <b>.3mf</b> do Prusa, Orca, Bambu ou Cura. O app lê gramas, tempo e cores sozinho e preenche os campos. Sem erro de digitação. Imprime pelo Bambu Handy, que não exporta arquivo? Cole os números da tela dele em <b>Sem arquivo ou com dúvida no arquivo</b>, logo abaixo das gramas.'},
 
@@ -14579,7 +15537,7 @@ var TOUR = [
    t:'O seu lucro',
    d:'<b>Margem</b> é a fatia do preço que sobra para você; <b>markup</b> é o quanto você soma em cima do custo. Não são a mesma coisa — 50% de markup dá só 33% de margem.'},
 
-  {view:'calc', sel:'#strip',
+  {q:1, view:'calc', sel:'#strip',
    t:'O preço aparece aqui',
    d:'Esta faixa acompanha você enquanto digita e mostra a conta inteira: <b>custo</b> da peça + a <b>sua margem</b> (o lucro) = o <b>preço</b>. O preço sugerido é só a soma dos dois. A barra desenha a mesma conta: cinza paga a peça, verde fica no seu bolso. Com mais de uma peça, aparece embaixo o total do pedido.'},
 
@@ -14611,9 +15569,13 @@ var TOUR = [
    t:'Compras e notas',
    d:'<b>Nova</b> não abre uma ficha em branco: abre a sua prateleira. Toque no rolo ou no insumo que chegou e o app preenche descrição, preço, loja e link — você só confere o valor. O rolo comprado enche o estoque sozinho, e o insumo passa a aparecer na calculadora com o preço que você pagou.'},
 
-  {view:'saved', sel:'#v-saved .sumbar',
-   t:'Pedidos e orçamentos',
-   d:'Todo orçamento salvo vira um pedido com status: orçado, aprovado, entregue, pago. Daqui você acompanha o que ainda está em aberto e o que já entrou no caixa.'},
+  {q:1, view:'saved', sel:'#v-saved .sumbar',
+   t:'Pedidos',
+   d:'Todo orçamento salvo aparece aqui. O botão de cada pedido leva para o próximo passo: <b>Cliente aprovou</b>, <b>Começar</b>, <b>Entreguei</b>, <b>Recebi</b>. Tocou errado? <b>Desfazer</b> aparece embaixo.'},
+
+  {q:1, view:'queue', sel:'#queue-body',
+   t:'Fila de produção',
+   d:'Pedido aprovado entra na fila sozinho, em ordem de entrega. Marque quantas peças já saíram e o app diz quanto tempo falta em cada impressora e o que não vai caber no prazo.'},
 
   {view:'dash', sel:'#dash-sum',
    t:'Painel do mês',
@@ -14623,10 +15585,11 @@ var TOUR = [
    t:'Este tutorial fica guardado aqui',
    d:'Sempre que quiser rever, é <b>Ajustes › Aplicativo</b> — ou <b>Rever o tutorial</b>, lá no pé do menu. Nesta mesma tela você troca o tema e instala o app no aparelho.'},
 
-  {view:'calc',
+  {view:'home',
    t:'Pronto para começar',
    d:'O melhor primeiro passo é ir em <b>Cadastros</b> e colocar a sua impressora e o seu filamento. Com esses dois preenchidos, o primeiro preço já sai certo.'}
 ];
+var tourList = TOUR;   /* o passeio em andamento: inteiro ou curto */
 
 var tourI = -1, tourOn = false, tourRaf = 0;
 
@@ -14649,7 +15612,7 @@ function tourTarget(sel){
 }
 function tourPlace(){
   if(!tourOn) return;
-  var st = TOUR[tourI] || {};
+  var st = tourList[tourI] || {};
   var el = tourTarget(st.sel);
   var hole = $('tour-hole'), card = $('tour-card'), block = $('tour-block');
   if(!el){
@@ -14678,8 +15641,8 @@ function tourPlace(){
 }
 function tourGo(i){
   if(i < 0) i = 0;
-  if(i >= TOUR.length){ tourEnd(); return; }
-  var st = TOUR[i];
+  if(i >= tourList.length){ tourEnd(); return; }
+  var st = tourList[i];
   tourI = i;
   if(st.cad) cadTab = st.cad;
   if(st.set) setTab = st.set;
@@ -14693,11 +15656,11 @@ function tourGo(i){
 
   $('tour-title').textContent = st.t;
   $('tour-text').innerHTML = st.d;
-  $('tour-count').textContent = 'Passo ' + (i + 1) + ' de ' + TOUR.length;
+  $('tour-count').textContent = 'Passo ' + (i + 1) + ' de ' + tourList.length;
   $('tour-prev').hidden = (i === 0);
-  $('tour-next').textContent = (i === 0) ? 'Começar' : (i === TOUR.length - 1 ? 'Concluir' : 'Próximo');
+  $('tour-next').textContent = (i === 0) ? 'Começar' : (i === tourList.length - 1 ? 'Concluir' : 'Próximo');
   $('tour-x').textContent = (i === 0) ? 'Pular' : 'Sair do tutorial';
-  $('tour-dots').innerHTML = TOUR.map(function(_, k){
+  $('tour-dots').innerHTML = tourList.map(function(_, k){
     return '<i class="' + (k === i ? 'on' : (k < i ? 'done' : '')) + '"></i>';
   }).join('');
 
@@ -14717,9 +15680,10 @@ function tourGo(i){
   if(tourRaf) cancelAnimationFrame(tourRaf);
   tourRaf = requestAnimationFrame(function(){ tourRaf = requestAnimationFrame(tourPlace); });
 }
-function tourStart(){
+function tourStart(short){
   if(tourOn) return;
   tourOn = true;
+  tourList = short === true ? TOUR.filter(function(x){ return x.q; }) : TOUR;
   hideTip();
   $('tour').hidden = false;
   tourGo(0);
@@ -14734,6 +15698,8 @@ function tourEnd(){
   $('tour').hidden = true;
   $('tour-hole').hidden = true;
   if(tourRaf){ cancelAnimationFrame(tourRaf); tourRaf = 0; }
+  /* acabou o passeio: a pessoa cai onde o trabalho começa */
+  go('home');
 }
 function bindTour(){
   $('tour-next').addEventListener('click', function(){ tourGo(tourI + 1); });
@@ -14744,7 +15710,7 @@ function bindTour(){
   var stop = function(e){ e.preventDefault(); };
   $('tour-block').addEventListener('wheel', stop, {passive:false});
   $('tour-block').addEventListener('touchmove', stop, {passive:false});
-  $('btn-tour').addEventListener('click', function(){ go('calc'); tourStart(); });
+  $('btn-tour').addEventListener('click', function(){ tourStart(); });
   document.addEventListener('keydown', function(e){
     if(!tourOn) return;
     if(e.key === 'Escape'){ e.preventDefault(); tourEnd(); }
@@ -14756,7 +15722,7 @@ function bindTour(){
      redesenhá-lo ou ele descola do elemento que está explicando */
   window.addEventListener('scroll', function(){ if(tourOn) tourPlace(); }, {passive:true});
   /* o passeio começa sozinho só na primeira vez, e depois da tela montada */
-  if(!tourSeen()) setTimeout(function(){ if(!tourOn) tourStart(); }, 700);
+  if(!tourSeen()) setTimeout(function(){ if(!tourOn) tourStart(true); }, 700);
 }
 
 /* ============ boot ============ */
@@ -14837,6 +15803,7 @@ if('serviceWorker' in navigator && window.isSecureContext){
 })();
 
 buildNav();
+bindHistory();
 placeStrip();
 bindHelp();
 bindGoLinks();
@@ -14854,6 +15821,7 @@ bindClients();
 bindBuys();
 bindSaved();
 bindDash();
+bindQueue();
 bindSettings();
 bindInstall();
 bindTheme();
@@ -14863,7 +15831,7 @@ bindPalette();
 bindTour();
 refreshShadow();
 boot(false);
-go('calc');
+go('home');
 startSync();
 /* fora do caminho crítico: só depois que a tela está de pé e a nuvem respondeu */
 setTimeout(function(){ photoGC(); }, 8000);
