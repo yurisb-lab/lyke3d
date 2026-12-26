@@ -102,7 +102,7 @@ existir.
 
 A regra de `pub/{code}/orders` é a única do projeto que deixa **criar** um
 documento sem conta — é ela que faz o carrinho do cliente chegar em **Negócio ›
-Pedidos do catálogo**. Ela é estreita de propósito: só criar (nunca ler, mudar
+Pedidos online**. Ela é estreita de propósito: só criar (nunca ler, mudar
 ou apagar), só os campos do pedido, nome obrigatório e no máximo 100 itens.
 Quem tem o link manda o pedido dele; ninguém enxerga o pedido de ninguém.
 
@@ -166,7 +166,7 @@ Em **Negócio › Link público** você escolhe produtos do catálogo — ou mar
 `https://yurisb-lab.github.io/calc3d/p.html?v=k7m2pq9xrb`. Quem abrir busca,
 filtra por categoria, vê as fotos, os vídeos, a descrição e o preço, monta o
 carrinho e envia o pedido com o nome, o WhatsApp e o e-mail dele. O pedido
-chega no seu WhatsApp e também em **Negócio › Pedidos do catálogo**, onde vira
+chega no seu WhatsApp e também em **Negócio › Pedidos online**, onde vira
 orçamento com um toque.
 
 - O catálogo é a página `p.html`, que fica ao lado do app. Ela não pede login,
@@ -179,6 +179,27 @@ orçamento com um toque.
   novo num link de **catálogo inteiro**? Toque em **Atualizar link**: a página
   não acompanha o catálogo sozinha, para você não publicar sem querer um preço
   que ainda estava sendo mexido.
+
+### A loja
+
+A loja é a página `loja.html`, que fica ao lado do app: se o app abre em
+`https://SEU-ENDERECO/`, ela abre em `https://SEU-ENDERECO/loja.html`. Você
+monta e publica em **Loja**, no menu.
+
+- **Não precisa mexer nas regras.** Ela usa as mesmas do link público: fica no
+  documento `pub/loja`, com as fotos em `pub/loja/photos` e os pedidos em
+  `pub/loja/orders`.
+- Os produtos vêm do catálogo. Custo, margem, gramas, tempo e observações não
+  são publicados.
+- A **chave Pix** só é mostrada na tela do pedido concluído, mas vai junto com
+  os dados da loja, então alguém com conhecimento técnico consegue achá-la. Se não quiser
+  mostrar CPF ou telefone, use uma chave aleatória.
+- Os códigos dos cupons vão embaralhados (SHA-256). Um código curto e óbvio
+  ainda pode ser adivinhado.
+- O valor do pedido é calculado no aparelho do cliente. O app compara com os
+  seus preços e avisa em **Pedidos online** quando algo não bate.
+- **Fechar a loja** apaga a loja publicada e as fotos dela. A montagem continua
+  guardada, e os pedidos também.
 
 ### Sair da nuvem
 No mesmo painel, **"Usar só neste aparelho, sem nuvem"**. Nada é apagado, e o
@@ -204,6 +225,7 @@ orgs/empresa/
   jobs/{id}              orçamentos salvos
   photos/{id}            fotos: miniatura + imagem, em JPEG comprimido
   links/{id}             links públicos (quais produtos, título, WhatsApp)
+  shop/loja              a loja: visual, entrega, pagamento, cupons, textos
 
 pub/{codigo}             o catálogo publicado, aberto para qualquer pessoa
   photos/{id}            cópia pública só das fotos dos produtos publicados

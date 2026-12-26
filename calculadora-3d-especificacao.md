@@ -1750,3 +1750,58 @@ que fica com você passou a se chamar **Sua margem**. No prejuízo, continua
   sem gravar.
 - **Segundos não contam como mudança.** Tempo importado com segundos fazia a
   ficha acusar "há mudanças" sem ninguém ter mexido.
+
+# Adendo — Loja
+
+## 74. A loja virtual
+
+`loja.html` é uma loja com endereço fixo, no espírito das plataformas prontas:
+página inicial com banners, categorias, destaques, ofertas e novidades; página
+de produto com opções e cálculo de entrega por CEP; carrinho; cupom; e uma
+página só para finalizar, com Pix (QR Code e copia e cola com o valor certo).
+
+**A loja não tem cadastro de produto.** Entra nela todo produto do catálogo com
+nome e preço. O que é só de venda fica em `p.shop`, na ficha do produto, bloco
+**Na loja**: `off`, `feat` (destaque), `mode` (`promo` ou `ask`, sob consulta),
+`promo`, `avail` (`ready` ou `out`), `days` e `opts` (até 3, mesmo preço).
+
+## 75. No app
+
+O menu ganhou o grupo **Loja**: Minha loja, Visual da loja, Produtos na loja,
+Ideias e Instagram, Entrega, Pagamento e cupons, Contato e textos. Tudo fica num documento,
+`S.shop[0]` (`orgs/empresa/shop/loja`), criado só na primeira edição.
+
+- **Prévia**: `loja.html?previa=1` lê `localStorage['calc3d-loja-previa']` e as
+  fotos do aparelho. Não envia pedido.
+- **Publicar** grava `pub/loja` e só as fotos que ainda não subiram.
+- **Atualizar sozinha**: seis segundos depois de uma edição neste aparelho, fora
+  da ficha do produto e com a nuvem toda recebida. `pubHash` diz se mudou algo.
+
+## 76. O pedido
+
+Vai para `pub/loja/orders`. Entrega, desconto e pagamento são linhas de `items`
+com `kind` (`entrega`, `desconto`, `pagamento`), então cabem nas regras já
+publicadas. *Pedidos do catálogo* virou **Pedidos online** e reúne loja e links.
+`inbCheck` refaz a conta com os preços do app e avisa quando o pedido não bate.
+*Levar para o orçamento* leva também frete, desconto, opções e endereço.
+
+## 77. Dois jeitos de mostrar e a página Ideias
+
+- **Cardápio** (`lay:'menu'`, o padrão): a loja inteira numa página, com capa,
+  logo, cálculo de entrega, busca que filtra na hora, barra de categorias que
+  acompanha a rolagem e o produto em linha. No computador o carrinho fica ao
+  lado. **Vitrine** (`lay:'vitrine'`): fotos grandes, uma página por categoria.
+- No celular há um menu embaixo: Início, Ideias, Ofertas, Pedidos e WhatsApp.
+  **Pedidos** mostra os 12 últimos feitos naquele aparelho.
+- **Ideias**: *Em alta* sai dos pedidos aprovados dos últimos 90 dias
+  (`shopHot`; vai só a ordem, sem quantidades), sugestões montadas em **Loja ›
+  Ideias e Instagram** (`tips`), *Presentes até R$ 50* e *Para levar logo*
+  automáticos, e postagens do Instagram (`posts`) no quadro oficial `/embed/`.
+- O código e a **chave Pix** só são mostrados na tela do pedido concluído, com o
+  total fechado.
+
+## 78. Limites
+
+Cartão não é cobrado na loja (você manda o link), o Pix não é confirmado sozinho
+e o frete é o valor cadastrado, sem consulta aos Correios. As postagens do Instagram são links colados à mão:
+buscar as últimas sozinho exige um servidor com autorização do Instagram.

@@ -10,8 +10,8 @@
    o Firebase (que usa fetch de longa duração e streaming) precisam ir direto
    para a rede, sem interferência. */
 
-var VERSION = 'calc3d-v12';
-var SHELL = ['./', './index.html', './p.html', './manifest.webmanifest',
+var VERSION = 'calc3d-v13';
+var SHELL = ['./', './index.html', './p.html', './loja.html', './manifest.webmanifest',
              './icone-192.png', './icone-512.png', './icone-512-mask.png', './icone-180.png',
              './lyke-marca.png', './lyke-logo.png'];
 
@@ -62,6 +62,7 @@ self.addEventListener('fetch', function(e){
           return caches.match(req, {ignoreSearch:true}).then(function(hit){
             if(hit) return hit;
             if(/p\.html$/.test(url.pathname)) return caches.match('./p.html');
+            if(/loja\.html$/.test(url.pathname)) return caches.match('./loja.html');
             return caches.match('./index.html') || caches.match('./');
           });
         })

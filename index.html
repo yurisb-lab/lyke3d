@@ -1926,6 +1926,76 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 }
 .urlbox .cp:hover{border-color:var(--line2);color:var(--ink)}
 
+/* ---------- loja ----------
+   Seis telas curtas no menu, cada uma com uma pergunta só. A do visual ganha,
+   no computador, a própria loja aberta ao lado, acompanhando cada tecla. */
+.shst{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.shst .t{flex:1;min-width:180px;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.shst .t span{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--ink2);margin-top:2px}
+.shck{width:100%;display:flex;align-items:center;gap:13px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;font:inherit;color:inherit;cursor:pointer}
+.shck:first-child{padding-top:0}
+.shck:last-child{border-bottom:0;padding-bottom:0}
+.shck .o{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:flex;align-items:center;justify-content:center}
+.shck .o svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.shck.ok .o{background:var(--teal);border-color:var(--teal)}
+.shck.ok .o svg{opacity:1}
+[data-theme="dark"] .shck.ok .o svg{stroke:#08110f}
+.shck .m{flex:1;min-width:0;font-weight:600;font-size:14.5px}
+.shck .m span{display:block;font-weight:400;font-size:13px;color:var(--ink2);line-height:1.5}
+.shck .g{flex:none;color:var(--ink3);font-size:20px;line-height:1}
+.shck:hover .m{color:var(--hot)}
+.shck:hover .m span{color:var(--ink2)}
+.swat{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.swat button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);cursor:pointer;padding:0}
+.swat button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
+.swat input[type="color"]{width:64px;min-height:44px;height:44px}
+.shbox{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.shbox:first-child{border-top:0;padding-top:0;margin-top:0}
+.shbox .hd{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-weight:600;font-size:14.5px}
+.shbox .hd span{flex:1;min-width:0}
+.shbox .hd button{flex:none;min-width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-xs);cursor:pointer;color:var(--ink2);font:inherit;font-size:13px;padding:0 10px}
+.shbox .hd button:hover{border-color:var(--line2);color:var(--ink)}
+.shbox .hd button:disabled{opacity:.35;pointer-events:none}
+.shimg{position:relative;width:100%;border:1px dashed var(--line2);border-radius:var(--r-sm);background:var(--surface2);overflow:hidden;cursor:pointer;padding:0;display:block;font:inherit;color:var(--ink2);min-height:120px;margin-bottom:12px}
+.shimg.has{border-style:solid}
+.shimg img{width:100%;aspect-ratio:16/7;object-fit:cover;display:block}
+.shimg.logo{width:150px;min-height:104px;background:#fff;color:#4B5563}
+.shimg.logo img{aspect-ratio:auto;max-height:110px;object-fit:contain;padding:8px}
+.shrow{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.shrow:last-child{border-bottom:0}
+.shrow .th{position:relative;flex:none;width:48px;height:48px;border-radius:var(--r-xs);overflow:hidden;background:var(--surface3)}
+.shrow .th img{width:100%;height:100%;object-fit:cover;display:block}
+.shrow .th .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.shrow .th svg{width:22px;height:22px;stroke:var(--ink3);fill:none;stroke-width:1.5;stroke-linejoin:round}
+.shrow .mid{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.shrow .mid b{display:block;font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shrow .mid:hover b{color:var(--hot)}
+.shrow .mid span{display:block;font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shrow .mid span.warn{color:var(--warn-ink)}
+.shrow .star{flex:none;width:44px;height:44px;border:0;background:none;cursor:pointer;border-radius:var(--r-xs);padding:0}
+.shrow .star svg{width:23px;height:23px;stroke:var(--ink3);fill:none;stroke-width:1.7;stroke-linejoin:round;vertical-align:middle}
+.shrow .star[aria-pressed="true"] svg{fill:var(--amber);stroke:var(--amber)}
+.shrow .star:hover{background:var(--surface2)}
+.sw{flex:none;position:relative;width:50px;height:44px;border:0;background:none;cursor:pointer;padding:0}
+.sw::before{content:"";position:absolute;left:1px;right:1px;top:8px;height:28px;border-radius:14px;background:var(--ink3);transition:background .15s}
+.sw::after{content:"";position:absolute;left:4px;top:11px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw[aria-checked="true"]::before{background:var(--teal)}
+.sw[aria-checked="true"]::after{transform:translateX(20px)}
+.swrow{display:flex;align-items:center;gap:14px}
+.swrow .tx{flex:1;font-size:14.5px;font-weight:600}
+.swrow .tx span{display:block;font-weight:400;font-size:13px;color:var(--ink2);line-height:1.5}
+#shop-tips .chips button{min-height:44px}
+#shop-tips .chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-theme="dark"] #shop-tips .chips button[aria-pressed="true"]{color:#08110f}
+#shop-frame{display:none}
+@media (min-width:1240px){
+  main.single.shoplook{max-width:1180px}
+  main.shoplook #shop-look{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:28px;align-items:start}
+  main.shoplook #shop-look[hidden]{display:none}
+  main.shoplook #shop-frame{display:block;position:sticky;top:calc(var(--topbar-h) + 24px)}
+  #shop-frame iframe{width:100%;height:min(760px,calc(100vh - 150px));border:1px solid var(--line2);border-radius:26px;background:#fff;box-shadow:var(--sh-3);display:block}
+}
+
 /* escolher os produtos do link */
 .pick{max-height:none}
 .pick .prow{
@@ -2893,10 +2963,10 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 
       <!-- ---- 5. o que o cliente enxerga ---- -->
       <h2 class="section">Página do cliente<button type="button" class="help" data-h="paracliente" aria-label="O que é isso?">?</button></h2>
-      <p class="suphint">Só o que está neste bloco, mais as fotos e o seu preço, sai no link público. Custo, margem, gramas e tempo nunca saem daqui.</p>
+      <p class="suphint">Só o que está neste bloco, mais as fotos e o seu preço, sai na loja e no link público. Custo, margem, gramas e tempo nunca saem daqui.</p>
       <div class="card">
         <div class="field">
-          <label for="pd-pubdesc">Descrição do produto <span class="hint">— aparece no link público</span></label>
+          <label for="pd-pubdesc">Descrição do produto <span class="hint">— aparece na loja e no link público</span></label>
           <textarea id="pd-pubdesc" placeholder="Ex.: Vaso hexagonal de 18 cm, impresso em PLA. Escolha a cor na hora do pedido."></textarea>
           <p class="note" id="pd-pubfrom" style="margin:8px 0 0" hidden>Você já escreveu algo nas observações. <button type="button" class="golink" id="btn-pd-pubfrom">Usar aquele texto aqui</button> — depois é só ajustar.</p>
         </div>
@@ -2910,6 +2980,22 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
         </div>
         <div class="btnrow" style="margin-top:14px">
           <button type="button" class="btn" id="btn-pd-share">Gerar link público deste produto</button>
+        </div>
+      </div>
+
+      <!-- ---- 5b. como ele se vende na loja ---- -->
+      <h2 class="section">Na loja</h2>
+      <p class="suphint">Nome, fotos, descrição e categoria já vão daqui para a <button type="button" class="golink" data-go="shop">sua loja</button>. Este bloco é só o que muda na hora de vender por lá.</p>
+      <div class="card">
+        <div class="swrow"><span class="tx">Vender na loja<span id="pd-shwhy"></span></span><button type="button" class="sw" role="switch" id="pd-shon" aria-label="Vender na loja"></button></div>
+        <div id="pd-shbox" style="margin-top:16px">
+          <div class="swrow" style="margin-bottom:16px"><span class="tx">Destaque na página inicial</span><button type="button" class="sw" role="switch" id="pd-shfeat" aria-label="Destaque na página inicial"></button></div>
+          <div class="field"><label>Preço na loja</label><div class="seg" id="seg-pd-shmode"><button type="button" data-v="">Meu preço</button><button type="button" data-v="promo">Promoção</button><button type="button" data-v="ask">Sob consulta</button></div></div>
+          <div class="field" id="pd-shpromow" hidden><label for="pd-shpromo">Preço promocional <span class="hint">R$</span></label><input id="pd-shpromo" type="text" inputmode="decimal" placeholder="0,00"><div id="pd-shpromsg" class="note" style="margin-top:8px"></div></div>
+          <div class="field"><label>Disponibilidade</label><div class="seg" id="seg-pd-shav"><button type="button" data-v="">Sob encomenda</button><button type="button" data-v="ready">Pronta entrega</button><button type="button" data-v="out">Esgotado</button></div></div>
+          <div class="field" id="pd-shdaysw"><label for="pd-shdays">Prazo de produção <span class="hint">dias úteis</span></label><input id="pd-shdays" type="text" inputmode="numeric"></div>
+          <div class="field"><label>O que o cliente escolhe <span class="hint">— cor, tamanho, acabamento. Todas pelo mesmo preço</span></label><div id="pd-shopts"></div>
+            <button type="button" class="btn" id="btn-pd-shopt">+ Adicionar opção</button></div>
         </div>
       </div>
 
@@ -2969,7 +3055,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
     <section class="view" id="v-share" hidden>
       <div id="shr-list-wrap">
         <h2 class="section ptitle">Link público</h2>
-        <p class="viewintro">Um endereço para mandar no WhatsApp ou colar na bio, com os produtos que você escolher — ou com o <b>catálogo inteiro</b>, separado por categoria. Quem abrir busca, filtra, vê fotos, vídeos, descrição e preço, monta o carrinho e devolve o pedido com o nome, o WhatsApp e o e-mail dele. O que chegar aparece em <button type="button" class="golink" data-go="inbox">Pedidos do catálogo</button>.</p>
+        <p class="viewintro">Um endereço para mandar no WhatsApp ou colar na bio, com os produtos que você escolher — ou com o <b>catálogo inteiro</b>, separado por categoria. Quem abrir busca, filtra, vê fotos, vídeos, descrição e preço, monta o carrinho e devolve o pedido com o nome, o WhatsApp e o e-mail dele. O que chegar aparece em <button type="button" class="golink" data-go="inbox">Pedidos online</button>.</p>
         <div class="toolbar">
           <input id="shr-search" type="search" placeholder="Buscar link pelo nome...">
           <button type="button" class="btn primary" id="btn-add-link">+ Novo link</button>
@@ -3049,6 +3135,153 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
       </div>
     </section>
 
+    <!-- ============ LOJA ============
+         A loja de verdade: endereço fixo, página inicial, produto, carrinho,
+         entrega, cupom e Pix. Ela não tem cadastro próprio — os produtos vêm
+         do catálogo, com o nome, as fotos, o preço e a descrição que já estão
+         lá. Aqui só se decide como ela se apresenta e como ela vende. -->
+    <section class="view" id="v-shop" hidden>
+      <div id="shop-msg" role="status"></div>
+
+      <!-- minha loja -->
+      <div id="shop-home">
+        <h2 class="section ptitle">Minha loja</h2>
+        <p class="viewintro">A sua loja na internet, alimentada pelos seus <button type="button" class="golink" data-go="products">produtos</button>. O cliente escolhe, calcula a entrega, usa cupom, paga com Pix e o pedido chega no WhatsApp e em <button type="button" class="golink" data-go="inbox">Pedidos online</button>.</p>
+        <div class="card" id="shop-state"></div>
+        <div class="card">
+          <div class="swrow"><span class="tx">Atualizar a loja sozinha<span>Mudou o preço, a foto ou o texto de um produto? A loja publicada acompanha assim que você sai da ficha.</span></span>
+            <button type="button" class="sw" role="switch" id="shop-auto" aria-label="Atualizar a loja sozinha"></button></div>
+        </div>
+        <div class="card" id="shop-wait" hidden></div>
+        <h2 class="section" id="shop-ckt"></h2>
+        <div class="card" id="shop-check"></div>
+      </div>
+
+      <!-- visual -->
+      <div id="shop-look" hidden>
+        <div>
+          <h2 class="section ptitle">Visual da loja</h2>
+          <p class="viewintro">O que a pessoa vê ao entrar.</p>
+          <div class="btnrow" id="shop-prevrow" style="margin:0 0 14px"><button type="button" class="btn" data-shprev>Abrir a prévia</button></div>
+          <h2 class="section">Jeito de mostrar os produtos</h2>
+          <div class="card">
+            <div class="seg" data-shseg="lay"><button type="button" data-v="menu">Cardápio</button><button type="button" data-v="vitrine">Vitrine</button></div>
+            <p class="note" style="margin:10px 0 0"><b>Cardápio</b>: a loja inteira numa página, categoria por categoria, com a descrição ao lado da foto. <b>Vitrine</b>: fotos grandes e cada categoria na sua página.</p>
+          </div>
+          <h2 class="section">Marca</h2>
+          <div class="card">
+            <div class="row"><div class="field"><label for="sh-name">Nome da loja</label><input id="sh-name" data-sh="name" type="text" maxlength="60" placeholder="L.Y.K.E 3D"></div></div>
+            <div class="field"><label>Logo</label><div id="shop-logo"></div></div>
+            <div class="field"><label for="sh-color">Cor dos botões e detalhes</label>
+              <div class="swat" id="shop-swat"></div></div>
+          </div>
+          <h2 class="section">Abertura</h2>
+          <div class="card">
+            <div class="field"><label for="sh-slogan">Frase principal <span class="hint">— aparece grande quando não há banner</span></label><input id="sh-slogan" data-sh="slogan" type="text" maxlength="70" placeholder="Colecionáveis, design e personalizados"></div>
+            <div class="field"><label for="sh-notice">Aviso no alto da página <span class="hint">— opcional</span></label><input id="sh-notice" data-sh="notice" type="text" maxlength="110" placeholder="Ex.: encomendas de Natal até 10 de dezembro"></div>
+          </div>
+          <h2 class="section">Banners</h2>
+          <p class="suphint">Até 5 imagens que se alternam no topo. Deixe o assunto no meio da foto: as bordas podem ser cortadas conforme a tela.</p>
+          <div class="card">
+            <div id="shop-banners"></div>
+            <button type="button" class="btn" id="btn-shop-ban">+ Adicionar banner</button>
+            <input type="file" id="shop-file" accept="image/*" hidden>
+          </div>
+        </div>
+        <div id="shop-frame"><p class="note" style="margin:0 0 8px">Prévia, do jeito que aparece no celular</p></div>
+      </div>
+
+      <!-- produtos -->
+      <div id="shop-items" hidden>
+        <h2 class="section ptitle">Produtos na loja</h2>
+        <p class="viewintro">Todo produto com nome e preço entra na loja sozinho. Desligue os que não quer vender e marque com a estrela os destaques da página inicial. Toque no nome para mexer em promoção, cores, tamanhos e prazo.</p>
+        <div class="toolbar"><input id="shop-find" type="search" placeholder="Buscar produto..."></div>
+        <div id="shop-count"></div>
+        <div class="card" id="shop-list"></div>
+      </div>
+
+      <!-- ideias -->
+      <div id="shop-ideas" hidden>
+        <h2 class="section ptitle">Ideias e Instagram</h2>
+        <p class="viewintro">A página <b>Ideias</b> da loja, para quem entrou sem saber o que quer.</p>
+        <h2 class="section">Em alta</h2>
+        <div class="card">
+          <div class="swrow"><span class="tx">Mostrar o que está em alta<span>As peças que mais saíram nos seus pedidos dos últimos 90 dias. O cliente vê a ordem, nunca a quantidade.</span></span><button type="button" class="sw" role="switch" data-shsw="hot" aria-label="Mostrar o que está em alta"></button></div>
+          <div id="shop-hot" data-shif="hot"></div>
+        </div>
+        <h2 class="section">Sugestões de compra</h2>
+        <p class="suphint">Junte peças por ocasião: presente de aniversário, mesa de trabalho, para quem ama plantas. <b>Presentes até R$ 50</b> e <b>Para levar logo</b> a loja monta sozinha quando houver peças assim.</p>
+        <div class="card"><div id="shop-tips"></div><button type="button" class="btn" id="btn-shop-tip">+ Criar sugestão</button></div>
+        <h2 class="section">Instagram</h2>
+        <div class="card">
+          <div class="field"><label for="sh-insta2">Seu perfil</label><input id="sh-insta2" data-sh="insta" type="text" placeholder="@sualoja"></div>
+          <div class="field"><label for="sh-posts">Postagens para mostrar <span class="hint">— até 6, um link por linha</span></label><textarea id="sh-posts" data-sh="posts" placeholder="https://www.instagram.com/p/..."></textarea><div id="shop-postmsg"></div></div>
+          <p class="note" style="margin:0">No Instagram, abra a postagem, toque em compartilhar e em <b>Copiar link</b>. O perfil precisa ser público. O Instagram não deixa uma página comum buscar as últimas sozinha, então troque os links quando quiser renovar.</p>
+        </div>
+      </div>
+
+      <!-- entrega -->
+      <div id="shop-ship" hidden>
+        <h2 class="section ptitle">Entrega</h2>
+        <p class="viewintro">As formas de entrega que o cliente escolhe. Ele digita o CEP e vê só as que atendem a região dele.</p>
+        <div class="card"><div class="field"><label for="sh-days">Prazo para produzir uma encomenda <span class="hint">dias úteis</span></label><input id="sh-days" data-sh="prodDays" type="text" inputmode="numeric" placeholder="Ex.: 5"></div>
+          <p class="note" style="margin:8px 0 0">Vale para todos os produtos. Quem demora mais ou menos tem o próprio prazo na ficha.</p></div>
+        <h2 class="section">Formas de entrega</h2>
+        <div class="card"><div id="shop-ships"></div>
+          <div class="chips" id="shop-shipadd" style="margin-top:14px">
+            <button type="button" data-add="pickup">+ Retirada</button><button type="button" data-add="city">+ Entrega na cidade</button><button type="button" data-add="mail">+ Correios</button><button type="button" data-add="">+ Outra</button></div></div>
+        <p class="gohint">O app não consulta a tabela dos Correios: o valor é o que você escrever. Deixe o preço vazio para mostrar <b>a combinar</b>.</p>
+      </div>
+
+      <!-- pagamento e cupons -->
+      <div id="shop-pay" hidden>
+        <h2 class="section ptitle">Pagamento e cupons</h2>
+        <p class="viewintro">Como o cliente paga. O Pix sai com o valor certo e cai direto na sua conta, sem intermediário.</p>
+        <h2 class="section">Pix<button type="button" class="help" data-h="lojapix" aria-label="O que é isso?">?</button></h2>
+        <div class="card">
+          <div class="swrow"><span class="tx">Receber por Pix<span>O QR Code e o copia e cola aparecem quando o pedido é concluído.</span></span><button type="button" class="sw" role="switch" data-shsw="pay.pix" aria-label="Receber por Pix"></button></div>
+          <div data-shif="pay.pix" style="margin-top:16px">
+            <div class="field"><label>Tipo da chave</label><div class="seg" data-shseg="pay.pixType"><button type="button" data-v="cpf">CPF/CNPJ</button><button type="button" data-v="fone">Celular</button><button type="button" data-v="mail">E-mail</button><button type="button" data-v="rand">Aleatória</button></div></div>
+            <div class="field"><label for="sh-pixkey">Chave Pix</label><input id="sh-pixkey" data-sh="pay.pixKey" type="text" autocomplete="off" maxlength="77"><div id="shop-pixmsg"></div></div>
+            <div class="row"><div class="field"><label for="sh-pixname">Nome de quem recebe</label><input id="sh-pixname" data-sh="pay.pixName" type="text" maxlength="25" placeholder="Como está no banco"></div><div class="field"><label for="sh-pixcity">Cidade</label><input id="sh-pixcity" data-sh="pay.pixCity" type="text" maxlength="15" placeholder="Curitiba"></div></div>
+            <div class="field"><label for="sh-pixoff">Desconto para quem paga no Pix <span class="hint">% — opcional</span></label><input id="sh-pixoff" data-sh="pay.off" type="text" inputmode="decimal" placeholder="Ex.: 5"></div>
+          </div>
+        </div>
+        <h2 class="section">Outras formas</h2>
+        <div class="card">
+          <div class="swrow"><span class="tx">Cartão de crédito<span>O pedido chega marcado como cartão e você manda o seu link de pagamento.</span></span><button type="button" class="sw" role="switch" data-shsw="pay.card" aria-label="Aceitar cartão"></button></div>
+          <div class="row" data-shif="pay.card" style="margin-top:14px"><div class="field"><label for="sh-inst">Parcelas sem juros <span class="hint">até</span></label><input id="sh-inst" data-sh="pay.inst" type="text" inputmode="numeric" placeholder="Ex.: 3"></div><div class="field"><label for="sh-instmin">Parcela mínima <span class="hint">R$</span></label><input id="sh-instmin" data-sh="pay.instMin" type="text" inputmode="decimal" placeholder="Ex.: 20"></div></div>
+          <div class="swrow" style="margin-top:14px;border-top:1px solid var(--line);padding-top:14px"><span class="tx">Dinheiro<span>Na entrega ou na retirada.</span></span><button type="button" class="sw" role="switch" data-shsw="pay.cash" aria-label="Aceitar dinheiro"></button></div>
+        </div>
+        <h2 class="section">Cupons de desconto</h2>
+        <div class="card"><div id="shop-cups"></div><button type="button" class="btn" id="btn-shop-cup">+ Criar cupom</button></div>
+      </div>
+
+      <!-- dados e textos -->
+      <div id="shop-info" hidden>
+        <h2 class="section ptitle">Contato e textos</h2>
+        <p class="viewintro">Como o cliente fala com você e o que aparece no rodapé da loja.</p>
+        <h2 class="section">Contato</h2>
+        <div class="card">
+          <div class="field"><label for="sh-wa">WhatsApp que recebe os pedidos</label><input id="sh-wa" data-sh="wa" type="tel" inputmode="tel" placeholder="(41) 99999-0000"></div>
+          <div class="row"><div class="field"><label for="sh-mail">E-mail</label><input id="sh-mail" data-sh="mail" type="email" inputmode="email" placeholder="opcional"></div><div class="field"><label for="sh-insta">Instagram</label><input id="sh-insta" data-sh="insta" type="text" placeholder="@sualoja"></div></div>
+          <div class="field"><label for="sh-hours">Horário de atendimento</label><input id="sh-hours" data-sh="hours" type="text" maxlength="80" placeholder="Ex.: segunda a sexta, das 9h às 18h"></div>
+        </div>
+        <h2 class="section">Quem vende</h2>
+        <p class="suphint">O Decreto 7.962/2013 pede que a loja virtual mostre o nome, o CPF ou CNPJ e o endereço de quem vende. Aparecem no rodapé.</p>
+        <div class="card">
+          <div class="row"><div class="field"><label for="sh-owner">Nome ou razão social</label><input id="sh-owner" data-sh="owner" type="text" maxlength="90"></div><div class="field"><label for="sh-doc">CPF ou CNPJ</label><input id="sh-doc" data-sh="doc" type="text" maxlength="24"></div></div>
+          <div class="field"><label for="sh-addr">Endereço</label><input id="sh-addr" data-sh="addr" type="text" maxlength="160"></div>
+        </div>
+        <h2 class="section">Textos</h2>
+        <div class="card">
+          <div class="field"><label for="sh-about">Quem somos</label><textarea id="sh-about" data-sh="about" maxlength="3000" placeholder="Quem faz as peças, há quanto tempo, o que gosta de criar."></textarea></div>
+          <div class="field"><label for="sh-policy">Trocas e devoluções</label><textarea id="sh-policy" data-sh="policy" maxlength="4000"></textarea>
+            <p class="note" id="shop-poltip" style="margin:8px 0 0"><button type="button" class="golink" id="btn-shop-pol">Usar um texto pronto</button> e ajustar para o seu jeito.</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ PEDIDOS DO CATÁLOGO ============
          A caixa de entrada do link público. O cliente monta o carrinho na
          página, escreve nome, WhatsApp e e-mail e envia: a mensagem cai no
@@ -3056,8 +3289,8 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
          conta lê. Aqui ele vira orçamento com um toque — e nada é gravado
          como venda antes disso. -->
     <section class="view" id="v-inbox" hidden>
-      <h2 class="section ptitle">Pedidos do catálogo</h2>
-      <p class="viewintro">O que as pessoas montaram no seu <button type="button" class="golink" data-go="share">link público</button> e mandaram: quem é, como falar com ela e o que ela quer. Um toque leva tudo para o orçamento, com o cliente já preenchido.</p>
+      <h2 class="section ptitle">Pedidos online</h2>
+      <p class="viewintro">O que as pessoas montaram na sua <button type="button" class="golink" data-go="shop">loja</button> ou no seu <button type="button" class="golink" data-go="share">link público</button> e mandaram: quem é, como falar com ela e o que ela quer. Um toque leva tudo para o orçamento, com o cliente já preenchido.</p>
       <div class="toolbar">
         <button type="button" class="btn primary" id="btn-inb-load">Buscar pedidos</button>
         <button type="button" class="btn" id="btn-inb-test">Testar o recebimento</button>
@@ -3671,7 +3904,7 @@ var STATUS = {
 };
 var STATUS_ORDER = ['orcado','aprovado','imprimindo','entregue','pago'];
 
-var COLLS = ['printers','filaments','categories','products','buys','jobs','clients','links'];
+var COLLS = ['printers','filaments','categories','products','buys','jobs','clients','links','shop'];
 var DEFAULTS = {
   /* ids fixos: dois aparelhos que semeiam o mesmo padrão geram o MESMO documento
      na nuvem em vez de duas cópias. Igual ao que já era feito nas categorias. */
@@ -3691,6 +3924,8 @@ var DEFAULTS = {
   /* links publicos: cada um e uma vitrine ja publicada (ou em rascunho). Nasce
      vazia — quem so calcula preco nunca precisa gerar link nenhum. */
   links:[],
+  /* a loja é um documento só. Vazia até alguém mexer nela: ver shop() */
+  shop:[],
   /* fixed/fixedHours nascem em 0: quem nunca abriu Ajustes continua com o preço
      de antes, e o rateio só entra depois que o usuário informa os dois números */
   settings:{kwh:0.75,hour:25,waste:8,fail:8,fee:0,fixed:0,fixedHours:0,biz:'',contact:'',valid:7,tiers:'1, 10, 50',margin:50,round:'2, 4, 5, 7, 8, 0'},
@@ -3760,6 +3995,9 @@ function migrate(seed){
     if(typeof l.showPrices !== 'boolean') l.showPrices = true;
     if(!isFinite(num(l.publishedAt))) l.publishedAt = 0;
   });
+
+  if(S.shop.length > 1) S.shop = S.shop.filter(function(x){ return x.id === 'loja'; }).slice(0,1);
+  S.shop.forEach(shopFix);
 
   Object.keys(DEFAULTS.settings).forEach(function(k){ if(S.settings[k]===undefined) S.settings[k] = DEFAULTS.settings[k]; });
 
@@ -3937,6 +4175,7 @@ function photoGC(){
   ['products','buys'].forEach(function(c){
     (S[c]||[]).forEach(function(it){ (it.photos||[]).forEach(function(id){ live[id] = 1; }); });
   });
+  shopOwnPhotos().forEach(function(id){ live[id] = 1; });
   return photoLocalKeys().then(function(keys){
     var dead = (keys ? Array.prototype.slice.call(keys) : []).filter(function(id){
       return !live[id] && !PPEND[id];
@@ -4179,6 +4418,7 @@ var HELP = {
   oquecompra:{t:'O que esta pessoa compra', d:'Os itens de todos os pedidos dela, somados por produto. O histórico abaixo responde QUANDO ela comprou; este bloco responde O QUE ela leva — que é o que decide o próximo produto a oferecer. Desconto e frete do pedido não entram: eles são do pedido inteiro, não de um item.', e:''},
   paracliente:{t:'Para o cliente', d:'Tudo o que está NESTE bloco é o que a pessoa vê quando abre o link público: a descrição escrita para vender e os vídeos da peça girando, imprimindo ou em uso. As fotos e o seu preço de venda vêm dos blocos de cima. O resto da ficha — custo, margem, gramas, tempo, impressora — nunca sai do app.', e:''},
   waped:{t:'WhatsApp que recebe o pedido', d:'Quando o cliente termina de marcar as quantidades, o botão da vitrine abre o WhatsApp com o pedido já escrito. Ponha o número com DDD; o app completa o 55 do Brasil. Deixe em branco e o botão passa a copiar o pedido para a pessoa colar onde quiser.', e:'(41) 99999-0000'},
+  lojapix:{t:'Pix na loja', d:'O app monta o mesmo código Pix que o seu banco geraria, com a sua chave e o valor do pedido. O dinheiro vai direto para a sua conta. Como não há intermediário, a loja não sabe quando o Pix caiu: confira no banco antes de produzir.', e:''},
   linkpub:{t:'Link público', d:'Um endereço na internet com os produtos que você escolher: foto, vídeo, descrição, preço e um marcador de quantidade. Ele fica no ar até você tirar. Não é uma loja — não cobra nem processa pagamento; o pedido chega pelo WhatsApp e a venda continua na conversa, como já é hoje.', e:''},
   margem:{t:'Margem × Markup', d:'Margem é a fatia do PREÇO que sobra pra você. Markup é o quanto você soma EM CIMA do custo. Os dois números são diferentes — 50% de markup dá só 33% de margem.', e:'Custo R$ 29,03\n50% de markup → R$ 43,55\n50% de margem → R$ 58,06'},
   calcnaficha:{t:'Produção e custo', d:'Mande o arquivo fatiado (.gcode ou .3mf) no topo do bloco e o produto é gravado com peso, tempo, cores, placas e quantas peças cabem na mesa, tudo lido do arquivo. Sem arquivo, digite os números: é a mesma conta da calculadora, dentro da ficha do produto. Mude o peso, o tempo, as mesas, a quantidade ou a margem e o custo, o preço sugerido e o lucro aparecem na hora, sem precisar abrir a calculadora e voltar. Enquanto você não tocar em "Gravar no produto", nada fica gravado — o que está na tela é uma simulação, e o botão fica marcado enquanto houver mudança pendente. Se você sair pelo "Salvar" (no topo ou no fim da ficha) com o cálculo pendente, ele é gravado antes de fechar. No "Voltar", o app grava sozinho se o produto ainda não tinha números, e pergunta se já tinha. Os outros números do produto (desperdício, falhas, preparo, acabamento e insumos) continuam vindo do que está salvo; para mexer neles, use "Abrir na calculadora", no fim do bloco.', e:''},
@@ -4300,6 +4540,13 @@ var ICO = {
   app:'<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><line x1="10.4" y1="18.4" x2="13.6" y2="18.4"/>',
   data:'<ellipse cx="12" cy="6" rx="7.6" ry="3"/><path d="M4.4 6v12c0 1.66 3.4 3 7.6 3s7.6-1.34 7.6-3V6"/><path d="M4.4 12c0 1.66 3.4 3 7.6 3s7.6-1.34 7.6-3"/>',
   inbox:'<path d="M3.5 13.2L6 5.2a1.6 1.6 0 011.5-1.1h9a1.6 1.6 0 011.5 1.1l2.5 8"/><path d="M3.5 13.2h4l1.2 2.4h6.6l1.2-2.4h4v4.6a2 2 0 01-2 2H5.5a2 2 0 01-2-2z"/>',
+  shop:'<path d="M4.2 10.4V20h15.6v-9.600"/><path d="M2.800 8.200L5 3.600h14l2.200 4.600a3 3 0 01-6.100.600 3.100 3.100 0 01-6.200 0 3 3 0 01-6.100-.600z"/><path d="M9.600 20v-5.200h4.800V20"/>',
+  shoplook:'<rect x="3.200" y="4" width="17.600" height="16" rx="2.400"/><path d="M3.200 9h17.600"/><path d="M6.600 16.800l3.200-3.600 2.600 2.600 2-2 3 3"/>',
+  shopitems:'<path d="M12 3.400l2.700 5.500 6 .900-4.400 4.200 1 6-5.300-2.800L6.700 20l1-6-4.400-4.200 6-.900z"/>',
+  shopideas:'<path d="M8.600 15.400a6.400 6.400 0 116.800 0c-.700.600-1 1.200-1 2H9.600c0-.800-.300-1.400-1-2z"/><path d="M10 20.600h4"/>',
+  shopship:'<path d="M2.600 6.400h11.200v10H2.600zM13.800 10h4l3.600 3.400v3h-7.600"/><circle cx="7" cy="17.600" r="1.900"/><circle cx="17.400" cy="17.600" r="1.900"/>',
+  shoppay:'<rect x="2.800" y="5.400" width="18.400" height="13.200" rx="2.400"/><path d="M2.800 10h18.400"/><line x1="6.400" y1="14.800" x2="10.400" y2="14.800"/>',
+  shopinfo:'<path d="M20.500 11.800a8.300 8.300 0 01-12.200 7.300L3.500 20.500l1.400-4.700a8.300 8.300 0 1115.600-4z"/>',
   share:'<circle cx="18" cy="5.5" r="2.8"/><circle cx="6" cy="12" r="2.8"/><circle cx="18" cy="18.5" r="2.8"/><line x1="8.4" y1="10.7" x2="15.6" y2="6.8"/><line x1="8.4" y1="13.3" x2="15.6" y2="17.2"/>',
   add:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
   down:'<path d="M12 3.5v11"/><path d="M7.6 10.4L12 14.8l4.4-4.4"/><path d="M4.5 17v3.5h15V17"/>',
@@ -4323,9 +4570,18 @@ var NAV = [
     {id:'dash',      t:'Painel do mês',  s:'como o mês está indo',  kw:'painel dashboard faturamento resumo mes graficos'},
     {id:'products',  t:'Produtos',       s:'seu catálogo',          kw:'catalogo pecas itens produto'},
     {id:'share',     t:'Link público',   s:'catálogo para o cliente', kw:'link publico vitrine compartilhar catalogo online site loja whatsapp pedido divulgar'},
-    {id:'inbox',     t:'Pedidos do catálogo', s:'o que chegou pelo link', kw:'pedidos recebidos caixa entrada carrinho cliente vitrine link site encomenda'},
+    {id:'inbox',     t:'Pedidos online', s:'o que chegou pela loja e pelo link', kw:'pedidos do catalogo recebidos caixa entrada carrinho cliente vitrine link site encomenda'},
     {id:'buys',      t:'Compras',        s:'material que entrou',   kw:'compras gastos material nota entrada despesa'},
     {id:'clients',   t:'Clientes',       s:'sua agenda',            kw:'clientes agenda contatos whatsapp telefone'}
+  ]},
+  {g:'Loja', items:[
+    {id:'shop',      t:'Minha loja',     s:'sua loja na internet',  kw:'loja virtual online site ecommerce nuvemshop publicar endereco vender vitrine'},
+    {id:'shoplook',  t:'Visual da loja', s:'logo, cor e banners',   kw:'layout tema banner carrossel logo cor aparencia personalizar loja'},
+    {id:'shopitems', t:'Produtos na loja', s:'o que está à venda',  kw:'destaque promocao esgotado mostrar esconder loja'},
+    {id:'shopideas', t:'Ideias e Instagram', s:'em alta e sugestões', kw:'instagram postagens posts em alta tendencia mais vendidos sugestao presente guia ideias loja'},
+    {id:'shopship',  t:'Entrega',        s:'frete e retirada',      kw:'frete correios motoboy retirada cep prazo envio gratis loja'},
+    {id:'shoppay',   t:'Pagamento e cupons', s:'Pix, cartão, desconto', kw:'pix qr code chave cartao parcela cupom desconto dinheiro loja'},
+    {id:'shopinfo',  t:'Contato e textos', s:'rodapé da loja',      kw:'whatsapp instagram cnpj quem somos troca devolucao politica loja'}
   ]},
   {g:'Cadastros', items:[
     {id:'printers',  t:'Impressoras',    s:'custo por hora',        kw:'impressora maquina equipamento depreciacao manutencao'},
@@ -4348,6 +4604,13 @@ var ROUTE = {
   products:  {v:'products'},
   share:     {v:'share'},
   inbox:     {v:'inbox'},
+  shop:      {v:'shop', shop:'home'},
+  shoplook:  {v:'shop', shop:'look'},
+  shopitems: {v:'shop', shop:'items'},
+  shopideas: {v:'shop', shop:'ideas'},
+  shopship:  {v:'shop', shop:'ship'},
+  shoppay:   {v:'shop', shop:'pay'},
+  shopinfo:  {v:'shop', shop:'info'},
   buys:      {v:'buys'},
   clients:   {v:'cadastros', cad:'clients'},
   printers:  {v:'cadastros', cad:'printers'},
@@ -4453,6 +4716,7 @@ function go(id, opt){
   if(!r){ id = 'calc'; r = ROUTE.calc; }
   if(r.cad) cadTab = r.cad;
   if(r.set) setTab = r.set;
+  if(r.shop) shopTab = r.shop;
 
   current = id; currentView = r.v;
   each(qsa($('col-a'), '.view'), function(v){ v.hidden = (v.id !== 'v-'+r.v); });
@@ -4472,6 +4736,7 @@ function go(id, opt){
   $('col-b').style.display = showResult ? '' : 'none';
   $('strip').style.display = showResult ? '' : 'none';
   $('main').classList.toggle('single', !showResult);
+  $('main').classList.toggle('shoplook', r.shop === 'look');
 
   closeMenu();
   hideTip();
@@ -4482,6 +4747,7 @@ function go(id, opt){
   if(r.v === 'products'){ renderCatFilter(); renderProducts(); renderCats(); }
   if(r.v === 'share') renderShare();
   if(r.v === 'inbox') openInbox();
+  if(r.v === 'shop'){ shopMsg(''); renderShop(); }
   if(r.v === 'buys'){ renderBuyFilter(); renderBuys(); }
   if(r.v === 'buynew') renderBuyNew();
   if(r.v === 'cadastros'){ showCad(cadTab); renderPrinters(); renderFilaments(); renderCats(); renderClients(); }
@@ -4508,6 +4774,9 @@ var PALACT = [
   {t:'Comprei um rolo',        s:'Negócio › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'filamento reposicao repor estoque bobina chegou'},
   {t:'Comprei insumo',         s:'Negócio › Compras',       ic:'add',   go:'buys',      click:'btn-add-buy',      kw:'embalagem saquinho argola ima etiqueta parafuso chegou'},
   {t:'Novo link público',      s:'Negócio › Link público',  ic:'share', go:'share',     click:'btn-add-link',     kw:'vitrine compartilhar catalogo cliente whatsapp divulgar loja'},
+  {t:'Publicar a loja',         s:'Loja › Minha loja',        ic:'shop',  go:'shop',      kw:'loja online site vender endereco atualizar'},
+  {t:'Trocar o banner da loja', s:'Loja › Visual da loja',    ic:'shop',  go:'shoplook',  kw:'carrossel imagem capa topo'},
+  {t:'Criar cupom de desconto', s:'Loja › Pagamento e cupons', ic:'shop', go:'shoppay',   click:'btn-shop-cup', kw:'codigo promocao desconto cupom'},
   {t:'Salvar este orçamento',  s:'Calculadora',             ic:'saved', go:'calc',      click:'btn-save',         kw:'guardar pedido proposta'},
   {t:'Gerar PDF do orçamento', s:'Calculadora',             ic:'pdf',   go:'calc',      click:'btn-pdf',          kw:'imprimir proposta papel'},
   {t:'Catálogo em PDF',        s:'Negócio › Produtos',      ic:'pdf',   go:'products',  click:'btn-cat-pdf',      kw:'exportar catalogo imprimir fotos precos tabela lista vitrine'},
@@ -8515,6 +8784,7 @@ function renderProductDetail(){
      anotação sua —, mas ninguém precisa redigitar: é um toque. */
   $('pd-pubfrom').hidden = !(String(p.note||'').trim() && !String(p.pubDesc||'').trim());
   renderPdVideos(p);
+  renderPdShop(p);
   if(document.activeElement !== $('pd-stl'))   $('pd-stl').value   = p.stlUrl || '';
   if(document.activeElement !== $('pd-price')) $('pd-price').value = num(p.priceSet) > 0 ? dec(num(p.priceSet),2) : '';
   $('pd-cat').value = p.category || '';
@@ -10317,6 +10587,7 @@ function persistNow(){
   if(persistT){ clearTimeout(persistT); persistT = null; }
   save('calc3d', JSON.stringify(S));
   syncPush();
+  shopAutoSoon();
 }
 function flushPersist(){ if(persistT) persistNow(); }
 function persist(){
@@ -10698,6 +10969,11 @@ function refreshAfterSync(coll){
     if(current === 'productdetail') renderProductSales(collById('products', pdId) || {id:pdId});
   }
   if(coll === 'clients' && current === 'clientdetail') renderClientDetail();
+  /* a loja lê produtos, categorias e ela mesma; quem está digitando num campo
+     dela não perde o cursor */
+  if(currentView === 'shop' && !busyIn('#v-shop')) renderShop();
+  if(!shBoot && !COLLS.some(function(c){ return !SYNC.ready[c]; })){ shBoot = true; shopAutoSoon(); }
+  if(coll === 'shop' && !INB.at && !INB.busy && inbSources().length) setTimeout(function(){ if(!INB.at) inbLoad(true); }, 1200);
   if(current === 'dash') renderDash();
   render();
   updateSyncUI();
@@ -12977,6 +13253,522 @@ function shareThisProduct(p){
   openLink(l.id);
 }
 
+/* ============ loja ============
+   O link público é um catálogo que se manda; a loja é um endereço fixo
+   (loja.html) com página inicial, carrinho, entrega, cupom e Pix.
+
+   Ela não guarda produto nenhum: lê o catálogo na hora de publicar. O que é
+   só dela fica em S.shop[0] (um documento, orgs/empresa/shop/loja) e o que é
+   de um produto na loja fica em p.shop, dentro do próprio produto. */
+var SHOP_CODE = 'loja', SHOP_PREV = 'calc3d-loja-previa';
+var SHOP_COLORS = ['#CF3550','#16233F','#3F7A49','#8B4E2B','#2F5FC4','#D9480F'];
+var shopTab = 'home', shopQuery = '', shopFileTo = null, SHBUSY = false, SHDRAFT = null;
+
+function shopNew(){
+  var c = String(S.settings.contact || '');
+  return {id:'loja', name:'', slogan:'', notice:'', logo:'', color:'#CF3550', lay:'menu', banners:[], auto:true,
+    wa:waPhone(c) ? c : '', mail:'', insta:'', hours:'', owner:'', doc:'', addr:'', about:'', policy:'', prodDays:'',
+    pay:{pix:false, pixType:'cpf', pixKey:'', pixName:'', pixCity:'', off:'', card:false, inst:'', instMin:'', cash:false},
+    ship:[], cups:[], tips:[], posts:'', hot:true, publishedAt:0, since:0, pubPhotos:[], pubHash:'', createdAt:Date.now(), updatedAt:0};
+}
+/* olhar a loja não a cria: enquanto ninguém mexeu ela é só um rascunho na
+   memória. Criá-la na leitura subiria uma loja vazia por cima da que já está
+   na nuvem, se este aparelho ainda não a tivesse recebido. */
+function shop(){ return S.shop[0] || SHDRAFT || (SHDRAFT = shopNew()); }
+function shopTouch(fn){
+  if(!S.shop.length) S.shop.push(shop());
+  var s = S.shop[0]; fn(s); s.updatedAt = Date.now(); SHDRAFT = null;
+  persist(); shopPreviewSoon();
+}
+function shopFix(s){
+  var d = shopNew();
+  Object.keys(d).forEach(function(k){ if(s[k] === undefined || s[k] === null || typeof s[k] !== typeof d[k]) s[k] = d[k]; });
+  Object.keys(d.pay).forEach(function(k){ if(typeof s.pay[k] !== typeof d.pay[k]) s.pay[k] = d.pay[k]; });
+  ['banners','ship','cups','tips','pubPhotos'].forEach(function(k){ if(!Array.isArray(s[k])) s[k] = []; });
+  s.tips.forEach(function(t){ if(t && !Array.isArray(t.prods)) t.prods = []; });
+  ['banners','ship','cups','tips'].forEach(function(k){ s[k] = s[k].filter(function(x){ return x && typeof x === 'object'; }); s[k].forEach(function(x){ if(!x.id) x.id = uid(); }); });
+}
+function shopAt(s, path){ return path.split('.').reduce(function(o,k){ return o == null ? o : o[k]; }, s); }
+function shopSet(s, path, v){ var ks = path.split('.'), l = ks.pop(); ks.reduce(function(o,k){ return o[k]; }, s)[l] = v; }
+function shopSub(kind, id){ return shop()[kind].filter(function(x){ return x.id === id; })[0] || null; }
+function shopLive(){ return num(shop().publishedAt) > 0; }
+function shopUrl(){ return pubBase().replace(/p\.html$/, 'loja.html'); }
+
+/* ---- do catálogo para a prateleira ---- */
+function shopOf(p){
+  var x = p.shop && typeof p.shop === 'object' ? p.shop : {};
+  return {off:!!x.off, feat:!!x.feat, mode:x.mode === 'promo' || x.mode === 'ask' ? x.mode : '', promo:num(x.promo),
+    avail:x.avail === 'ready' || x.avail === 'out' ? x.avail : '', days:x.days || '', opts:Array.isArray(x.opts) ? x.opts : []};
+}
+/* o que este produto vale na loja, e — se ele não entra — por quê */
+function shopView(p){
+  var x = shopOf(p), full = Math.round(productPrice(p)*100)/100, r = {x:x, price:full, was:0, why:''};
+  if(x.mode === 'ask') r.price = 0;
+  else if(x.mode === 'promo' && x.promo > 0 && x.promo < full){ r.price = Math.round(x.promo*100)/100; r.was = full; }
+  if(!String(p.name || '').trim()) r.why = 'falta o nome';
+  else if(x.mode !== 'ask' && !(full > 0)) r.why = 'falta o preço';
+  r.on = !x.off && !r.why;
+  return r;
+}
+function shopProducts(){ return S.products.filter(function(p){ return shopView(p).on; }); }
+function shopOpts(x){
+  return x.opts.map(function(o){
+    var seen = {};
+    return {n:String(o.n || '').trim(), v:String(o.v || '').split(/[,;\n]/).map(function(t){ return t.trim(); }).filter(function(t){ if(!t || seen[t]) return false; seen[t] = 1; return true; })};
+  }).filter(function(o, i, a){ return o.n && o.v.length && a.map(function(z){ return z.n; }).indexOf(o.n) === i; }).slice(0, 3);
+}
+
+/* a chave Pix no formato exato que o banco lê; vazio = não dá para usar */
+function pixKey(t, k){
+  k = String(k || '').trim();
+  if(t === 'cpf'){ k = k.replace(/[^0-9a-z]/gi,'').toUpperCase(); return /^(\d{11}|[A-Z0-9]{12}\d{2})$/.test(k) ? k : ''; }
+  if(t === 'fone'){ k = k.replace(/\D/g,''); if(k.length === 10 || k.length === 11) k = '55' + k; return /^55\d{10,11}$/.test(k) ? '+' + k : ''; }
+  if(t === 'mail'){ k = k.toLowerCase(); return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(k) ? k : ''; }
+  k = k.toLowerCase();
+  return /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(k) ? k : '';
+}
+
+/* O QUE SAI DAQUI. A mesma fronteira do link público: campo que não está
+   escrito nesta função não chega ao cliente. Custo, margem, gramas, tempo e
+   observações não estão. */
+function shopPayload(){
+  var s = shop(), t = function(v){ return String(v || '').trim(); }, used = {};
+  var items = shopProducts().sort(function(a, b){ return byProductName(a, b) || (String(a.id) < String(b.id) ? -1 : 1); }).map(function(p){
+    var v = shopView(p), c = catById(p.category);
+    if(c) used[c.id] = 1;
+    return {id:String(p.id), name:t(p.name), desc:t(p.pubDesc), cat:c ? String(c.name) : '', catId:c ? String(c.id) : '',
+      price:v.price, was:v.was, photos:(p.photos || []).slice(0, PHOTO_MAX).map(String), videos:(p.videos || []).map(safeUrl).filter(Boolean),
+      feat:v.x.feat, avail:v.x.avail || 'order', days:Math.round(num(v.x.days)), opts:shopOpts(v.x), at:num(p.createdAt)};
+  });
+  var key = pixKey(s.pay.pixType, s.pay.pixKey);
+  return {v:1, name:t(s.name) || t(S.settings.biz) || 'L.Y.K.E 3D', slogan:t(s.slogan), notice:t(s.notice), logo:String(s.logo || ''), color:safeColor(s.color, '#CF3550'), lay:s.lay === 'vitrine' ? 'vitrine' : 'menu',
+    banners:s.banners.filter(function(b){ return b.photo; }).slice(0,5).map(function(b){ return {photo:String(b.photo), title:t(b.title), sub:t(b.sub), btn:t(b.btn), to:String(b.to || '')}; }),
+    cats:S.categories.filter(function(c){ return used[c.id]; }).map(function(c){ return {id:String(c.id), name:String(c.name || '')}; }).sort(function(a,b){ return a.name.localeCompare(b.name, 'pt-BR', {sensitivity:'base'}); }),
+    items:items, hot:s.hot ? shopHot().map(function(p){ return String(p.id); }) : [],
+    tips:s.tips.filter(function(x){ return t(x.title); }).map(function(x){ return {title:t(x.title), text:t(x.text), prods:x.prods.map(String).filter(function(id){ return items.some(function(i){ return i.id === id; }); })}; }).filter(function(x){ return x.prods.length || x.text; }),
+    posts:shopPosts(s.posts).filter(function(p){ return p.ok; }).map(function(p){ return p.u; }).slice(0,6),
+    prodDays:Math.round(num(s.prodDays)),
+    ship:s.ship.filter(function(x){ return t(x.name); }).map(function(x){ return {id:String(x.id), name:t(x.name), kind:x.kind === 'pickup' ? 'pickup' : 'send', price:num(x.price), ask:x.kind !== 'pickup' && t(x.price) === '', days:t(x.days), freeOver:num(x.freeOver), ceps:t(x.ceps), note:t(x.note)}; }),
+    pay:{pix:!!(s.pay.pix && key), pixKey:s.pay.pix ? key : '', pixName:t(s.pay.pixName), pixCity:t(s.pay.pixCity), off:num(s.pay.off), card:!!s.pay.card, inst:Math.round(num(s.pay.inst)), instMin:num(s.pay.instMin), cash:!!s.pay.cash},
+    cups:s.cups.filter(function(c){ return c.on !== false && shopCode(c.code) && (c.type === 'ship' || num(c.v) > 0); }).map(function(c){ return {code:shopCode(c.code), type:c.type === 'brl' || c.type === 'ship' ? c.type : 'pct', v:num(c.v), min:num(c.min), until:String(c.until || '')}; }),
+    wa:waPhone(s.wa) ? t(s.wa) : '', mail:t(s.mail), insta:t(s.insta), hours:t(s.hours), owner:t(s.owner), doc:t(s.doc), addr:t(s.addr), about:t(s.about), policy:t(s.policy)};
+}
+/* O QUE ESTÁ EM ALTA: sai dos pedidos aprovados dos últimos 90 dias, contando
+   unidades. A loja recebe só a ordem das peças, nunca a quantidade vendida. */
+function shopHot(){
+  var by = {}, since = Date.now() - 90*864e5;
+  S.jobs.forEach(function(j){
+    if(!jobIsSale(j) || num(j.createdAt) < since) return;
+    jobItems(j).forEach(function(it){ if(it.productId) by[it.productId] = (by[it.productId] || 0) + itemQty(it); });
+  });
+  return shopProducts().filter(function(p){ return by[p.id] > 0 && shopOf(p).avail !== 'out'; })
+    .sort(function(a, b){ return by[b.id] - by[a.id] || (String(a.id) < String(b.id) ? -1 : 1); }).slice(0, 8);
+}
+/* endereços de postagens colados um por linha */
+function shopPosts(txt){
+  return String(txt || '').split(/\s+/).filter(Boolean).map(function(u){ return {u:u, ok:/^https?:\/\/(www\.)?instagram\.com\/([\w.]+\/)?(p|reel|tv)\/[\w-]{5,40}/i.test(u)}; });
+}
+function shopCode(c){ return String(c || '').toUpperCase().replace(/\s+/g,''); }
+/* o código do cupom não vai aberto para a internet: vai o resumo SHA-256 dele */
+function shopSeal(pay){
+  var out = JSON.parse(JSON.stringify(pay));
+  if(!out.cups.length || !window.crypto || !crypto.subtle){ out.cups = []; return Promise.resolve(out); }
+  return Promise.all(pay.cups.map(function(c){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode('lyke-loja:' + c.code)).then(function(b){
+      return {h:Array.prototype.map.call(new Uint8Array(b), function(x){ return ('0' + x.toString(16)).slice(-2); }).join(''), type:c.type, v:c.v, min:c.min, until:c.until};
+    });
+  })).then(function(cs){ out.cups = cs; return out; });
+}
+function shopPhotoIds(pay){
+  var ids = pay.logo ? [pay.logo] : [];
+  pay.banners.forEach(function(b){ ids.push(b.photo); });
+  pay.items.forEach(function(i){ ids = ids.concat(i.photos); });
+  return ids.filter(function(x, i){ return ids.indexOf(x) === i; });
+}
+/* impressão digital do que foi publicado: é ela que sabe dizer "você mudou
+   algo desde a última vez" sem guardar uma segunda cópia da loja */
+function shopHash(pay){ var s = JSON.stringify(pay); return crc32(new TextEncoder().encode(s)).toString(16) + '-' + s.length; }
+function shopDirty(){ return shopLive() && shopHash(shopPayload()) !== shop().pubHash; }
+/* fotos que a loja usa e nenhum produto referencia: a faxina não pode levá-las */
+function shopOwnPhotos(){ var s = S.shop[0]; return !s ? [] : [s.logo].concat((s.banners || []).map(function(b){ return b.photo; })).filter(Boolean); }
+
+/* ---- publicar ---- */
+var shMsgT = null;
+function shopMsg(html, keep){ var el = $('shop-msg'); if(!el) return; el.innerHTML = html || ''; clearTimeout(shMsgT); if(html && !keep) shMsgT = setTimeout(function(){ el.innerHTML = ''; }, 8000); }
+function publishShop(quiet){
+  if(SHBUSY) return;
+  function no(t){ if(!quiet){ shopMsg('<div class="alert">' + t + '</div>', true); window.scrollTo(0,0); } }
+  if(!online()) return no('Para publicar é preciso estar conectado à nuvem. Entre na sua conta em <button type="button" class="golink" data-go="data">Ajustes › Meus dados</button>.');
+  var pay = shopPayload(), hash = shopHash(pay);
+  if(!pay.items.length) return no('Nenhum produto pronto para vender ainda. Ele precisa de nome e preço no <button type="button" class="golink" data-go="products">catálogo</button>.');
+  if(!pay.wa) return no('Falta o WhatsApp que recebe os pedidos. Preencha em <button type="button" class="golink" data-go="shopinfo">Contato e textos</button>.');
+  var ids = shopPhotoIds(pay), before = shop().pubPhotos.slice(), sent = before.filter(function(x){ return ids.indexOf(x) > -1; });
+  /* o id de uma foto nunca muda de imagem: o que já subiu não sobe de novo, e
+     atualizar um preço deixa de reenviar o álbum inteiro */
+  var todo = ids.filter(function(x){ return before.indexOf(x) < 0; }), total = todo.length;
+  SHBUSY = true;
+  function step(){ if(!quiet) shopMsg('<div class="gcok"><span class="spin"></span> Publicando a loja' + (total ? ': foto ' + Math.min(total, total - todo.length + 1) + ' de ' + total : '') + '...</div>', true); }
+  function next(){
+    if(!todo.length) return Promise.resolve();
+    step();
+    return Promise.all(todo.splice(0,3).map(function(id){
+      return photoGet(id).then(function(ph){
+        if(!ph || !ph.thumb) return;
+        return SYNC.F.setDoc(pubPhotoDoc(SHOP_CODE, id), {thumb:ph.thumb, full:ph.full || ph.thumb, at:Date.now()}).then(function(){ sent.push(id); });
+      });
+    })).then(next);
+  }
+  if(!quiet) renderShop();
+  step();
+  next().then(function(){ return shopSeal(pay); }).then(function(doc){ doc.at = Date.now(); return SYNC.F.setDoc(pubDoc(SHOP_CODE), doc); }).then(function(){
+    before.forEach(function(id){ if(ids.indexOf(id) < 0) SYNC.F.deleteDoc(pubPhotoDoc(SHOP_CODE, id)).catch(function(){}); });
+    var first = !shopLive();
+    SHBUSY = false;
+    shopTouch(function(s){ s.publishedAt = Date.now(); s.since = s.since || Date.now(); s.pubPhotos = sent; s.pubHash = hash; });
+    if(currentView === 'shop') renderShop();
+    if(!quiet) shopMsg('<div class="gcok"><b>' + (first ? 'Sua loja está no ar.' : 'Loja atualizada.') + '</b> ' + (first ? 'Copie o endereço e mande para os clientes.' : 'Quem abrir agora já vê a versão nova.') + (sent.length < ids.length ? ' ' + (ids.length - sent.length) + ' foto(s) não estavam neste aparelho e vão na próxima atualização.' : '') + '</div>');
+  }).catch(function(e){
+    SHBUSY = false;
+    if(currentView === 'shop') renderShop();
+    if(!quiet) shopMsg('<div class="alert">' + shrErr(e) + '</div>', true);
+  });
+}
+function unpublishShop(){
+  if(!online()){ shopMsg('<div class="alert">Sem conexão com a nuvem não dá para fechar a loja agora.</div>', true); return; }
+  var ids = shop().pubPhotos.slice();
+  SYNC.F.deleteDoc(pubDoc(SHOP_CODE)).then(function(){
+    ids.forEach(function(id){ SYNC.F.deleteDoc(pubPhotoDoc(SHOP_CODE, id)).catch(function(){}); });
+    shopTouch(function(s){ s.publishedAt = 0; s.pubPhotos = []; s.pubHash = ''; });
+    renderShop();
+    shopMsg('<div class="gcok">Loja fechada. Quem abrir o endereço vê um aviso. Está tudo guardado para reabrir quando quiser.</div>');
+  }).catch(function(e){ shopMsg('<div class="alert">' + shrErr(e) + '</div>', true); });
+}
+/* A loja acompanha o catálogo sozinha, mas nunca no meio de uma edição: um
+   preço pela metade não vai para a vitrine. Espera a pessoa sair da ficha (ou
+   do visual) e o teclado ficar quieto. E só com a nuvem inteira recebida —
+   um aparelho desatualizado publicaria a loja de ontem.
+
+   Quem dispara é a edição feita NESTE aparelho, mais uma conferida ao abrir
+   (para o que foi mudado e fechado antes da hora). O que chega dos outros não
+   dispara: dois aparelhos com versões diferentes do app discordariam da
+   impressão digital e ficariam republicando um por cima do outro. */
+var shAutoT = null, shBoot = false;
+function shopAutoSoon(){ if(!S.shop.length || !shopLive() || shop().auto === false) return; clearTimeout(shAutoT); shAutoT = setTimeout(shopAuto, 6000); }
+function shopAuto(){
+  if(!S.shop.length || !shopLive() || shop().auto === false || !online()) return;
+  if(COLLS.some(function(c){ return !SYNC.ready[c]; }) || !SYNC.ready.settings || SHBUSY || currentView === 'productdetail' || (currentView === 'shop' && (shopTab === 'look' || busyIn('#v-shop')))){ shAutoT = setTimeout(shopAuto, 6000); return; }
+  if(shopDirty() && shopProducts().length) publishShop(true);
+}
+
+/* ---- prévia: a página de verdade, com os dados deste aparelho ---- */
+var shPrevT = null, SHPHOTO = {};
+function shopPreviewSoon(){ if(currentView !== 'shop') return; clearTimeout(shPrevT); shPrevT = setTimeout(shopPreview, 350); }
+function shopPreview(){
+  var pay = shopPayload();
+  return shopSeal(pay).then(function(d){
+    save(SHOP_PREV, JSON.stringify(d));
+    /* a prévia lê as fotos do IndexedDB: as que só estão na nuvem descem antes */
+    var ids = shopPhotoIds(pay).filter(function(x){ return !SHPHOTO[x]; });
+    (function pull(){ var id = ids.shift(); if(!id) return; SHPHOTO[id] = 1; photoGet(id).then(pull, pull); })();
+  });
+}
+function openShopPreview(){
+  var w = window.open('', '_blank');
+  shopPreview().then(function(){ var u = shopUrl() + '?previa=1'; if(w) w.location = u; else location.href = u; });
+}
+
+/* ---- as telas ---- */
+function renderShop(){
+  each(['home','look','items','ideas','ship','pay','info'], function(k){ $('shop-' + k).hidden = k !== shopTab; });
+  var s = shop();
+  each(qsa($('v-shop'), '[data-sh]'), function(i){ if(document.activeElement !== i) i.value = shopAt(s, i.getAttribute('data-sh')) || ''; });
+  shopFlags();
+  if(shopTab === 'home') renderShopHome();
+  if(shopTab === 'look') renderShopLook();
+  if(shopTab === 'items') renderShopItems();
+  if(shopTab === 'ship') renderShopShips();
+  if(shopTab === 'ideas') renderShopIdeas();
+  if(shopTab === 'pay') renderShopCups();
+}
+function shopFlags(){
+  var s = shop(), v = $('v-shop');
+  each(qsa(v, '[data-shsw]'), function(b){ b.setAttribute('aria-checked', !!shopAt(s, b.getAttribute('data-shsw'))); });
+  each(qsa(v, '[data-shif]'), function(b){ b.hidden = !shopAt(s, b.getAttribute('data-shif')); });
+  each(qsa(v, '[data-shseg]'), function(g){ var x = shopAt(s, g.getAttribute('data-shseg')); each(qsa(g,'button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === x); }); });
+  $('shop-auto').setAttribute('aria-checked', s.auto !== false);
+  $('shop-poltip').hidden = !!String(s.policy).trim();
+  var ps = shopPosts(s.posts), bad = ps.filter(function(p){ return !p.ok; }).length;
+  $('shop-postmsg').innerHTML = bad ? '<div class="alert bad" style="margin:8px 0 0">' + (bad === 1 ? 'Um link não é' : bad + ' links não são') + ' de postagem do Instagram e não vai aparecer. Ele precisa ter /p/ ou /reel/ no endereço.</div>' : ps.length > 6 ? '<p class="note" style="margin:8px 0 0">Só as 6 primeiras aparecem.</p>' : '';
+  var k = String(s.pay.pixKey).trim();
+  $('shop-pixmsg').innerHTML = !s.pay.pix ? '' : !k ? '<p class="note" style="margin:8px 0 0">Sem a chave, o Pix não aparece na loja.</p>'
+    : pixKey(s.pay.pixType, k) ? '<p class="note" style="margin:8px 0 0">Ela vai dentro do código do Pix, então quem compra consegue ver. Abra a prévia, faça um pedido e confira no app do banco se o seu nome aparece.</p>'
+    : '<div class="alert bad" style="margin:8px 0 0">Esta chave não combina com o tipo marcado. Confira os números.</div>';
+}
+function renderShopHome(){
+  var s = shop(), live = shopLive(), dirty = live && shopDirty(), n = shopProducts().length, url = shopUrl();
+  $('shop-state').innerHTML = '<div class="shst"><span class="t">' + (live ? 'Sua loja está no ar' : num(s.since) ? 'Sua loja está fechada' : 'Sua loja ainda não foi publicada') + '<span>' +
+      (live ? (dirty ? 'Há mudanças que ainda não foram para a loja.' + (s.auto !== false && online() ? ' Elas vão sozinhas em instantes.' : '') : 'Tudo atualizado em ' + stampDate(s.publishedAt) + '.') : n + (n === 1 ? ' produto pronto' : ' produtos prontos') + ' para vender.') + '</span></span>' +
+      '<span class="airpill' + (live ? ' on' : '') + '"><span class="d"></span>' + (live ? 'No ar' : 'Fechada') + '</span></div>' +
+    (!pubHosted() ? '<div class="alert">O app está aberto direto de um arquivo. Abra a versão publicada na internet para ter o endereço da loja.</div>' : '') +
+    (live ? '<div class="urlbox"><span class="u">' + esc(url) + '</span><button type="button" class="cp" id="sh-copy">Copiar</button></div>' : '') +
+    '<div class="btnrow"><button type="button" class="btn primary" id="sh-pub"' + (SHBUSY || !pubHosted() ? ' disabled' : '') + '>' + (SHBUSY ? 'Publicando...' : live ? 'Atualizar agora' : 'Publicar a loja') + '</button>' +
+      (live ? '<button type="button" class="btn" id="sh-open">Abrir a loja</button>' : '<button type="button" class="btn" data-shprev>Ver a prévia</button>') + '</div>' +
+    (live ? '<div class="btnrow"><button type="button" class="btn" id="sh-send">Mandar no WhatsApp</button><button type="button" class="btn danger" id="sh-off">Fechar a loja</button></div>' : '');
+  function on(id, f){ var b = $(id); if(b) b.addEventListener('click', f); }
+  on('sh-pub', function(){ publishShop(false); });
+  on('sh-open', function(){ window.open(url, '_blank', 'noopener'); });
+  on('sh-copy', function(){ copyText(url, $('sh-copy')); });
+  on('sh-send', function(){ window.open('https://wa.me/?text=' + encodeURIComponent((s.name || S.settings.biz || 'L.Y.K.E 3D') + '\n' + url), '_blank', 'noopener'); });
+  on('sh-off', function(){ if(confirm('Fechar a loja? O endereço para de funcionar até você publicar de novo.')) unpublishShop(); });
+
+  var nof = shopProducts().filter(function(p){ return !(p.photos || []).length; }).length, pay = shopPayload();
+  var novos = INB.list.filter(function(o){ return o.code === SHOP_CODE && !o.done; }).length;
+  var rows = [
+    [n > 0 && !nof, 'Produtos', n ? n + (n === 1 ? ' produto à venda' : ' produtos à venda') + (nof ? ', ' + nof + ' sem foto' : '') : 'Coloque nome e preço em pelo menos um produto', 'shopitems'],
+    [!!pay.wa, 'WhatsApp', pay.wa ? 'Os pedidos vão para ' + pay.wa : 'É para onde os pedidos vão. Sem ele a loja não abre', 'shopinfo'],
+    [pay.ship.length > 0, 'Entrega', pay.ship.length ? pay.ship.map(function(x){ return x.name; }).join(', ') : 'Sem isso, o frete fica a combinar', 'shopship'],
+    [pay.pay.pix || pay.pay.card || pay.pay.cash, 'Pagamento', [pay.pay.pix && 'Pix', pay.pay.card && 'cartão', pay.pay.cash && 'dinheiro'].filter(Boolean).join(', ') || 'Cadastre a chave Pix para a loja cobrar na hora', 'shoppay'],
+    [pay.banners.length > 0 || !!pay.slogan, 'Visual', pay.banners.length ? pay.banners.length + (pay.banners.length === 1 ? ' banner' : ' banners') + ' no topo' : pay.slogan ? 'Abre com a frase "' + pay.slogan + '"' : 'Uma frase ou um banner com a cara da loja', 'shoplook'],
+    [!!(pay.owner && pay.doc && pay.addr), 'Quem vende', pay.owner && pay.doc && pay.addr ? 'Dados no rodapé' : 'Nome, CPF ou CNPJ e endereço, como a lei pede', 'shopinfo']
+  ];
+  $('shop-ckt').textContent = rows.every(function(r){ return r[0]; }) ? 'Tudo pronto para vender' : 'O que falta para vender';
+  $('shop-wait').hidden = !novos;
+  $('shop-wait').innerHTML = novos ? '<button type="button" class="shck" data-go="inbox"><span class="airpill hot"><span class="d"></span>' + novos + '</span><span class="m">' + (novos === 1 ? 'Pedido esperando' : 'Pedidos esperando') + '<span>Chegaram pela loja e ainda não foram atendidos</span></span><span class="g" aria-hidden="true">›</span></button>' : '';
+  $('shop-check').innerHTML = rows.map(function(r){ return '<button type="button" class="shck' + (r[0] ? ' ok' : '') + '" data-go="' + r[3] + '"><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="m">' + r[1] + '<span>' + esc(r[2]) + '</span></span><span class="g" aria-hidden="true">›</span></button>'; }).join('');
+}
+function shopHd(label, i, n, kind, id, move){
+  return '<div class="hd"><span>' + esc(label) + '</span>' + (move ? '<button type="button" data-mv="-1" data-k="' + kind + '" data-id="' + id + '"' + (i ? '' : ' disabled') + '>Subir</button><button type="button" data-mv="1" data-k="' + kind + '" data-id="' + id + '"' + (i < n-1 ? '' : ' disabled') + '>Descer</button>' : '') +
+    '<button type="button" data-rm data-k="' + kind + '" data-id="' + id + '">Remover</button></div>';
+}
+function shopFld(kind, x, f, label, attrs, hint){ var id = 'sh-' + kind + '-' + x.id + '-' + f; return '<div class="field"><label for="' + id + '">' + label + (hint ? ' <span class="hint">' + hint + '</span>' : '') + '</label><input id="' + id + '" data-k="' + kind + '" data-id="' + x.id + '" data-f="' + f + '" value="' + esc(x[f] == null ? '' : x[f]) + '" ' + (attrs || 'type="text"') + '></div>'; }
+function renderShopLook(){
+  var s = shop();
+  $('shop-prevrow').hidden = !pubHosted();
+  $('shop-logo').innerHTML = '<button type="button" class="shimg logo has" data-up="logo" aria-label="Trocar o logo">' + (s.logo ? '<img data-photo="' + esc(s.logo) + '" data-kind="full" alt="Logo da loja">' : '<img src="lyke-logo.png" alt="Logo da L.Y.K.E 3D">') + '</button>' +
+    '<div class="btnrow" style="margin:0"><button type="button" class="btn" data-up="logo">Trocar logo</button>' + (s.logo ? '<button type="button" class="btn ghost" id="sh-logox">Voltar ao original</button>' : '') + '</div>';
+  if($('sh-logox')) $('sh-logox').addEventListener('click', function(){ shopTouch(function(s){ photoDel(s.logo); s.logo = ''; }); renderShopLook(); });
+  $('shop-swat').innerHTML = SHOP_COLORS.map(function(c){ return '<button type="button" data-c="' + c + '" style="background:' + c + '" aria-label="Cor ' + c + '" aria-pressed="' + (s.color.toUpperCase() === c) + '"></button>'; }).join('') + '<input type="color" id="sh-color" value="' + safeColor(s.color, '#CF3550') + '" aria-label="Escolher outra cor">';
+  var to = [['','Todos os produtos'],['sale','Ofertas']].concat(S.categories.map(function(c){ return ['cat:' + c.id, 'Categoria: ' + c.name]; }), shopProducts().sort(byProductName).map(function(p){ return ['prod:' + p.id, 'Produto: ' + p.name]; }));
+  $('shop-banners').innerHTML = s.banners.map(function(b, i){
+    return '<div class="shbox">' + shopHd('Banner ' + (i+1), i, s.banners.length, 'banners', b.id, true) +
+      '<button type="button" class="shimg has" data-up="' + b.id + '" aria-label="Trocar a imagem do banner ' + (i+1) + '"><img data-photo="' + esc(b.photo) + '" data-kind="full" alt=""></button>' +
+      shopFld('banners', b, 'title', 'Título', 'type="text" maxlength="60"', '— opcional') + shopFld('banners', b, 'sub', 'Texto', 'type="text" maxlength="120"', '— opcional') +
+      '<div class="row">' + shopFld('banners', b, 'btn', 'Botão', 'type="text" maxlength="24" placeholder="Ex.: Ver peças"') +
+      '<div class="field"><label for="sh-to-' + b.id + '">Leva para</label><select id="sh-to-' + b.id + '" data-k="banners" data-id="' + b.id + '" data-f="to">' + to.map(function(o){ return '<option value="' + esc(o[0]) + '"' + (o[0] === (b.to || '') ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div></div></div>';
+  }).join('') + (s.banners.length ? '<div style="height:14px"></div>' : '<p class="note" style="margin:0 0 14px">Sem banner, a loja abre com a sua frase e uma peça em destaque.</p>');
+  $('btn-shop-ban').disabled = s.banners.length >= 5;
+  hydratePhotos($('shop-look'));
+  var f = $('shop-frame');
+  if(pubHosted() && window.matchMedia('(min-width:1240px)').matches && !f.querySelector('iframe')){
+    shopPreview().then(function(){ if(f.querySelector('iframe')) return; var i = document.createElement('iframe'); i.title = 'Prévia da loja'; i.src = 'loja.html?previa=1'; f.appendChild(i); });
+  } else shopPreviewSoon();
+}
+function renderShopItems(){
+  var all = S.products.slice().sort(byProductName), on = shopProducts().length, q = palNorm(shopQuery);
+  var list = q ? all.filter(function(p){ var c = catById(p.category); return palNorm((p.name || '') + ' ' + (c ? c.name : '')).indexOf(q) > -1; }) : all;
+  $('shop-count').innerHTML = all.length ? '<p class="note" style="margin:0 0 10px"><b>' + on + '</b> de ' + all.length + ' à venda na loja.</p>' : '';
+  $('shop-list').hidden = !list.length && !all.length;
+  if(!all.length){ $('shop-count').innerHTML = emptyBox('Catálogo vazio', 'A loja mostra os produtos do seu catálogo. Cadastre o primeiro e ele aparece aqui.', 'btn-add-product', '+ Novo produto'); return; }
+  $('shop-list').innerHTML = list.length ? list.map(function(p){
+    var v = shopView(p), ph = (p.photos || [])[0], id = esc(p.id), m = productMoneyAt(p, v.price), warn = '';
+    var info = v.x.mode === 'ask' ? 'Sob consulta' : v.was ? brl(v.price) + ', de ' + brl(v.was) : v.price ? brl(v.price) : '';
+    if(v.why) warn = 'Fora da loja: ' + v.why; else if(v.on && v.price > 0 && m.cost > 0 && m.profit < 0) warn = info + ': abaixo do custo'; else if(v.on && !ph) warn = info + ', sem foto';
+    if(v.x.avail === 'out') info += ', esgotado'; else if(v.x.avail === 'ready') info += ', pronta entrega';
+    return '<div class="shrow"><span class="th">' + (ph ? '<img data-photo="' + esc(ph) + '" data-kind="thumb" alt="">' : '') + '<span class="ph">' + BOXSVG + '</span></span>' +
+      '<button type="button" class="mid" data-op="' + id + '"><b>' + esc(p.name || 'Sem nome') + '</b><span' + (warn ? ' class="warn"' : '') + '>' + esc(warn || info) + '</span></button>' +
+      '<button type="button" class="star" data-st="' + id + '" aria-pressed="' + v.x.feat + '" aria-label="Destaque: ' + esc(p.name) + '" title="Destaque na página inicial"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8L6.700 20l1-6-4.400-4.200 6-.9z"/></svg></button>' +
+      '<button type="button" class="sw" role="switch" data-on="' + id + '" aria-checked="' + !v.x.off + '" aria-label="Vender ' + esc(p.name) + ' na loja"></button></div>';
+  }).join('') : emptyFind(shopQuery, ' produto');
+  hydratePhotos($('shop-list'));
+}
+function productShopSet(p, fn){
+  /* lido e gravado inteiro: um produto antigo não tem p.shop, e um que veio de
+     outro aparelho pode ter só parte dos campos */
+  var x = shopOf(p); fn(x); p.shop = x; p.updatedAt = Date.now(); persist(); shopPreviewSoon();
+}
+function renderShopIdeas(){
+  var s = shop(), hot = shopHot(), ps = shopProducts().sort(byProductName);
+  $('shop-hot').innerHTML = '<p class="note" style="margin:14px 0 0">' + (hot.length ? 'Agora: ' + hot.map(function(p, i){ return (i+1) + '. ' + esc(p.name); }).join(', ') + '.' : 'Ainda não há vendas registradas com produtos da loja, então esta parte fica escondida. Ela aparece sozinha quando houver.') + '</p>';
+  $('shop-tips').innerHTML = s.tips.map(function(x, i){
+    return '<div class="shbox">' + shopHd('Sugestão ' + (i+1), i, s.tips.length, 'tips', x.id, true) + shopFld('tips', x, 'title', 'Título', 'type="text" maxlength="60" placeholder="Ex.: Para quem ama plantas"') + shopFld('tips', x, 'text', 'Texto', 'type="text" maxlength="200"', '— opcional') +
+      '<div class="field"><label>Peças</label>' + (ps.length ? '<div class="chips">' + ps.map(function(p){ return '<button type="button" data-tip="' + x.id + '" data-p="' + esc(p.id) + '" aria-pressed="' + (x.prods.indexOf(p.id) > -1) + '">' + esc(p.name) + '</button>'; }).join('') + '</div>' : '<p class="note" style="margin:0">Nenhum produto à venda na loja ainda.</p>') + '</div></div>';
+  }).join('') + (s.tips.length ? '<div style="height:16px"></div>' : '<p class="note" style="margin:0 0 14px">Nenhuma ainda.</p>');
+  $('btn-shop-tip').disabled = s.tips.length >= 6;
+}
+function renderShopShips(){
+  var s = shop();
+  $('shop-ships').innerHTML = s.ship.length ? s.ship.map(function(x, i){
+    var pick = x.kind === 'pickup';
+    return '<div class="shbox">' + shopHd(pick ? 'Retirada' : 'Entrega', i, s.ship.length, 'ship', x.id, true) + shopFld('ship', x, 'name', 'Nome que o cliente vê', 'type="text" maxlength="50"') +
+      (pick ? shopFld('ship', x, 'note', 'Onde e quando retirar', 'type="text" maxlength="160" placeholder="Ex.: bairro Portão, com hora marcada"')
+        : '<div class="row">' + shopFld('ship', x, 'price', 'Preço', 'type="text" inputmode="decimal" placeholder="a combinar"', 'R$') + shopFld('ship', x, 'freeOver', 'Grátis acima de', 'type="text" inputmode="decimal" placeholder="nunca"', 'R$') + '</div>' +
+          shopFld('ship', x, 'ceps', 'CEPs atendidos', 'type="text" placeholder="vazio = Brasil inteiro"', '— ex.: 80, 81, 82 ou 80000 a 82999')) +
+      shopFld('ship', x, 'days', 'Prazo', 'type="text" maxlength="60" placeholder="' + (pick ? 'Ex.: no mesmo dia' : 'Ex.: 3 a 7 dias úteis') + '"') + '</div>';
+  }).join('') : '<p class="note" style="margin:0">Nenhuma ainda. Comece por uma destas:</p>';
+}
+function renderShopCups(){
+  var s = shop();
+  $('shop-cups').innerHTML = s.cups.map(function(c, i){
+    var t = c.type === 'brl' || c.type === 'ship' ? c.type : 'pct', dead = c.until && c.until < todayISO();
+    return '<div class="shbox">' + shopHd((shopCode(c.code) || 'Cupom novo') + (c.on === false ? ' (pausado)' : dead ? ' (vencido)' : ''), i, 0, 'cups', c.id) +
+      '<div class="row">' + shopFld('cups', c, 'code', 'Código', 'type="text" maxlength="24" placeholder="Ex.: BEMVINDO10" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase"') + shopFld('cups', c, 'until', 'Vale até', 'type="date"') + '</div>' +
+      '<div class="field"><label>Desconto</label><div class="seg" data-cupt="' + c.id + '">' + [['pct','Porcentagem'],['brl','Valor em R$'],['ship','Frete grátis']].map(function(o){ return '<button type="button" data-v="' + o[0] + '" aria-pressed="' + (o[0] === t) + '">' + o[1] + '</button>'; }).join('') + '</div></div>' +
+      '<div class="row">' + (t === 'ship' ? '' : shopFld('cups', c, 'v', 'Quanto', 'type="text" inputmode="decimal"', t === 'pct' ? '%' : 'R$')) + shopFld('cups', c, 'min', 'Compra mínima', 'type="text" inputmode="decimal" placeholder="sem mínimo"', 'R$') + '</div>' +
+      '<div class="swrow"><span class="tx">Valendo</span><button type="button" class="sw" role="switch" data-cupon="' + c.id + '" aria-checked="' + (c.on !== false) + '" aria-label="Cupom valendo"></button></div></div>';
+  }).join('') + (s.cups.length ? '<div style="height:16px"></div>' : '<p class="note" style="margin:0 0 14px">Nenhum cupom. Um código de boas-vindas ajuda a trazer a primeira compra.</p>');
+}
+var SHOP_POLICY = 'Você pode desistir da compra em até 7 dias corridos depois de receber a peça, sem precisar explicar o motivo (art. 49 do Código de Defesa do Consumidor). Fale com a gente pelo WhatsApp e combinamos a devolução e o reembolso.\n\nChegou com defeito, quebrada ou diferente do pedido? Mande uma foto pelo WhatsApp. Refazemos a peça ou devolvemos o seu dinheiro.\n\nPeças impressas em 3D podem ter linhas finas de camada na superfície. Elas fazem parte do processo e não são defeito.';
+
+function bindShop(){
+  var v = $('v-shop');
+  v.addEventListener('input', function(e){
+    var i = e.target, p = i.getAttribute('data-sh'), k = i.getAttribute('data-k');
+    if(p){ shopTouch(function(s){ shopSet(s, p, i.value); }); shopFlags(); return; }
+    if(k){ var id = i.getAttribute('data-id'), f = i.getAttribute('data-f'); shopTouch(function(){ var x = shopSub(k, id); if(x) x[f] = i.value; }); return; }
+    if(i.id === 'sh-color') shopTouch(function(s){ s.color = i.value; });
+    if(i.id === 'shop-find'){ shopQuery = i.value.trim(); renderShopItems(); }
+  });
+  v.addEventListener('click', function(e){
+    var b = e.target.closest('button'), x, id;
+    if(!b) return;
+    if(b.hasAttribute('data-shprev')) return openShopPreview();
+    if((x = b.getAttribute('data-shsw'))){ shopTouch(function(s){ shopSet(s, x, !shopAt(s, x)); }); return shopFlags(); }
+    if(b.parentNode.hasAttribute('data-shseg')){ shopTouch(function(s){ shopSet(s, b.parentNode.getAttribute('data-shseg'), b.getAttribute('data-v')); }); return shopFlags(); }
+    if((x = b.getAttribute('data-c'))){ shopTouch(function(s){ s.color = x; }); return renderShopLook(); }
+    if((x = b.getAttribute('data-up'))){ shopFileTo = x; return $('shop-file').click(); }
+    if((x = b.getAttribute('data-k'))){
+      id = b.getAttribute('data-id');
+      if(b.hasAttribute('data-rm')){
+        if(!confirm('Remover ' + {banners:'este banner', ship:'esta forma de entrega', cups:'este cupom', tips:'esta sugestão'}[x] + '?')) return;
+        shopTouch(function(s){ var it = shopSub(x, id); if(it && it.photo) photoDel(it.photo); s[x] = s[x].filter(function(y){ return y.id !== id; }); });
+      } else shopTouch(function(s){ var a = s[x], i = a.map(function(y){ return y.id; }).indexOf(id), j = i + (+b.getAttribute('data-mv')); if(i > -1 && a[j]) a.splice(j, 0, a.splice(i,1)[0]); });
+      return renderShop();
+    }
+    if((id = b.getAttribute('data-cupon'))){ shopTouch(function(){ var c = shopSub('cups', id); c.on = c.on === false; }); return renderShopCups(); }
+    if((id = b.parentNode.getAttribute('data-cupt'))){ shopTouch(function(){ shopSub('cups', id).type = b.getAttribute('data-v'); }); return renderShopCups(); }
+    if((id = b.getAttribute('data-tip'))){
+      var pid = b.getAttribute('data-p');
+      shopTouch(function(){ var y = shopSub('tips', id), i = y.prods.indexOf(pid); if(i > -1) y.prods.splice(i, 1); else y.prods.push(pid); });
+      return b.setAttribute('aria-pressed', shopSub('tips', id).prods.indexOf(pid) > -1);
+    }
+    if((id = b.getAttribute('data-op'))) return openProduct(id);
+    if((id = b.getAttribute('data-st') || b.getAttribute('data-on'))){
+      var p = collById('products', id); if(!p) return;
+      productShopSet(p, function(y){ if(b.hasAttribute('data-st')) y.feat = !y.feat; else y.off = !y.off; });
+      return renderShopItems();
+    }
+    if(b.hasAttribute('data-add')){
+      var t = b.getAttribute('data-add'), n = {id:uid(), kind:t === 'pickup' ? 'pickup' : 'send', name:{pickup:'Retirada', city:'Entrega na cidade', mail:'Correios'}[t] || '', price:'', freeOver:'', ceps:'', days:'', note:''};
+      shopTouch(function(s){ s.ship.push(n); }); renderShopShips();
+      var el = $('sh-ship-' + n.id + '-' + (n.name ? (t === 'pickup' ? 'note' : 'price') : 'name')); if(el) el.focus();
+    }
+  });
+  $('shop-auto').addEventListener('click', function(){ shopTouch(function(s){ s.auto = s.auto === false; }); renderShop(); });
+  $('btn-shop-ban').addEventListener('click', function(){ shopFileTo = 'new'; $('shop-file').click(); });
+  $('btn-shop-cup').addEventListener('click', function(){ var c = {id:uid(), code:'', type:'pct', v:'10', min:'', until:'', on:true}; shopTouch(function(s){ s.cups.push(c); }); renderShopCups(); $('sh-cups-' + c.id + '-code').focus(); });
+  $('btn-shop-tip').addEventListener('click', function(){ var t = {id:uid(), title:'', text:'', prods:[]}; shopTouch(function(s){ s.tips.push(t); }); renderShopIdeas(); $('sh-tips-' + t.id + '-title').focus(); });
+  $('btn-shop-pol').addEventListener('click', function(){ shopTouch(function(s){ s.policy = SHOP_POLICY; }); renderShop(); $('sh-policy').focus(); });
+  $('shop-file').addEventListener('change', function(){
+    var f = this.files && this.files[0], to = shopFileTo; this.value = '';
+    if(!f) return;
+    shopMsg('<div class="gcok"><span class="spin"></span> Preparando a imagem...</div>', true);
+    makePhoto(f).then(function(p){ return photoPut(p.id, p).then(function(){ return p; }); }).then(function(p){
+      shopTouch(function(s){
+        if(to === 'logo'){ if(s.logo) photoDel(s.logo); s.logo = p.id; }
+        else if(to === 'new') s.banners.push({id:uid(), photo:p.id, title:'', sub:'', btn:'', to:''});
+        else { var b = shopSub('banners', to); if(b){ photoDel(b.photo); b.photo = p.id; } }
+      });
+      shopMsg(''); renderShopLook();
+    }).catch(function(){ shopMsg('<div class="alert">Não deu para ler este arquivo como imagem. Tente uma foto em JPG ou PNG.</div>'); });
+  });
+
+  /* o bloco "Na loja" da ficha do produto */
+  function cur(){ return collById('products', pdId); }
+  function tog(id, f){ $(id).addEventListener('click', function(){ var p = cur(); if(!p) return; productShopSet(p, f); renderPdShop(p); }); }
+  tog('pd-shon', function(x){ x.off = !x.off; });
+  tog('pd-shfeat', function(x){ x.feat = !x.feat; });
+  [['seg-pd-shmode','mode'],['seg-pd-shav','avail']].forEach(function(g){
+    $(g[0]).addEventListener('click', function(e){ var b = e.target.closest('button'), p = cur(); if(!b || !p) return; productShopSet(p, function(x){ x[g[1]] = b.getAttribute('data-v'); }); renderPdShop(p); });
+  });
+  $('pd-shpromo').addEventListener('input', function(){ var p = cur(), v = num(this.value); if(p){ productShopSet(p, function(x){ x.promo = v; }); renderPdShop(p); } });
+  $('pd-shdays').addEventListener('input', function(){ var p = cur(), v = this.value; if(p) productShopSet(p, function(x){ x.days = v; }); });
+  $('pd-price').addEventListener('input', function(){ var p = cur(); if(p) renderPdShop(p); });
+  $('btn-pd-shopt').addEventListener('click', function(){
+    var p = cur(); if(!p) return;
+    productShopSet(p, function(x){ x.opts = x.opts.concat({n:x.opts.length ? '' : 'Cor', v:''}); });
+    renderPdShop(p, true);
+    var i = shopOf(p).opts.length - 1; $('pd-sho-' + (i ? 'n' : 'v') + i).focus();
+  });
+  $('pd-shopts').addEventListener('input', function(e){ var m = /^pd-sho-(n|v)(\d)$/.exec(e.target.id), p = cur(); if(m && p) productShopSet(p, function(x){ if(x.opts[+m[2]]) x.opts[+m[2]][m[1]] = e.target.value; }); });
+  $('pd-shopts').addEventListener('click', function(e){ var b = e.target.closest('[data-rmo]'), p = cur(); if(b && p){ productShopSet(p, function(x){ x.opts.splice(+b.getAttribute('data-rmo'), 1); }); renderPdShop(p, true); } });
+}
+function renderPdShop(p, force){
+  var v = shopView(p), x = v.x, days = String(shop().prodDays || '').trim();
+  $('pd-shon').setAttribute('aria-checked', !x.off);
+  $('pd-shwhy').textContent = x.off ? 'Este produto não aparece na loja.' : v.why ? 'Só entra na loja quando tiver nome e preço: ' + v.why + '.' : shopLive() ? 'Está à venda na loja.' : 'Entra na loja assim que você a publicar.';
+  $('pd-shbox').hidden = x.off;
+  $('pd-shfeat').setAttribute('aria-checked', x.feat);
+  setSeg('seg-pd-shmode', x.mode); setSeg('seg-pd-shav', x.avail);
+  $('pd-shpromow').hidden = x.mode !== 'promo';
+  if(document.activeElement !== $('pd-shpromo')) $('pd-shpromo').value = x.promo > 0 ? dec(x.promo,2) : '';
+  var full = productPrice(p), m = productMoneyAt(p, x.promo);
+  $('pd-shpromsg').innerHTML = !(x.promo > 0) ? 'O seu preço aparece riscado ao lado deste.' : x.promo >= full ? 'Precisa ser menor que o seu preço, ' + brl(full) + '. Enquanto isso a loja mostra o preço normal.' :
+    '-' + Math.round((1 - x.promo/full)*100) + '% na etiqueta.' + (m.cost > 0 ? ' Sobra para você: <b style="color:' + (m.profit >= 0 ? 'var(--teal)' : 'var(--red)') + '">' + brl(m.profit) + '</b>' + (m.profit < 0 ? ', ou seja, vende com prejuízo.' : '.') : '');
+  $('pd-shdaysw').hidden = x.avail !== '';
+  if(document.activeElement !== $('pd-shdays')) $('pd-shdays').value = x.days;
+  $('pd-shdays').placeholder = days ? 'O da loja: ' + days : 'Ex.: 5';
+  if(force || !busyIn('#pd-shopts')) $('pd-shopts').innerHTML = x.opts.map(function(o, i){
+    return '<div class="shbox"><div class="hd"><span>Opção ' + (i+1) + '</span><button type="button" data-rmo="' + i + '">Remover</button></div><div class="field"><label for="pd-sho-n' + i + '">Nome</label><input id="pd-sho-n' + i + '" type="text" maxlength="24" placeholder="Ex.: Tamanho" value="' + esc(o.n) + '"></div><div class="field" style="margin-bottom:14px"><label for="pd-sho-v' + i + '">Escolhas <span class="hint">separadas por vírgula</span></label><input id="pd-sho-v' + i + '" type="text" placeholder="Ex.: Preto, Branco, Vermelho" value="' + esc(o.v) + '"></div></div>';
+  }).join('');
+  $('btn-pd-shopt').hidden = x.opts.length >= 3;
+}
+
+/* ---- o pedido da loja, lido de volta ----
+   Entrega, desconto e pagamento chegam como linhas com "kind". */
+function inbParts(o){
+  var r = {items:[], ship:null, disc:0, discs:[], pay:''};
+  (o.items || []).forEach(function(i){
+    if(!i) return;
+    if(!i.kind) r.items.push(i);
+    else if(i.kind === 'entrega') r.ship = i;
+    else if(i.kind === 'desconto'){ r.disc += Math.max(0, -num(i.price)); r.discs.push(i); }
+    else if(i.kind === 'pagamento') r.pay = String(i.name || '');
+  });
+  return r;
+}
+/* O carrinho roda no celular do cliente, então os valores que chegam são os
+   que ELE mandou. Antes de aprovar, o app refaz a conta com os seus preços. */
+function inbCheck(o){
+  if(o.code !== SHOP_CODE) return [];
+  var s = shop(), r = inbParts(o), out = [], sub = 0, max = 0;
+  r.items.forEach(function(i){
+    var p = collById('products', i.id), q = Math.max(1, Math.round(num(i.qty)));
+    sub += num(i.price)*q;
+    if(!p) return;
+    var v = shopView(p);
+    if(v.price > 0 && num(i.price) < v.price - .009) out.push(i.name + ' veio por ' + brl(num(i.price)) + ' e hoje custa ' + brl(v.price));
+  });
+  r.discs.forEach(function(d){
+    var c = d.code && s.cups.filter(function(x){ return shopCode(x.code) === d.code; })[0];
+    if(d.code && !c) out.push('o cupom ' + d.code + ' não está cadastrado');
+    if(c) max += c.type === 'brl' ? num(c.v) : c.type === 'ship' ? 0 : sub*num(c.v)/100;
+  });
+  max += sub*num(s.pay.off)/100;
+  if(r.disc > max + .02) out.push('o desconto de ' + brl(r.disc) + ' é maior que o das suas regras');
+  if(r.ship && !r.ship.ask){
+    var sh = s.ship.filter(function(x){ return String(x.name).trim() === r.ship.name; })[0], fr = r.discs.some(function(d){ return d.code && !num(d.price); });
+    if(sh && sh.kind !== 'pickup' && num(r.ship.price) < num(sh.price) - .009 && !fr && !(num(sh.freeOver) > 0 && sub - r.disc >= num(sh.freeOver) - .009)) out.push('o frete veio por ' + brl(num(r.ship.price)) + ' e está cadastrado por ' + brl(num(sh.price)));
+  }
+  if(num(o.total) > 0 && Math.abs(num(o.total) - (sub - r.disc + (r.ship ? num(r.ship.price) : 0))) > .05) out.push('o total não bate com a soma dos itens');
+  return out;
+}
+/* de onde pedido pode chegar: os links públicos e a loja */
+function inbSources(live){
+  var l = (S.links || []).filter(function(x){ return !live || num(x.publishedAt) > 0; }).map(function(x){ return {id:x.id, code:x.code}; });
+  if(S.shop.length && num(shop()[live ? 'publishedAt' : 'since']) > 0) l.unshift({id:'loja', code:SHOP_CODE});
+  return l;
+}
+
 /* ============ pedidos do catálogo (caixa de entrada) ============
    A outra ponta do link público. A página do cliente manda o pedido pelo
    WhatsApp E grava uma cópia em `pub/{código}/orders` — a mensagem é a
@@ -13022,7 +13814,7 @@ function inbTotal(o){
 function inbCount(o){
   var n = Math.round(num(o.n));
   if(n > 0) return n;
-  return (o.items || []).reduce(function(a, it){ return a + Math.round(num(it.qty)); }, 0);
+  return inbParts(o).items.reduce(function(a, it){ return a + Math.round(num(it.qty)); }, 0);
 }
 function inbDoc(o){ return SYNC.F.doc(SYNC.db, 'pub', o.code, 'orders', o.id); }
 
@@ -13030,15 +13822,20 @@ function openInbox(){
   renderInbox();
   /* buscar sozinho na primeira visita da sessão: quem abre esta tela quer ver
      pedido, não apertar um botão para ver pedido */
-  if(!INB.at && !INB.busy && online() && (S.links || []).length) inbLoad();
+  if(!INB.at && !INB.busy && online() && inbSources().length) return inbLoad();
+  /* com a loja no ar os pedidos chegam em segundo plano, antes de alguém abrir
+     esta tela: vistos eles só ficam agora */
+  var newest = INB.list.length ? num(INB.list[0].at) : 0;
+  if(newest > inbSeen()) setTimeout(function(){ inbMarkSeen(newest); }, 1500);
 }
 
-function inbLoad(){
+function inbLoad(quiet){
+  quiet = quiet === true;   /* o botão passa o evento do clique aqui */
   if(!online()){
-    inbMsg('<div class="alert">Para ver os pedidos é preciso estar conectado à nuvem. Entre na sua conta em <button type="button" class="golink" data-go="data">Ajustes › Meus dados</button>.</div>');
+    if(!quiet) inbMsg('<div class="alert">Para ver os pedidos é preciso estar conectado à nuvem. Entre na sua conta em <button type="button" class="golink" data-go="data">Ajustes › Meus dados</button>.</div>');
     return;
   }
-  var links = (S.links || []).slice();
+  var links = inbSources();
   if(!links.length){ renderInbox(); return; }
   var F = SYNC.F, db = SYNC.db;
   INB.busy = true;
@@ -13069,8 +13866,10 @@ function inbLoad(){
     inbMsg('');
     renderInbox();
     paintNavCounts();
+    if(currentView === 'shop' && shopTab === 'home') renderShopHome();
     var newest = INB.list.length ? num(INB.list[0].at) : 0;
-    if(newest > inbSeen()) setTimeout(function(){ inbMarkSeen(newest); }, 1500);
+    /* carregado em segundo plano ninguém viu nada ainda: o selo de novo fica */
+    if(currentView === 'inbox' && newest > inbSeen()) setTimeout(function(){ inbMarkSeen(newest); }, 1500);
   }).catch(function(e){
     INB.busy = false;
     inbMsg('<div class="alert">Não deu para buscar os pedidos agora: ' +
@@ -13083,23 +13882,23 @@ function renderInbox(){
   if(!el) return;
   $('btn-inb-load').textContent = INB.busy ? 'Buscando...' : (INB.at ? 'Buscar de novo' : 'Buscar pedidos');
   $('btn-inb-load').disabled = INB.busy;
-  $('btn-inb-test').disabled = INB.busy || !(S.links || []).filter(function(l){ return num(l.publishedAt) > 0; }).length;
+  $('btn-inb-test').disabled = INB.busy || !inbSources(true).length;
 
-  if(!(S.links || []).length){
-    el.innerHTML = emptyBox('Nenhum link no ar',
-      'Os pedidos desta tela nascem no link público: o cliente abre o endereço, monta o carrinho, escreve nome, WhatsApp e e-mail e envia. Crie o link primeiro.',
-      'btn-inb-go-share', 'Ir para o link público');
-    var b = qsa(el, '[data-empty-go="btn-inb-go-share"]')[0];
-    if(b) b.addEventListener('click', function(){ go('share'); });
+  if(!inbSources().length){
+    el.innerHTML = emptyBox('Nenhum pedido ainda',
+      'Os pedidos desta tela nascem na sua loja e nos links públicos: o cliente monta o carrinho, escreve nome, WhatsApp e e-mail e envia. Publique a loja primeiro.',
+      'btn-inb-go-shop', 'Ir para a minha loja');
+    var b = qsa(el, '[data-empty-go="btn-inb-go-shop"]')[0];
+    if(b) b.addEventListener('click', function(){ go('shop'); });
     return;
   }
   if(!INB.list.length){
     el.innerHTML = INB.at
       ? emptyBox('Nenhum pedido ainda',
-          'Ninguém enviou pedido pelo link até agora. Quando alguém enviar, ele aparece aqui — e a mensagem chega no seu WhatsApp na mesma hora. ' +
+          'Ninguém enviou pedido até agora. Quando alguém enviar, ele aparece aqui — e a mensagem chega no seu WhatsApp na mesma hora. ' +
           'Para conferir se o caminho está aberto, use <b>Testar o recebimento</b>.')
-      : emptyBox('Pedidos do catálogo',
-          'Toque em <b>Buscar pedidos</b> para ver o que chegou pelo seu link público.');
+      : emptyBox('Pedidos online',
+          'Toque em <b>Buscar pedidos</b> para ver o que chegou.');
     return;
   }
 
@@ -13126,21 +13925,23 @@ function inbById(id){
 function inbCard(o, seen){
   var tot = inbTotal(o), n = inbCount(o), id = esc(o.id);
   var novo = num(o.at) > seen && !o.done;
-  var wa = waPhone(o.fone);
-  var items = (o.items || []).map(function(it){
+  var wa = waPhone(o.fone), pt = inbParts(o), chk = o.done ? [] : inbCheck(o);
+  var items = pt.items.map(function(it){
     var p = S.products.filter(function(x){ return x.id === it.id; })[0];
     var q = Math.round(num(it.qty)) || 1, pr = num(it.price);
     return '<span class="r' + (p ? '' : ' gone') + '">' +
-        '<b>' + esc(it.name || 'Produto') + (p ? '' : ' — não está mais no catálogo') + '</b>' +
+        '<b>' + esc(it.name || 'Produto') + (p ? '' : ' — não está mais no catálogo') + (it.opts ? '<br><span class="hint">' + esc(it.opts) + '</span>' : '') + '</b>' +
         '<span class="q">' + q + (pr > 0 ? ' × ' + brl(pr) + ' = ' + brl(q * pr) : ' un.') + '</span>' +
       '</span>';
-  }).join('');
+  }).join('') + pt.discs.map(function(d){ return '<span class="r"><span>' + esc(d.name) + '</span><span class="q">' + (num(d.price) ? '- ' + brl(-num(d.price)) : 'frete grátis') + '</span></span>'; }).join('') +
+  (pt.ship ? '<span class="r"><span>' + esc(pt.ship.name) + (pt.ship.addr ? '<br><span class="hint">' + esc(pt.ship.addr) + '</span>' : '') + '</span><span class="q">' + (pt.ship.ask ? 'a combinar' : num(pt.ship.price) > 0 ? brl(num(pt.ship.price)) : 'sem custo') + '</span></span>' : '') +
+  (pt.pay ? '<span class="r"><span>Pagamento</span><span class="q">' + esc(pt.pay) + '</span></span>' : '');
 
   return '<div class="inb' + (novo ? ' novo' : '') + '">' +
     '<div class="inb-hd">' +
       '<span class="mid">' +
         '<span class="inb-nm">' + esc(o.name || 'Sem nome') + '</span>' +
-        '<span class="inb-when">' + esc(inbWhen(o.at)) + ' · nº ' + esc(inbNo(o)) + '</span>' +
+        '<span class="inb-when">' + esc(inbWhen(o.at)) + ' · nº ' + esc(inbNo(o)) + (o.code === SHOP_CODE ? ' · pela loja' : '') + '</span>' +
       '</span>' +
       (novo ? '<span class="airpill hot"><span class="d"></span>Novo</span>' : '') +
       (o.done ? '<span class="airpill on"><span class="d"></span>Atendido</span>' : '') +
@@ -13155,6 +13956,8 @@ function inbCard(o, seen){
     '</div>' +
     (o.note ? '<div class="inb-say">' + esc(o.note) + '</div>' : '') +
     '<div class="inb-it">' + items + '</div>' +
+    (chk.length ? '<div class="alert" style="margin:12px 0 0"><b>Confira antes de aprovar:</b> ' + esc(chk.join('; ')) + '.</div>' : '') +
+    (pt.pay === 'Pix' && !o.done ? '<p class="note">Veja no banco se o Pix caiu antes de começar a produzir.</p>' : '') +
     '<div class="btnrow" style="margin-top:12px">' +
       '<button type="button" class="btn primary" data-inb-order="' + id + '">Levar para o orçamento</button>' +
       (wa ? '<button type="button" class="btn" data-inb-wa="' + id + '">Responder</button>' : '') +
@@ -13170,11 +13973,11 @@ function inbCard(o, seen){
    que a pessoa VIU no catálogo, e o recado dela na observação */
 function inbToOrder(o){
   if(!o) return;
-  var miss = [], rows = [];
-  (o.items || []).forEach(function(it){
+  var miss = [], rows = [], pt = inbParts(o);
+  pt.items.forEach(function(it){
     var p = S.products.filter(function(x){ return x.id === it.id; })[0];
     if(!p){ miss.push(it.name || 'produto'); return; }
-    rows.push({p:p, q:Math.max(1, Math.round(num(it.qty)) || 1), price:num(it.price)});
+    rows.push({p:p, q:Math.max(1, Math.round(num(it.qty)) || 1), price:num(it.price), opts:String(it.opts || '')});
   });
   if(!rows.length){
     inbMsg('<div class="alert">Nenhum produto deste pedido está no catálogo hoje — nada para levar. Monte o orçamento na calculadora.</div>');
@@ -13200,17 +14003,24 @@ function inbToOrder(o){
       c.email = String(o.mail).trim();
       c.updatedAt = Date.now();
     }
+    if(pt.ship && pt.ship.addr && !String(c.address||'').trim()){ c.address = String(pt.ship.addr); c.updatedAt = Date.now(); }
     orderSetClient(c);
   } else {
     S.order.client = String(o.name || '');
     S.order.contact = String(o.fone || '');
   }
   S.order.note = (String(o.note || '').trim() ? String(o.note).trim() + '\n' : '') +
-                 'Pedido nº ' + inbNo(o) + ', recebido pelo link público em ' + inbWhen(o.at) + '.' +
+                 'Pedido nº ' + inbNo(o) + ', recebido ' + (o.code === SHOP_CODE ? 'pela loja' : 'pelo link público') + ' em ' + inbWhen(o.at) + '.' +
+                 (pt.ship ? '\nEntrega: ' + pt.ship.name + (pt.ship.ask ? ' (valor a combinar)' : '') + (pt.ship.addr ? '. ' + pt.ship.addr : '') + '.' : '') +
+                 (pt.pay ? '\nPagamento: ' + pt.pay + '.' : '') +
                  (miss.length ? '\nFora do catálogo hoje: ' + miss.join(', ') + '.' : '');
   rows.forEach(function(r){
-    S.order.items.push(productItem(r.p, r.q, r.price > 0 ? r.price : productPrice(r.p)));
+    var it = productItem(r.p, r.q, r.price > 0 ? r.price : productPrice(r.p));
+    if(r.opts) it.name += ' (' + r.opts + ')';
+    S.order.items.push(it);
   });
+  S.order.discount = Math.round(pt.disc*100)/100;
+  S.order.shipping = pt.ship ? Math.max(0, num(pt.ship.price)) : 0;
   persist();
   refreshOrderInputs(); fillClientSelect(); renderOrder();
   inbDone(o, true);
@@ -13224,10 +14034,13 @@ function inbReply(o){
   var st = S.settings, tot = inbTotal(o);
   var l = ['*' + (st.biz || 'L.Y.K.E 3D') + '*', ''];
   l.push('Oi, ' + String(o.name || '').split(' ')[0] + '! Recebi o seu pedido nº ' + inbNo(o) + ':');
-  (o.items || []).forEach(function(it){
+  var pt = inbParts(o);
+  pt.items.forEach(function(it){
     var q = Math.round(num(it.qty)) || 1, pr = num(it.price);
-    l.push('• ' + (it.name || 'Produto') + ' — ' + q + (pr > 0 ? ' × ' + brl(pr) + ' = ' + brl(q * pr) : ' un.'));
+    l.push('• ' + (it.name || 'Produto') + (it.opts ? ' (' + it.opts + ')' : '') + ' — ' + q + (pr > 0 ? ' × ' + brl(pr) + ' = ' + brl(q * pr) : ' un.'));
   });
+  if(pt.disc > 0) l.push('Desconto: -' + brl(pt.disc));
+  if(pt.ship) l.push('Entrega: ' + pt.ship.name + (num(pt.ship.price) > 0 ? ' — ' + brl(num(pt.ship.price)) : pt.ship.ask ? ' — a combinar' : ''));
   if(tot > 0) l.push('', '*Total: ' + brl(tot) + '*');
   l.push('', 'Já vou confirmar prazo e forma de entrega com você.');
   waOpen(l.join('\n'), o.fone);
@@ -13279,9 +14092,9 @@ function fsWrap(v){
   return {stringValue:String(v == null ? '' : v)};
 }
 function inbTest(){
-  var l = (S.links || []).filter(function(x){ return num(x.publishedAt) > 0; })[0];
+  var l = inbSources(true)[0];
   if(!l){
-    inbMsg('<div class="alert">Publique um link primeiro: é dentro dele que o pedido é gravado.</div>');
+    inbMsg('<div class="alert">Publique a loja ou um link primeiro: é dentro deles que o pedido é gravado.</div>');
     return;
   }
   var cfg = SYNC.cfg || {};
@@ -13306,7 +14119,7 @@ function inbTest(){
       if(online()){
         SYNC.F.deleteDoc(SYNC.F.doc(SYNC.db, 'pub', l.code, 'orders', id)).catch(function(){});
       }
-      inbMsg('<div class="gcok"><b>Caminho aberto.</b> Um pedido enviado pelo link cai aqui nesta tela. (O teste já foi apagado.)</div>');
+      inbMsg('<div class="gcok"><b>Caminho aberto.</b> Um pedido enviado pela loja ou pelo link cai aqui nesta tela. (O teste já foi apagado.)</div>');
       return;
     }
     inbMsg('<div class="alert"><b>O pedido do cliente não seria gravado.</b> ' +
@@ -13458,6 +14271,7 @@ function bindSettings(){
     var ids = [];
     S.products.forEach(function(p){ (p.photos||[]).forEach(function(x){ ids.push(x); }); });
     S.buys.forEach(function(p){ (p.photos||[]).forEach(function(x){ ids.push(x); }); });
+    ids = ids.concat(shopOwnPhotos());
     Promise.all(ids.map(function(id){ return photoGet(id).then(function(v){ return [id, v]; }); })).then(function(pairs){
       var photos = {};
       pairs.forEach(function(p){ if(p[1]) photos[p[0]] = {thumb:p[1].thumb, full:p[1].full, v:p[1].v || 1}; });
@@ -13732,6 +14546,10 @@ var TOUR = [
    t:'Catálogo de produtos',
    d:'Ordene por <b>lucro por hora</b>: o seu recurso escasso não é dinheiro, é hora de impressora. Duas peças com o mesmo lucro não valem o mesmo se uma leva 2 h e a outra 20 h.'},
 
+  {view:'shop', sel:'#shop-state',
+   t:'A sua loja na internet',
+   d:'Os produtos do catálogo que têm nome e preço já aparecem nela, com foto, carrinho, entrega e Pix. Em <b>Loja</b>, no menu, você escolhe o visual, publica e manda o endereço para os clientes.'},
+
   {view:'buys', sel:'#btn-add-buy',
    t:'Compras e notas',
    d:'<b>Nova</b> não abre uma ficha em branco: abre a sua prateleira. Toque no rolo ou no insumo que chegou e o app preenche descrição, preço, loja e link — você só confere o valor. O rolo comprado enche o estoque sozinho, e o insumo passa a aparecer na calculadora com o preço que você pagou.'},
@@ -13974,6 +14792,7 @@ bindOrder();
 bindProducts();
 bindShare();
 bindInbox();
+bindShop();
 bindClients();
 bindBuys();
 bindSaved();
