@@ -1751,22 +1751,87 @@ que fica com você passou a se chamar **Sua margem**. No prejuízo, continua
 - **Segundos não contam como mudança.** Tempo importado com segundos fazia a
   ficha acusar "há mudanças" sem ninguém ter mexido.
 
+# Adendo — Loja
+
+## 74. A loja virtual
+
+`loja.html` é uma loja com endereço fixo, no espírito das plataformas prontas:
+página inicial com banners, categorias, destaques, ofertas e novidades; página
+de produto com opções e cálculo de entrega por CEP; carrinho; cupom; e uma
+página só para finalizar, com Pix (QR Code e copia e cola com o valor certo).
+
+**A loja não tem cadastro de produto.** Entra nela todo produto do catálogo com
+nome e preço. O que é só de venda fica em `p.shop`, na ficha do produto, bloco
+**Na loja**: `off`, `feat` (destaque), `mode` (`promo` ou `ask`, sob consulta),
+`promo`, `avail` (`ready` ou `out`), `days` e `opts` (até 3, mesmo preço).
+
+## 75. No app
+
+O menu ganhou o grupo **Loja**: Minha loja, Visual da loja, Produtos na loja,
+Ideias e Instagram, Entrega, Pagamento e cupons, Contato e textos. Tudo fica num documento,
+`S.shop[0]` (`orgs/empresa/shop/loja`), criado só na primeira edição.
+
+- **Prévia**: `loja.html?previa=1` lê `localStorage['calc3d-loja-previa']` e as
+  fotos do aparelho. Não envia pedido.
+- **Publicar** grava `pub/loja` e só as fotos que ainda não subiram.
+- **Atualizar sozinha**: seis segundos depois de uma edição neste aparelho, fora
+  da ficha do produto e com a nuvem toda recebida. `pubHash` diz se mudou algo.
+
+## 76. O pedido
+
+Vai para `pub/loja/orders`. Entrega, desconto e pagamento são linhas de `items`
+com `kind` (`entrega`, `desconto`, `pagamento`), então cabem nas regras já
+publicadas. *Pedidos do catálogo* virou **Pedidos online** e reúne loja e links.
+`inbCheck` refaz a conta com os preços do app e avisa quando o pedido não bate.
+*Levar para o orçamento* leva também frete, desconto, opções e endereço.
+
+## 77. Dois jeitos de mostrar e a página Ideias
+
+- **Cardápio** (`lay:'menu'`, o padrão): a loja inteira numa página, com logo,
+  banner, cálculo de entrega, busca que filtra na hora, barra de categorias que
+  acompanha a rolagem e o produto em linha. No computador o carrinho fica ao
+  lado. **Vitrine** (`lay:'vitrine'`): fotos grandes, uma página por categoria.
+- No celular há um menu embaixo: Início, Ideias, Ofertas, Pedidos e WhatsApp.
+  **Pedidos** mostra os 12 últimos feitos naquele aparelho.
+- **Ideias**: *Em alta* sai dos pedidos aprovados dos últimos 90 dias
+  (`shopHot`; vai só a ordem, sem quantidades), sugestões montadas em **Loja ›
+  Ideias e Instagram** (`tips`), *Presentes até R$ 50* e *Para levar logo*
+  automáticos, e postagens do Instagram (`posts`) no quadro oficial `/embed/`.
+- O código e a **chave Pix** só são mostrados na tela do pedido concluído, com o
+  total fechado.
+
+## 78. Limites
+
+Cartão não é cobrado na loja (você manda o link), o Pix não é confirmado sozinho
+e o frete é o valor cadastrado, sem consulta aos Correios. As postagens do Instagram são links colados à mão:
+buscar as últimas sozinho exige um servidor com autorização do Instagram.
+
+## 79. A cor do fundo sai do logo
+
+Ao enviar o logo em **Loja › Visual da loja**, o app lê a cor da beirada da
+imagem (`edgeColor`) e a usa como fundo da página da loja (`bg`). Dá para trocar
+à mão. Logo com fundo transparente continua transparente (`makeLogo`), e fundo
+escuro demais para ler o texto é trocado pelo bege padrão. A loja usa uma fonte
+só, Albert Sans, e na lista a peça inteira é o link, sem botão sobre a foto. O logo de fábrica da
+loja é `lyke-loja.webp`, com o relevo e as sombras e o fundo já transparente; o
+fundo de fábrica, `#F6EEE8`, é o tom do arquivo original.
+
 ---
 
 # Adendo — Início, fila de produção e pedidos que andam
 
-## 74. O problema
+## 80. O problema
 
 O app calculava bem e parava aí. Abria numa calculadora vazia, no celular tudo
 ficava atrás do ☰, o pedido aprovado não ia para lugar nenhum, a data de entrega
 só aparecia dentro do pedido e a primeira abertura começava com um tutorial de
 26 telas.
 
-## 75. O que entrou
+## 81. O que entrou
 
 - **Início** é a primeira tela. Diz o que precisa de você: prazo de até dois dias
   ou vencido, entregue sem receber, orçamento sem resposta há 3 a 30 dias,
-  filamento acabando e pedido que chegou pelo link. Cada linha tem o botão que
+  filamento acabando e pedido que chegou pela loja ou pelo link. Cada linha tem o botão que
   resolve (*Começar*, *Entreguei*, *Cobrar*, *Recebi*, *Lembrar*, *Comprei*). Ao
   lado, o que vem na impressora e o dinheiro do mês.
 - **Primeiros passos**, no Início, para quem tem menos de três pedidos e
@@ -1788,17 +1853,18 @@ só aparecia dentro do pedido e a primeira abertura começava com um tutorial de
 - **Entrega no orçamento.** O campo fica em *Cliente, entrega e desconto* e a data
   sai no WhatsApp e no PDF.
 - **Navegação.** Barra inferior no celular (Início, Pedidos, Calcular, Fila,
-  Produtos), menu em Dia a dia, Preço, Catálogo, Dinheiro, Cadastros e Ajustes. O
-  voltar do aparelho volta uma tela, e com o menu ou a busca abertos só os fecha.
-  A busca também acha clientes, pedidos e produtos.
+  Produtos), menu em Dia a dia, Preço, Catálogo, Loja, Dinheiro, Cadastros e
+  Ajustes. *Pedidos online* fica no Dia a dia. O voltar do aparelho volta uma tela,
+  e com o menu ou a busca abertos só os fecha. A busca também acha clientes,
+  pedidos e produtos.
 
-## 76. O que mudou de sentido
+## 82. O que mudou de sentido
 
 - **A receber** não soma mais orçamentos: eles aparecem à parte, como *fora do
   total*. O valor pode ficar menor do que era, sem nenhum pedido ter mudado.
 - Enviar pelo WhatsApp não tira mais o app da tela em que estava.
 
-## 77. Compatibilidade
+## 83. Compatibilidade
 
 A conta do preço não mudou. Os campos novos do pedido (`done`, `onPrinter`,
 `deliveredAt`, `stockPending`) são opcionais, e os antigos abrem como estavam. As
