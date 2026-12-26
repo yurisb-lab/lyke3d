@@ -13263,7 +13263,7 @@ function shareThisProduct(p){
    só dela fica em S.shop[0] (um documento, orgs/empresa/shop/loja) e o que é
    de um produto na loja fica em p.shop, dentro do próprio produto. */
 var SHOP_CODE = 'loja', SHOP_PREV = 'calc3d-loja-previa';
-var SHOP_BG = '#F1E9DC';
+var SHOP_BG = '#F6EEE8';
 var SHOP_COLORS = ['#CF3550','#16233F','#3F7A49','#8B4E2B','#2F5FC4','#D9480F'];
 var shopTab = 'home', shopQuery = '', shopFileTo = null, SHBUSY = false, SHDRAFT = null;
 
@@ -13593,9 +13593,9 @@ function shopFld(kind, x, f, label, attrs, hint){ var id = 'sh-' + kind + '-' + 
 function renderShopLook(){
   var s = shop();
   $('shop-prevrow').hidden = !pubHosted();
-  $('shop-logo').innerHTML = '<button type="button" class="shimg logo has" data-up="logo" aria-label="Trocar o logo">' + (s.logo ? '<img data-photo="' + esc(s.logo) + '" data-kind="full" alt="Logo da loja">' : '<img src="lyke-logo.png" alt="Logo da L.Y.K.E 3D">') + '</button>' +
+  $('shop-logo').innerHTML = '<button type="button" class="shimg logo has" data-up="logo" aria-label="Trocar o logo">' + (s.logo ? '<img data-photo="' + esc(s.logo) + '" data-kind="full" alt="Logo da loja">' : '<img src="lyke-loja.webp" alt="Logo da L.Y.K.E 3D">') + '</button>' +
     '<div class="btnrow" style="margin:0"><button type="button" class="btn" data-up="logo">Trocar logo</button>' + (s.logo ? '<button type="button" class="btn ghost" id="sh-logox">Voltar ao original</button>' : '') + '</div>';
-  if($('sh-logox')) $('sh-logox').addEventListener('click', function(){ shopTouch(function(s){ photoDel(s.logo); s.logo = ''; }); renderShopLook(); });
+  if($('sh-logox')) $('sh-logox').addEventListener('click', function(){ shopTouch(function(s){ photoDel(s.logo); s.logo = ''; s.bg = ''; }); renderShopLook(); });
   $('shop-bg').innerHTML = '<input type="color" id="sh-bg" value="' + safeColor(s.bg, SHOP_BG) + '">' + (s.logo ? '<button type="button" class="btn" id="sh-bgx" style="width:auto">Usar a cor do logo</button>' : '');
   if($('sh-bgx')) $('sh-bgx').addEventListener('click', function(){
     photoGet(shop().logo).then(function(p){ return p ? edgeColor(p.full || p.thumb) : ''; }).then(function(c){

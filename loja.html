@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F1E9DC">
+<meta name="theme-color" content="#F6EEE8">
 <meta name="description" content="Loja da L.Y.K.E 3D: colecionáveis, design e personalizados em impressão 3D.">
 <meta property="og:title" content="L.Y.K.E 3D">
 <meta property="og:description" content="Colecionáveis, design e personalizados em impressão 3D.">
@@ -33,7 +33,7 @@
   --c:#CF3550; --on-c:#fff; --c-text:#B52C45;
   --rosa:#EE6C82; --marinho:#16233F; --verde:#6A9F6D; --marrom:#8B4E2B;
   --ink:#16233F; --ink2:#4C5872; --ink3:#5D677E;
-  --bg:#F1E9DC; --tint:color-mix(in srgb,var(--ink) 5%,var(--bg)); --tint2:color-mix(in srgb,var(--ink) 10%,var(--bg));
+  --bg:#F6EEE8; --tint:color-mix(in srgb,var(--ink) 5%,var(--bg)); --tint2:color-mix(in srgb,var(--ink) 10%,var(--bg));
   --line:color-mix(in srgb,var(--ink) 14%,var(--bg)); --line2:color-mix(in srgb,var(--ink) 28%,var(--bg));
   --ok:#2C6E3B; --ok-bg:#EAF4EB; --warn:#7A5200; --warn-bg:#FDF3DC; --err:#B3261E;
   --wa:#147A3D;
@@ -684,7 +684,7 @@ function prep(d){
   var c = hex(d.color, '#CF3550'), r = document.documentElement.style;
   /* o fundo da página é o fundo do logo. Se for escuro demais para a tinta da
      loja, fica o bege de sempre: ler vem antes de combinar */
-  var bg = hex(d.bg, '#F1E9DC'); if(contrast(bg, '#16233F') < 8) bg = '#F1E9DC';
+  var bg = hex(d.bg, '#F6EEE8'); if(contrast(bg, '#16233F') < 8) bg = '#F6EEE8';
   r.setProperty('--bg', bg);
   document.querySelector('meta[name=theme-color]').content = bg;
   r.setProperty('--c', c);
@@ -778,7 +778,7 @@ function shipPrice(s){ return s.ask ? 'a combinar' : (s.price > 0 ? brl(s.price)
 
 /* ---------- moldura: topo e rodapé ---------- */
 function waLink(t){ var n = digits(D.wa); if(!n) return ''; if(n.length <= 11) n = '55' + n; return 'https://wa.me/' + n + (t ? '?text=' + encodeURIComponent(t) : ''); }
-function logo(){ return D.logo ? img(D.logo, D.name, true) : '<img src="lyke-logo.png" width="416" height="346" alt="' + esc(D.name) + '">'; }
+function logo(){ return D.logo ? img(D.logo, D.name, true) : '<img src="lyke-loja.webp" width="900" height="748" alt="' + esc(D.name) + '">'; }
 function hasSale(){ return ITEMS.some(function(i){ return i.was && i.avail !== 'out'; }); }
 function pages(){
   var p = [];

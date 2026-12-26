@@ -1812,4 +1812,6 @@ Ao enviar o logo em **Loja › Visual da loja**, o app lê a cor da beirada da
 imagem (`edgeColor`) e a usa como fundo da página da loja (`bg`). Dá para trocar
 à mão. Logo com fundo transparente continua transparente (`makeLogo`), e fundo
 escuro demais para ler o texto é trocado pelo bege padrão. A loja usa uma fonte
-só, Albert Sans, e na lista a peça inteira é o link, sem botão sobre a foto.
+só, Albert Sans, e na lista a peça inteira é o link, sem botão sobre a foto. O logo de fábrica da
+loja é `lyke-loja.webp`, com o relevo e as sombras e o fundo já transparente; o
+fundo de fábrica, `#F6EEE8`, é o tom do arquivo original.

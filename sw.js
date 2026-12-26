@@ -13,7 +13,7 @@
 var VERSION = 'calc3d-v14';
 var SHELL = ['./', './index.html', './p.html', './loja.html', './manifest.webmanifest',
              './icone-192.png', './icone-512.png', './icone-512-mask.png', './icone-180.png',
-             './lyke-marca.png', './lyke-logo.png'];
+             './lyke-marca.png', './lyke-logo.png', './lyke-loja.webp'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(
