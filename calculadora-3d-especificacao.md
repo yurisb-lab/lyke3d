@@ -1787,8 +1787,8 @@ publicadas. *Pedidos do catálogo* virou **Pedidos online** e reúne loja e link
 
 ## 77. Dois jeitos de mostrar e a página Ideias
 
-- **Cardápio** (`lay:'menu'`, o padrão): a loja inteira numa página, com capa,
-  logo, cálculo de entrega, busca que filtra na hora, barra de categorias que
+- **Cardápio** (`lay:'menu'`, o padrão): a loja inteira numa página, com logo,
+  banner, cálculo de entrega, busca que filtra na hora, barra de categorias que
   acompanha a rolagem e o produto em linha. No computador o carrinho fica ao
   lado. **Vitrine** (`lay:'vitrine'`): fotos grandes, uma página por categoria.
 - No celular há um menu embaixo: Início, Ideias, Ofertas, Pedidos e WhatsApp.
@@ -1805,3 +1805,13 @@ publicadas. *Pedidos do catálogo* virou **Pedidos online** e reúne loja e link
 Cartão não é cobrado na loja (você manda o link), o Pix não é confirmado sozinho
 e o frete é o valor cadastrado, sem consulta aos Correios. As postagens do Instagram são links colados à mão:
 buscar as últimas sozinho exige um servidor com autorização do Instagram.
+
+## 79. A cor do fundo sai do logo
+
+Ao enviar o logo em **Loja › Visual da loja**, o app lê a cor da beirada da
+imagem (`edgeColor`) e a usa como fundo da página da loja (`bg`). Dá para trocar
+à mão. Logo com fundo transparente continua transparente (`makeLogo`), e fundo
+escuro demais para ler o texto é trocado pelo bege padrão. A loja usa uma fonte
+só, Albert Sans, e na lista a peça inteira é o link, sem botão sobre a foto. O logo de fábrica da
+loja é `lyke-loja.webp`, com o relevo e as sombras e o fundo já transparente; o
+fundo de fábrica, `#F6EEE8`, é o tom do arquivo original.
