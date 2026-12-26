@@ -1946,7 +1946,7 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
 .shck:hover .m{color:var(--hot)}
 .shck:hover .m span{color:var(--ink2)}
 .swat{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.swat button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);cursor:pointer;padding:0}
+.swat button:not(.btn){width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);cursor:pointer;padding:0}
 .swat button[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
 .swat input[type="color"]{width:64px;min-height:44px;height:44px}
 .shbox{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
@@ -3172,12 +3172,14 @@ textarea{min-height:104px;font-family:var(--code);font-size:13px;line-height:1.5
           <div class="card">
             <div class="row"><div class="field"><label for="sh-name">Nome da loja</label><input id="sh-name" data-sh="name" type="text" maxlength="60" placeholder="L.Y.K.E 3D"></div></div>
             <div class="field"><label>Logo</label><div id="shop-logo"></div></div>
+            <div class="field"><label for="sh-bg">Cor do fundo da página <span class="hint">— sai do fundo do seu logo</span></label>
+              <div class="swat" id="shop-bg"></div></div>
             <div class="field"><label for="sh-color">Cor dos botões e detalhes</label>
               <div class="swat" id="shop-swat"></div></div>
           </div>
           <h2 class="section">Abertura</h2>
           <div class="card">
-            <div class="field"><label for="sh-slogan">Frase principal <span class="hint">— aparece grande quando não há banner</span></label><input id="sh-slogan" data-sh="slogan" type="text" maxlength="70" placeholder="Colecionáveis, design e personalizados"></div>
+            <div class="field"><label for="sh-slogan">Frase principal <span class="hint">— logo abaixo do seu logo</span></label><input id="sh-slogan" data-sh="slogan" type="text" maxlength="70" placeholder="Colecionáveis, design e personalizados"></div>
             <div class="field"><label for="sh-notice">Aviso no alto da página <span class="hint">— opcional</span></label><input id="sh-notice" data-sh="notice" type="text" maxlength="110" placeholder="Ex.: encomendas de Natal até 10 de dezembro"></div>
           </div>
           <h2 class="section">Banners</h2>
@@ -10972,7 +10974,7 @@ function refreshAfterSync(coll){
   /* a loja lê produtos, categorias e ela mesma; quem está digitando num campo
      dela não perde o cursor */
   if(currentView === 'shop' && !busyIn('#v-shop')) renderShop();
-  if(!shBoot && !COLLS.some(function(c){ return !SYNC.ready[c]; })){ shBoot = true; shopAutoSoon(); }
+  if(!shBoot && !COLLS.some(function(c){ return !SYNC.ready[c]; })){ shBoot = true; shopBgCheck(); shopAutoSoon(); }
   if(coll === 'shop' && !INB.at && !INB.busy && inbSources().length) setTimeout(function(){ if(!INB.at) inbLoad(true); }, 1200);
   if(current === 'dash') renderDash();
   render();
@@ -13261,12 +13263,13 @@ function shareThisProduct(p){
    só dela fica em S.shop[0] (um documento, orgs/empresa/shop/loja) e o que é
    de um produto na loja fica em p.shop, dentro do próprio produto. */
 var SHOP_CODE = 'loja', SHOP_PREV = 'calc3d-loja-previa';
+var SHOP_BG = '#F1E9DC';
 var SHOP_COLORS = ['#CF3550','#16233F','#3F7A49','#8B4E2B','#2F5FC4','#D9480F'];
 var shopTab = 'home', shopQuery = '', shopFileTo = null, SHBUSY = false, SHDRAFT = null;
 
 function shopNew(){
   var c = String(S.settings.contact || '');
-  return {id:'loja', name:'', slogan:'', notice:'', logo:'', color:'#CF3550', lay:'menu', banners:[], auto:true,
+  return {id:'loja', name:'', slogan:'', notice:'', logo:'', color:'#CF3550', bg:'', lay:'menu', banners:[], auto:true,
     wa:waPhone(c) ? c : '', mail:'', insta:'', hours:'', owner:'', doc:'', addr:'', about:'', policy:'', prodDays:'',
     pay:{pix:false, pixType:'cpf', pixKey:'', pixName:'', pixCity:'', off:'', card:false, inst:'', instMin:'', cash:false},
     ship:[], cups:[], tips:[], posts:'', hot:true, publishedAt:0, since:0, pubPhotos:[], pubHash:'', createdAt:Date.now(), updatedAt:0};
@@ -13290,6 +13293,51 @@ function shopFix(s){
 }
 function shopAt(s, path){ return path.split('.').reduce(function(o,k){ return o == null ? o : o[k]; }, s); }
 function shopSet(s, path, v){ var ks = path.split('.'), l = ks.pop(); ks.reduce(function(o,k){ return o[k]; }, s)[l] = v; }
+/* A COR DO FUNDO DO LOGO. Lê a beirada da imagem: se ela é quase toda da mesma
+   cor, essa é a cor do fundo, e a página da loja passa a usá-la — o logo deixa
+   de parecer um adesivo colado. Beirada variada (uma foto) não diz nada. */
+function edgeColor(src){
+  return new Promise(function(res){
+    var im = new Image();
+    im.onerror = function(){ res(''); };
+    im.onload = function(){
+      var n = 80, c = document.createElement('canvas'), g = c.getContext('2d'), px = [], x, y, d;
+      c.width = c.height = n; g.drawImage(im, 0, 0, n, n); d = g.getImageData(0, 0, n, n).data;
+      for(y = 0; y < n; y++) for(x = 0; x < n; x++) if(x < 3 || y < 3 || x >= n-3 || y >= n-3){ var i = (y*n + x)*4; if(d[i+3] > 250) px.push([d[i], d[i+1], d[i+2]]); }
+      if(px.length < 800) return res('');
+      var med = [0,1,2].map(function(k){ return px.map(function(p){ return p[k]; }).sort(function(a,b){ return a-b; })[px.length >> 1]; });
+      var same = px.filter(function(p){ return Math.abs(p[0]-med[0]) + Math.abs(p[1]-med[1]) + Math.abs(p[2]-med[2]) < 36; }).length;
+      res(same/px.length > .85 ? '#' + med.map(function(v){ return ('0' + v.toString(16)).slice(-2); }).join('') : '');
+    };
+    im.src = src;
+  });
+}
+/* logo enviado antes de esta leitura existir: lê uma vez e guarda */
+var shBgFor = '';
+function shopBgCheck(){
+  var s = shop();
+  if(!S.shop.length || s.bg || !s.logo || shBgFor === s.logo) return;
+  var id = shBgFor = s.logo;
+  photoGet(id).then(function(p){
+    if(!p){ shBgFor = ''; return; }
+    return edgeColor(p.full || p.thumb).then(function(c){ if(c && shop().logo === id && !shop().bg){ shopTouch(function(s){ s.bg = c; }); if(currentView === 'shop' && shopTab === 'look') renderShopLook(); } });
+  }).catch(function(){});
+}
+/* logo com fundo transparente continua transparente: o caminho das fotos pinta
+   de branco, e viraria um quadrado branco na página */
+function makeLogo(file){
+  return loadImageFile(file).then(function(im){
+    var w = im.width || im.naturalWidth, h = im.height || im.naturalHeight, k = Math.min(1, 720/Math.max(w, h));
+    var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w*k)); c.height = Math.max(1, Math.round(h*k));
+    var g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height);
+    var d = g.getImageData(0, 0, c.width, c.height).data, holes = 0;
+    for(var i = 3; i < d.length; i += 4) if(d[i] < 200) holes++;
+    if(holes < d.length/4*.02) return makePhoto(file);
+    var u = c.toDataURL('image/webp', .92);
+    if(u.length > FULL_BUDGET) return makePhoto(file);
+    return {id:uid(), thumb:u, full:u, v:2, at:Date.now()};
+  });
+}
 function shopSub(kind, id){ return shop()[kind].filter(function(x){ return x.id === id; })[0] || null; }
 function shopLive(){ return num(shop().publishedAt) > 0; }
 function shopUrl(){ return pubBase().replace(/p\.html$/, 'loja.html'); }
@@ -13341,7 +13389,7 @@ function shopPayload(){
       feat:v.x.feat, avail:v.x.avail || 'order', days:Math.round(num(v.x.days)), opts:shopOpts(v.x), at:num(p.createdAt)};
   });
   var key = pixKey(s.pay.pixType, s.pay.pixKey);
-  return {v:1, name:t(s.name) || t(S.settings.biz) || 'L.Y.K.E 3D', slogan:t(s.slogan), notice:t(s.notice), logo:String(s.logo || ''), color:safeColor(s.color, '#CF3550'), lay:s.lay === 'vitrine' ? 'vitrine' : 'menu',
+  return {v:1, name:t(s.name) || t(S.settings.biz) || 'L.Y.K.E 3D', slogan:t(s.slogan), notice:t(s.notice), logo:String(s.logo || ''), color:safeColor(s.color, '#CF3550'), bg:safeColor(s.bg, SHOP_BG), lay:s.lay === 'vitrine' ? 'vitrine' : 'menu',
     banners:s.banners.filter(function(b){ return b.photo; }).slice(0,5).map(function(b){ return {photo:String(b.photo), title:t(b.title), sub:t(b.sub), btn:t(b.btn), to:String(b.to || '')}; }),
     cats:S.categories.filter(function(c){ return used[c.id]; }).map(function(c){ return {id:String(c.id), name:String(c.name || '')}; }).sort(function(a,b){ return a.name.localeCompare(b.name, 'pt-BR', {sensitivity:'base'}); }),
     items:items, hot:s.hot ? shopHot().map(function(p){ return String(p.id); }) : [],
@@ -13483,6 +13531,7 @@ function renderShop(){
   var s = shop();
   each(qsa($('v-shop'), '[data-sh]'), function(i){ if(document.activeElement !== i) i.value = shopAt(s, i.getAttribute('data-sh')) || ''; });
   shopFlags();
+  shopBgCheck();
   if(shopTab === 'home') renderShopHome();
   if(shopTab === 'look') renderShopLook();
   if(shopTab === 'items') renderShopItems();
@@ -13547,6 +13596,13 @@ function renderShopLook(){
   $('shop-logo').innerHTML = '<button type="button" class="shimg logo has" data-up="logo" aria-label="Trocar o logo">' + (s.logo ? '<img data-photo="' + esc(s.logo) + '" data-kind="full" alt="Logo da loja">' : '<img src="lyke-logo.png" alt="Logo da L.Y.K.E 3D">') + '</button>' +
     '<div class="btnrow" style="margin:0"><button type="button" class="btn" data-up="logo">Trocar logo</button>' + (s.logo ? '<button type="button" class="btn ghost" id="sh-logox">Voltar ao original</button>' : '') + '</div>';
   if($('sh-logox')) $('sh-logox').addEventListener('click', function(){ shopTouch(function(s){ photoDel(s.logo); s.logo = ''; }); renderShopLook(); });
+  $('shop-bg').innerHTML = '<input type="color" id="sh-bg" value="' + safeColor(s.bg, SHOP_BG) + '">' + (s.logo ? '<button type="button" class="btn" id="sh-bgx" style="width:auto">Usar a cor do logo</button>' : '');
+  if($('sh-bgx')) $('sh-bgx').addEventListener('click', function(){
+    photoGet(shop().logo).then(function(p){ return p ? edgeColor(p.full || p.thumb) : ''; }).then(function(c){
+      if(!c) return shopMsg('<div class="alert">Este logo não tem um fundo de cor única. Escolha a cor ao lado.</div>');
+      shopTouch(function(s){ s.bg = c; }); renderShopLook();
+    });
+  });
   $('shop-swat').innerHTML = SHOP_COLORS.map(function(c){ return '<button type="button" data-c="' + c + '" style="background:' + c + '" aria-label="Cor ' + c + '" aria-pressed="' + (s.color.toUpperCase() === c) + '"></button>'; }).join('') + '<input type="color" id="sh-color" value="' + safeColor(s.color, '#CF3550') + '" aria-label="Escolher outra cor">';
   var to = [['','Todos os produtos'],['sale','Ofertas']].concat(S.categories.map(function(c){ return ['cat:' + c.id, 'Categoria: ' + c.name]; }), shopProducts().sort(byProductName).map(function(p){ return ['prod:' + p.id, 'Produto: ' + p.name]; }));
   $('shop-banners').innerHTML = s.banners.map(function(b, i){
@@ -13625,6 +13681,7 @@ function bindShop(){
     var i = e.target, p = i.getAttribute('data-sh'), k = i.getAttribute('data-k');
     if(p){ shopTouch(function(s){ shopSet(s, p, i.value); }); shopFlags(); return; }
     if(k){ var id = i.getAttribute('data-id'), f = i.getAttribute('data-f'); shopTouch(function(){ var x = shopSub(k, id); if(x) x[f] = i.value; }); return; }
+    if(i.id === 'sh-bg') shopTouch(function(s){ s.bg = i.value; });
     if(i.id === 'sh-color') shopTouch(function(s){ s.color = i.value; });
     if(i.id === 'shop-find'){ shopQuery = i.value.trim(); renderShopItems(); }
   });
@@ -13672,9 +13729,9 @@ function bindShop(){
     var f = this.files && this.files[0], to = shopFileTo; this.value = '';
     if(!f) return;
     shopMsg('<div class="gcok"><span class="spin"></span> Preparando a imagem...</div>', true);
-    makePhoto(f).then(function(p){ return photoPut(p.id, p).then(function(){ return p; }); }).then(function(p){
+    (to === 'logo' ? makeLogo(f) : makePhoto(f)).then(function(p){ return photoPut(p.id, p).then(function(){ return to === 'logo' ? edgeColor(p.full) : ''; }).then(function(c){ p.edge = c; return p; }); }).then(function(p){
       shopTouch(function(s){
-        if(to === 'logo'){ if(s.logo) photoDel(s.logo); s.logo = p.id; }
+        if(to === 'logo'){ if(s.logo) photoDel(s.logo); s.logo = p.id; if(p.edge) s.bg = p.edge; }
         else if(to === 'new') s.banners.push({id:uid(), photo:p.id, title:'', sub:'', btn:'', to:''});
         else { var b = shopSub('banners', to); if(b){ photoDel(b.photo); b.photo = p.id; } }
       });
