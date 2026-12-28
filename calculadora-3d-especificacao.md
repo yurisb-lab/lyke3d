@@ -1914,3 +1914,33 @@ quase 3.000 px de altura.
 Nenhuma conta mudou, nem campo salvo, endereço, nome de menu ou mensagem de WhatsApp.
 O `VERSION` do `sw.js` subiu para `calc3d-v15`. A página do link público (`p.html`)
 continua com o visual anterior.
+
+# Adendo: a imagem do arquivo fatiado vira foto do produto
+
+## 88. O que entrou
+
+O fatiador grava no arquivo uma imagem da peça. O app passa a ler essa imagem
+junto com o peso e o tempo. Isto tira a *miniatura do G-code* das listas de fora
+do escopo (seções 23 e 27).
+
+| Arquivo | De onde vem |
+|---|---|
+| `.gcode.3mf` do Bambu/Orca | `Metadata/plate_N.png`, da primeira placa fatiada |
+| 3MF sem imagem de placa | a miniatura geral do projeto (`thumbnail*.png`) |
+| `.gcode` do Prusa, Orca e Cura | bloco `; thumbnail begin LxA` em PNG ou JPEG; vale a maior |
+
+- **Na ficha do produto:** sem foto nenhuma, a imagem entra na hora como foto. Com
+  uma ou duas fotos, aparece o botão *Adicionar às fotos do produto*. Com três, nada
+  aparece.
+- **Na calculadora:** a imagem fica à vista abaixo do resumo e entra ao *Salvar como
+  produto*. *Não usar* descarta. Ao atualizar um produto que já tem foto, ela não entra.
+- O quadro é recortado em volta da peça e o fundo transparente vira `#ECE2DB`. A foto
+  segue o caminho das outras: comprimida, sincronizada, no backup, na loja e no PDF.
+- Imagem com menos de 96 px (ícone de tela de impressora) é ignorada. Problema na
+  imagem nunca impede a leitura do peso e do tempo.
+
+## 89. Continua fora do escopo
+
+Miniatura em QOI e o `.bgcode` binário do Prusa. Num arquivo com várias placas, só a
+imagem da primeira é usada. O `.gcode` solto do Bambu pode vir sem imagem: nesse caso
+o caminho é o `.gcode.3mf`.
