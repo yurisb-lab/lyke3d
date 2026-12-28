@@ -1173,8 +1173,8 @@ com o custo era preciso gravar, ir para a calculadora e voltar.
 ## 46. O que entrou
 
 ### 46.1 Quantas mesas o produto usa
-Opção nova na calculadora (logo abaixo de *Como o produto é montado*) e na ficha
-do produto: **Uma mesa só** ou **Mais de uma mesa**. Marcando a segunda, entra
+Opção nova na calculadora (no passo *Peso e tempo*, logo abaixo das gramas e das
+horas) e na ficha do produto: **Uma mesa só** ou **Mais de uma mesa**. Marcando a segunda, entra
 uma lista com **peso e tempo de cada mesa**, uma linha por placa fatiada.
 
 - O peso e o tempo do produto passam a ser a **soma das mesas**, e os campos
